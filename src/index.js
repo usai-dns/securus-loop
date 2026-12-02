@@ -2651,6 +2651,50 @@ export default {
     }
 
     // /verify-sent — check sent folder
+    // /sent-recon — read-only: open the newest N sent items and capture
+    // whatever delivery/review status Securus shows (facility holds photo
+    // messages "subject to review"; Sam reported Qualia/Swarm replies missing).
+    if (url.pathname === '/sent-recon') {
+      if (!dashAuthed()) return Response.json({ error: 'unauthorized' }, { status: 401 });
+      const n = Math.min(parseInt(url.searchParams.get('n') || '8', 10) || 8, 15);
+      const conn = await connectAndLogin(env, 'sent-recon', { attempts: 1 });
+      if (!conn) return Response.json({ error: 'login failed', diag: lastLoginDiagnostic() }, { status: 502 });
+      const { browser, page } = conn;
+      try {
+        await inAppNav(page, urls, '^sent\\b|emessage/sent');
+        await humanDelay(1500, 2500);
+        const readTable = () => page.evaluate(() => {
+          const headers = [...document.querySelectorAll('table thead th, table tr:first-child th')].map(h => (h.textContent || '').trim());
+          const rows = [...document.querySelectorAll('table tbody tr')].map(tr => [...tr.querySelectorAll('td')].map(td => (td.textContent || '').replace(/\s+/g, ' ').trim().substring(0, 80)));
+          return { url: location.href, headers, rows };
+        });
+        const table = await readTable();
+        const items = [];
+        for (let i = 0; i < Math.min(n, table.rows.length); i++) {
+          const cell = await page.$(`table tbody tr:nth-child(${i + 1}) td:nth-child(2)`);
+          if (!cell) { items.push({ index: i, error: 'row not found' }); continue; }
+          await cell.click();
+          await humanDelay(2000, 3000);
+          const detail = await page.evaluate(() => {
+            const t = (document.body?.innerText || '').replace(/\s+/g, ' ');
+            const statusHits = [...t.matchAll(/(status|pending|approved|rejected|review|delivered|read|unread|blocked|returned|held)[^.|]{0,80}/gi)].map(m => m[0].trim()).slice(0, 8);
+            const labels = [...document.querySelectorAll('dt, th, label, strong, b')].map(e => (e.textContent || '').trim()).filter(x => x && x.length < 40).slice(0, 30);
+            return { url: location.href, statusHits, labels, text: t.substring(0, 700) };
+          });
+          items.push({ index: i, row: table.rows[i], ...detail });
+          await inAppNav(page, urls, '^sent\\b|emessage/sent');
+          await humanDelay(1200, 2000);
+          await page.waitForSelector('table tbody tr', { timeout: 15000 }).catch(() => {});
+        }
+        return Response.json({ sentUrl: table.url, headers: table.headers, rowCount: table.rows.length, rows: table.rows.slice(0, n), items }, { headers: { 'Cache-Control': 'no-store' } });
+      } catch (err) {
+        return Response.json({ error: err.message }, { status: 500 });
+      } finally {
+        await logout(page).catch(() => {});
+        await browser.close().catch(() => {});
+      }
+    }
+
     if (url.pathname === '/verify-sent') {
       let browser;
       try {
