@@ -1165,12 +1165,15 @@ async function deliverCarryover(env, contact) {
 
 const QUEUED_STATUSES = new Set(['generated', 'sent_full_doc', 'protected_doc_refused', 'carryover_queued']);
 
-async function phaseGenerate(env) {
+async function phaseGenerate(env, { deadline = Infinity } = {}) {
   console.log('=== PHASE 2: GENERATE ===');
   let generated = 0;
   const results = [];
   const outputContacts = new Set();   // profile refresh candidates
   const touchedContacts = new Set();  // had inbound this cycle → no carry-over message
+  // leave the rest for the next cycle rather than die mid-generation
+  const outOfTime = () => Date.now() + MIN_MS_FOR_GENERATION > deadline;
+  let deferredForBudget = 0;
 
   // Capability-announcement gate: Sam's full instruction message is stored in
   // state and sends itself once Higgsfield keys are present AND a smoke-test
@@ -1205,6 +1208,7 @@ async function phaseGenerate(env) {
   for (const series of completeSeries) {
     const cid = series.contact_id || DEFAULT_CONTACT;
     touchedContacts.add(cid);
+    if (outOfTime()) { deferredForBudget++; console.log(`[budget] series ${series.series_key} deferred to next cycle`); continue; }
     try {
       const r = await generateForSeries(env, series);
       results.push(r);
@@ -1289,6 +1293,7 @@ async function phaseGenerate(env) {
       continue;
     }
 
+    if (outOfTime()) { deferredForBudget++; console.log(`[budget] msg ${msg.id} deferred to next cycle`); continue; }
     try {
       skippedIds.delete(msg.id);
       const batch = (batchByContact.get(cid) || []).filter(m => !skippedIds.has(m.id));
@@ -1308,6 +1313,7 @@ async function phaseGenerate(env) {
     const active = await getContacts(env.DB, { activeOnly: true });
     for (const c of active) {
       if (touchedContacts.has(c.id) || !c.securus_id) continue;
+      if (outOfTime()) { console.log(`[budget] carry-over for ${c.id} deferred to next cycle`); continue; }
       try {
         const r = await deliverCarryover(env, c);
         if (r) {
@@ -1323,20 +1329,22 @@ async function phaseGenerate(env) {
 
   // contact profile refresh — once per contact that got output this cycle (v2 §8)
   for (const cid of outputContacts) {
+    // one model call (~30s) — skip when the send phase needs the time
+    if (Date.now() + MIN_MS_FOR_SEND + 60 * 1000 > deadline) { console.log(`[budget] profile refresh for ${cid} deferred`); continue; }
     try {
       const p = await refreshProfile(env, cid);
       if (p) results.push({ contact: cid, status: 'profile_refreshed', version: p.version, chars: p.chars });
     } catch (pErr) { console.error(`profile refresh for ${cid} failed: ${pErr.message}`); }
   }
 
-  console.log(`=== GENERATE DONE: ${generated} new responses queued ===`);
-  return { success: true, generated, total: pending.length, results };
+  console.log(`=== GENERATE DONE: ${generated} new responses queued${deferredForBudget ? `, ${deferredForBudget} deferred for budget` : ''} ===`);
+  return { success: true, generated, total: pending.length, deferredForBudget, results };
 }
 
 // ═══════════════════════════════════════════════════════════════
 // PHASE 3: SEND — browser sends drafts, verifies, marks confirmed
 // ═══════════════════════════════════════════════════════════════
-async function phaseSend(env) {
+async function phaseSend(env, { deadline = Infinity } = {}) {
   console.log('=== PHASE 3: SEND ===');
   const pendingParts = await getPendingParts(env.DB, MAX_SENDS_PER_CYCLE);
 
@@ -1430,6 +1438,8 @@ async function phaseSend(env) {
     }
 
     for (const qp of validParts) {
+      // a compose+send takes ~45-90s; stop cleanly rather than be killed mid-send
+      if (Date.now() + 90 * 1000 > deadline) { console.log(`[budget] stopping send phase before queue #${qp.id} — out of cycle budget`); break; }
       const rcpt = recipientFor(qp);
       if (!rcpt) {
         await markPartFailed(env.DB, qp.id, `recipient unresolvable for contact "${qp.contact_id}" — refusing to guess`);
@@ -1572,10 +1582,36 @@ async function phaseSend(env) {
 // ═══════════════════════════════════════════════════════════════
 // CRON ORCHESTRATOR — runs all three phases sequentially
 // ═══════════════════════════════════════════════════════════════
+// The cron handler is killed silently at ~15 minutes of wall-clock. Without a
+// budget, one heavy generation (a 182K-char document patch, 2026-12-05) ate
+// the cycle: replies already queued never reached SEND and nothing was
+// logged. Every phase now gets a deadline, and queued parts go out BEFORE
+// new generation so a long draft can never block delivery.
+const CYCLE_BUDGET_MS = 13 * 60 * 1000;
+const MIN_MS_FOR_GENERATION = 5 * 60 * 1000;   // a reply + doc patch + state can take this long
+const MIN_MS_FOR_SEND = 2 * 60 * 1000;
+
+async function runSendPhase(env, phaseResults, key, deadline) {
+  const hasQueued = await hasPendingParts(env.DB);
+  const standaloneJson = await getState(env.DB, 'standalone_outbound');
+  const hasStandalone = standaloneJson && standaloneJson.length > 2;
+  if (!hasQueued && !hasStandalone) { phaseResults[key] = { skipped: true, reason: 'no drafts ready' }; return; }
+  if (Date.now() + MIN_MS_FOR_SEND > deadline) { phaseResults[key] = { skipped: true, reason: 'out of cycle budget' }; console.log(`${key}: skipped — out of cycle budget`); return; }
+  try {
+    phaseResults[key] = await phaseSend(env, { deadline });
+  } catch (err) {
+    console.error(`${key} phase crashed:`, err.message);
+    phaseResults[key] = { success: false, error: err.message };
+    await notifyDennis(env, `securus-agent SEND failed: ${err.message}`);
+  }
+}
+
 async function cronOrchestrator(env) {
   console.log('=== CRON ORCHESTRATOR START ===');
   const startTime = Date.now();
+  const deadline = startTime + CYCLE_BUDGET_MS;
   const phaseResults = {};
+  const mark = (label) => console.log(`[budget] ${label} at ${((Date.now() - startTime) / 1000).toFixed(0)}s, ${((deadline - Date.now()) / 1000).toFixed(0)}s left`);
 
   // Phase 1: SCAN
   try {
@@ -1585,31 +1621,32 @@ async function cronOrchestrator(env) {
     phaseResults.scan = { success: false, error: err.message };
     await notifyDennis(env, `securus-agent SCAN failed: ${err.message}`);
   }
+  mark('scan done');
 
-  // Phase 2: GENERATE
-  try {
-    phaseResults.generate = await phaseGenerate(env);
-  } catch (err) {
-    console.error('GENERATE phase crashed:', err.message);
-    phaseResults.generate = { success: false, error: err.message };
-    await notifyDennis(env, `securus-agent GENERATE failed: ${err.message}`);
-  }
+  // Phase 2a: SEND what earlier cycles already drafted — delivery first
+  await runSendPhase(env, phaseResults, 'sendFirst', deadline);
+  mark('early send done');
 
-  // Phase 3: SEND (only if there are queued parts)
-  const hasQueued = await hasPendingParts(env.DB);
-  const standaloneJson = await getState(env.DB, 'standalone_outbound');
-  const hasStandalone = standaloneJson && standaloneJson.length > 2;
-
-  if (hasQueued || hasStandalone) {
-    try {
-      phaseResults.send = await phaseSend(env);
-    } catch (err) {
-      console.error('SEND phase crashed:', err.message);
-      phaseResults.send = { success: false, error: err.message };
-      await notifyDennis(env, `securus-agent SEND failed: ${err.message}`);
-    }
+  // Phase 2b: GENERATE within the remaining budget
+  if (Date.now() + MIN_MS_FOR_GENERATION > deadline) {
+    phaseResults.generate = { skipped: true, reason: 'out of cycle budget' };
+    console.log('GENERATE: skipped — out of cycle budget');
   } else {
-    phaseResults.send = { skipped: true, reason: 'no drafts ready' };
+    try {
+      phaseResults.generate = await phaseGenerate(env, { deadline });
+    } catch (err) {
+      console.error('GENERATE phase crashed:', err.message);
+      phaseResults.generate = { success: false, error: err.message };
+      await notifyDennis(env, `securus-agent GENERATE failed: ${err.message}`);
+    }
+  }
+  mark('generate done');
+
+  // Phase 3: SEND what this cycle drafted
+  await runSendPhase(env, phaseResults, 'send', deadline);
+  mark('send done');
+  if (phaseResults.sendFirst?.sent) {
+    phaseResults.send = { ...(phaseResults.send || {}), sent: (phaseResults.send?.sent || 0) + phaseResults.sendFirst.sent, sentFirst: phaseResults.sendFirst.sent };
   }
 
   // update conversation logs if anything changed
