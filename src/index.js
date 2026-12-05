@@ -365,12 +365,16 @@ async function phaseScan(env) {
     for (let oi = 0; oi < ours.length; oi++) {
       const msg = ours[oi];
       if (consecutiveKnown >= MAX_CONSECUTIVE_KNOWN) {
+        // the inbox is NOT sorted newest-first (threads re-order rows), so an
+        // unread message can sit below two known ones — Dennis saw 3 unread
+        // the scan never opened (2026-12-05). Never stop while unread rows remain.
         const pendingNew = ours.slice(oi).some(r => newContactRows.has(r.contactId));
-        if (!pendingNew) {
+        const pendingUnread = ours.slice(oi).some(r => r.isUnread);
+        if (!pendingNew && !pendingUnread) {
           console.log(`${consecutiveKnown} consecutive known — stopping scan early`);
           break;
         }
-        console.log(`early-stop reached but a new contact's rows remain below — continuing`);
+        console.log(`early-stop reached but ${pendingUnread ? 'unread rows' : "a new contact's rows"} remain below — continuing`);
         consecutiveKnown = 0;
       }
 
@@ -2651,6 +2655,27 @@ export default {
     }
 
     // /verify-sent — check sent folder
+    // /inbox-recon — read-only: the inbox rows as the scan sees them (sender,
+    // subject, date, unread marker) without opening anything.
+    if (url.pathname === '/inbox-recon') {
+      if (!dashAuthed()) return Response.json({ error: 'unauthorized' }, { status: 401 });
+      const conn = await connectAndLogin(env, 'inbox-recon', { attempts: 1 });
+      if (!conn) return Response.json({ error: 'login failed', diag: lastLoginDiagnostic() }, { status: 502 });
+      const { browser, page } = conn;
+      try {
+        await navigateToInbox(page);
+        const rows = await enumerateMessages(page);
+        const contacts = await getContacts(env.DB, { activeOnly: true });
+        const out = rows.map(r => ({ ...r, contactId: contactIdForSender(r.sender, contacts) }));
+        return Response.json({ url: page.url(), count: out.length, unread: out.filter(r => r.isUnread).length, rows: out }, { headers: { 'Cache-Control': 'no-store' } });
+      } catch (err) {
+        return Response.json({ error: err.message }, { status: 500 });
+      } finally {
+        await logout(page).catch(() => {});
+        await browser.close().catch(() => {});
+      }
+    }
+
     // /sent-recon — read-only: open the newest N sent items and capture
     // whatever delivery/review status Securus shows (facility holds photo
     // messages "subject to review"; Sam reported Qualia/Swarm replies missing).
