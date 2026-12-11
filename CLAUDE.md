@@ -116,6 +116,9 @@ Sam knows this system exists. The AI speaks as Dennis (first person).
 15. **Long admin jobs must be chunked (Nov 2026)**: a fetch handler's `ctx.waitUntil` work is NOT kept alive for multi-minute jobs (a 40-call history replay produced zero rows), and a single synchronous request is cut at ~5 minutes with an empty body. Project upgrades run as short calls — `scripts/upgrade-project.sh` (history in chunks of 8 exchanges, consistency sweep one section per call, swept headings remembered in `system_state upgrade_swept_{contact}_{tag}`).
 16. **Fact needles must be short (Nov 2026)**: the consistency sweep matches superseded VALUES in section bodies; prose-valued facts match forever (Monday looped 12 no-op patches on one section). Registry values are capped at 240 chars, needles at 48 chars / 6 words.
 
+17. **Inbox is thread-ordered, not newest-first (Dec 2026)**: Securus lists the inbox by thread activity, so a new message can sit several rows below already-known ones. The scan's early-stop (two consecutive known rows) skipped three Nov 25 messages for ten days with nothing logged. The stop now never fires while unread rows (`isUnread`, row class `font-bold`) remain; `/inbox-recon` shows the inbox as the scan sees it. Securus shows the sender NO delivery/review status (`/sent-recon`) — "facility review" cannot be confirmed from our side.
+18. **Cron cycles are killed silently at ~15 min (Dec 2026)**: no log, no error, `last_check` simply never updates. One heavy generation (182K-char doc patch + state extraction) starved the send phase. `cronOrchestrator` now has a 13-min budget: already-queued parts are sent BEFORE generation, every phase gets a deadline, and work that will not fit is deferred to the next cycle with a `[budget]` log line.
+
 ## verified selectors (quick reference)
 
 ```

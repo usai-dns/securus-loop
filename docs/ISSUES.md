@@ -254,3 +254,5 @@ Sam's first-hand reports (label `user-report`) and observed defects from the Oct
 | #22 | #474, #509, #510 | Batch-aware generation | §7 |
 | #23 | — | v2 tracking epic | all |
 | #24 | Sam #493, #495 | Superseded project facts keep being used (rangefinder 12m→40m) — Project State registry | §13, §14 |
+| #26 | Sam via Dennis, 12-03/05 | Scan early-stop skipped unread rows (inbox is thread-ordered) — 3 messages unanswered 10 days (closed) | CLAUDE #17 |
+| #27 | 12-05 cycle | Cron killed at 15 min, no budget — send phase starved (closed) | CLAUDE #18 |
