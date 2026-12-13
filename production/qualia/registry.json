@@ -1,0 +1,605 @@
+{
+  "project": "qualia",
+  "scene": "1.03a",
+  "generated": "2026-12-13",
+  "id_source_note": "ids mirrored from REGISTRY.md (live run ledger, 2026-12-13); REGISTRY.md wins on any disagreement about an id",
+  "higgsfield_project_id": "0b6cb418-c08e-4067-9189-675e1db7fc97",
+  "higgsfield_workspace_id": "6bb07e58-3a54-465d-a4f4-60c5e62e2392",
+  "jutsu_3d_project_id": "9ab42d19-e9a1-474f-816a-adc9c86898a8",
+  "jutsu_3d_revision": 2,
+  "style_reference_media_id": "d529e2d9-712c-4987-a7c2-6d914fb6c2ea",
+  "style": {
+    "id": "qualia_style_2c",
+    "status": "pending_sam_approval",
+    "last_test_job_id": "242a5f80-cb8d-43c9-9fc4-8ab9ef3d92a5"
+  },
+  "rows": [
+    {
+      "id": "qualia_style_2c",
+      "type": "style",
+      "status": "pending_sam_approval",
+      "element_id": null,
+      "sheet_job_ids": [],
+      "last_run": null,
+      "test_job_ids": [
+        "242a5f80-cb8d-43c9-9fc4-8ab9ef3d92a5"
+      ]
+    },
+    {
+      "id": "simon",
+      "type": "character",
+      "status": "element_created_pending_sam_approval",
+      "element_id": "76cbcda0-e1d5-498a-bed7-3ee32b75466c",
+      "sheet_job_ids": [
+        "1ef4c312-ebb4-41ab-8cdb-ebe6825bd60a",
+        "d9695d21-a110-41d3-af13-368bc8c97e95"
+      ],
+      "last_run": {
+        "date": "2026-12-13",
+        "source": "REGISTRY.md"
+      },
+      "file": "elements/characters/simon.yaml"
+    },
+    {
+      "id": "reem",
+      "type": "character",
+      "status": "element_created_pending_sam_approval",
+      "element_id": "e282063a-c476-4925-9ba3-efc5f4849ceb",
+      "sheet_job_ids": [
+        "ddbd344a-b273-4673-ab0f-1eb7f976a364"
+      ],
+      "last_run": {
+        "date": "2026-12-13",
+        "source": "REGISTRY.md"
+      },
+      "file": "elements/characters/reem.yaml"
+    },
+    {
+      "id": "buho",
+      "type": "character",
+      "status": "not_started",
+      "element_id": null,
+      "sheet_job_ids": [],
+      "last_run": null,
+      "file": "elements/characters/buho.yaml"
+    },
+    {
+      "id": "essadi",
+      "type": "character",
+      "status": "element_created_pending_sam_approval",
+      "element_id": "da86a91b-31d7-4fbd-ab72-393876fd120c",
+      "sheet_job_ids": [
+        "3a34a3f5-496a-4987-b5a2-c7f4fde65b53"
+      ],
+      "last_run": {
+        "date": "2026-12-13",
+        "source": "REGISTRY.md"
+      },
+      "file": "elements/characters/essadi.yaml"
+    },
+    {
+      "id": "chain_hoist",
+      "type": "prop",
+      "status": "not_started",
+      "element_id": null,
+      "sheet_job_ids": [],
+      "last_run": null,
+      "file": "elements/props/chain_hoist.yaml"
+    },
+    {
+      "id": "water_hand_pump",
+      "type": "prop",
+      "status": "not_started",
+      "element_id": null,
+      "sheet_job_ids": [],
+      "last_run": null,
+      "file": "elements/props/water_hand_pump.yaml"
+    },
+    {
+      "id": "mantle_clock",
+      "type": "prop",
+      "status": "element_created_pending_sam_approval",
+      "element_id": "7eed095d-140b-4238-879b-fe9b8fc56cc7",
+      "sheet_job_ids": [
+        "0db2de6b-f586-4ac3-90c4-b73f8b345bac"
+      ],
+      "last_run": {
+        "date": "2026-12-13",
+        "source": "REGISTRY.md"
+      },
+      "file": "elements/props/mantle_clock.yaml"
+    },
+    {
+      "id": "essadi_cane",
+      "type": "prop",
+      "status": "element_created_pending_sam_approval",
+      "element_id": "9430627d-cec0-425f-b2ec-a2d91db093ad",
+      "sheet_job_ids": [
+        "df3ec552-c780-4f03-9d12-8b1ac86d1a3d"
+      ],
+      "last_run": {
+        "date": "2026-12-13",
+        "source": "REGISTRY.md"
+      },
+      "file": "elements/props/essadi_cane.yaml"
+    },
+    {
+      "id": "buho_shop",
+      "type": "environment",
+      "status": "element_created_pending_sam_approval",
+      "element_id": "3489be37-5cd1-41e8-907d-b58b788a1808",
+      "sheet_job_ids": [
+        "b7d7b7ed-7ec2-4a84-8893-f65a120fbdd9"
+      ],
+      "last_run": {
+        "date": "2026-12-13",
+        "source": "REGISTRY.md"
+      },
+      "file": "elements/sets/buho_shop.yaml"
+    },
+    {
+      "id": "galley",
+      "type": "environment",
+      "status": "not_started",
+      "element_id": null,
+      "sheet_job_ids": [],
+      "last_run": null,
+      "file": "elements/sets/galley.yaml"
+    },
+    {
+      "id": "1.03.01",
+      "type": "panel",
+      "status": "not_started",
+      "job_id": null,
+      "approved_job_id": null,
+      "last_run": null,
+      "file": "panels/1_03/1_03_01.yaml",
+      "timestamp_sec": 6,
+      "snapped_aspect": "21:9"
+    },
+    {
+      "id": "1.03.02",
+      "type": "panel",
+      "status": "not_started",
+      "job_id": null,
+      "approved_job_id": null,
+      "last_run": null,
+      "file": "panels/1_03/1_03_02.yaml",
+      "timestamp_sec": 4,
+      "snapped_aspect": "3:4"
+    },
+    {
+      "id": "1.03.03",
+      "type": "panel",
+      "status": "layout_v1_rendered",
+      "job_id": null,
+      "approved_job_id": null,
+      "last_run": null,
+      "file": "panels/1_03/1_03_03.yaml",
+      "timestamp_sec": 6,
+      "snapped_aspect": "1:1",
+      "layout_media_id": "1ab4f13e-fb04-4186-9048-e0906019b95d",
+      "layout_note": "v1; v2 pending"
+    },
+    {
+      "id": "1.03.04",
+      "type": "panel",
+      "status": "not_started",
+      "job_id": null,
+      "approved_job_id": null,
+      "last_run": null,
+      "file": "panels/1_03/1_03_04.yaml",
+      "timestamp_sec": 3,
+      "snapped_aspect": "1:1"
+    },
+    {
+      "id": "1.03.05",
+      "type": "panel",
+      "status": "not_started",
+      "job_id": null,
+      "approved_job_id": null,
+      "last_run": null,
+      "file": "panels/1_03/1_03_05.yaml",
+      "timestamp_sec": 2,
+      "snapped_aspect": "1:1"
+    },
+    {
+      "id": "1.03.06",
+      "type": "panel",
+      "status": "not_started",
+      "job_id": null,
+      "approved_job_id": null,
+      "last_run": null,
+      "file": "panels/1_03/1_03_06.yaml",
+      "timestamp_sec": 3,
+      "snapped_aspect": "5:4"
+    },
+    {
+      "id": "1.03.07",
+      "type": "panel",
+      "status": "not_started",
+      "job_id": null,
+      "approved_job_id": null,
+      "last_run": null,
+      "file": "panels/1_03/1_03_07.yaml",
+      "timestamp_sec": 2,
+      "snapped_aspect": "16:9"
+    },
+    {
+      "id": "1.03.08",
+      "type": "panel",
+      "status": "not_started",
+      "job_id": null,
+      "approved_job_id": null,
+      "last_run": null,
+      "file": "panels/1_03/1_03_08.yaml",
+      "timestamp_sec": 2,
+      "snapped_aspect": "1:1"
+    },
+    {
+      "id": "1.03.09",
+      "type": "panel",
+      "status": "not_started",
+      "job_id": null,
+      "approved_job_id": null,
+      "last_run": null,
+      "file": "panels/1_03/1_03_09.yaml",
+      "timestamp_sec": 5,
+      "snapped_aspect": "1:1"
+    },
+    {
+      "id": "1.03.10",
+      "type": "panel",
+      "status": "not_started",
+      "job_id": null,
+      "approved_job_id": null,
+      "last_run": null,
+      "file": "panels/1_03/1_03_10.yaml",
+      "timestamp_sec": 4,
+      "snapped_aspect": "1:1"
+    },
+    {
+      "id": "1.03.11",
+      "type": "panel",
+      "status": "layout_v1_rendered",
+      "job_id": null,
+      "approved_job_id": null,
+      "last_run": null,
+      "file": "panels/1_03/1_03_11.yaml",
+      "timestamp_sec": 3,
+      "snapped_aspect": "16:9",
+      "layout_media_id": "573d4e95-e91d-42e6-a96a-0e9c964c0140",
+      "layout_note": "v1; v2 pending"
+    },
+    {
+      "id": "1.03.12",
+      "type": "panel",
+      "status": "not_started",
+      "job_id": null,
+      "approved_job_id": null,
+      "last_run": null,
+      "file": "panels/1_03/1_03_12.yaml",
+      "timestamp_sec": 4,
+      "snapped_aspect": "5:4"
+    },
+    {
+      "id": "1.03.13",
+      "type": "panel",
+      "status": "not_started",
+      "job_id": null,
+      "approved_job_id": null,
+      "last_run": null,
+      "file": "panels/1_03/1_03_13.yaml",
+      "timestamp_sec": 2,
+      "snapped_aspect": "21:9"
+    },
+    {
+      "id": "1.03.14",
+      "type": "panel",
+      "status": "not_started",
+      "job_id": null,
+      "approved_job_id": null,
+      "last_run": null,
+      "file": "panels/1_03/1_03_14.yaml",
+      "timestamp_sec": 2,
+      "snapped_aspect": "9:16"
+    },
+    {
+      "id": "1.03.15",
+      "type": "panel",
+      "status": "not_started",
+      "job_id": null,
+      "approved_job_id": null,
+      "last_run": null,
+      "file": "panels/1_03/1_03_15.yaml",
+      "timestamp_sec": 2,
+      "snapped_aspect": "9:16"
+    },
+    {
+      "id": "1.03.16",
+      "type": "panel",
+      "status": "not_started",
+      "job_id": null,
+      "approved_job_id": null,
+      "last_run": null,
+      "file": "panels/1_03/1_03_16.yaml",
+      "timestamp_sec": 7,
+      "snapped_aspect": "16:9"
+    },
+    {
+      "id": "1.03.17",
+      "type": "panel",
+      "status": "not_started",
+      "job_id": null,
+      "approved_job_id": null,
+      "last_run": null,
+      "file": "panels/1_03/1_03_17.yaml",
+      "timestamp_sec": 5,
+      "snapped_aspect": "3:2"
+    },
+    {
+      "id": "1.03.18",
+      "type": "panel",
+      "status": "not_started",
+      "job_id": null,
+      "approved_job_id": null,
+      "last_run": null,
+      "file": "panels/1_03/1_03_18.yaml",
+      "timestamp_sec": 1,
+      "snapped_aspect": "3:2"
+    },
+    {
+      "id": "1.03.19",
+      "type": "panel",
+      "status": "not_started",
+      "job_id": null,
+      "approved_job_id": null,
+      "last_run": null,
+      "file": "panels/1_03/1_03_19.yaml",
+      "timestamp_sec": 2,
+      "snapped_aspect": "1:1"
+    },
+    {
+      "id": "1.03.20",
+      "type": "panel",
+      "status": "not_started",
+      "job_id": null,
+      "approved_job_id": null,
+      "last_run": null,
+      "file": "panels/1_03/1_03_20.yaml",
+      "timestamp_sec": 4,
+      "snapped_aspect": "1:1"
+    },
+    {
+      "id": "1.03.21",
+      "type": "panel",
+      "status": "not_started",
+      "job_id": null,
+      "approved_job_id": null,
+      "last_run": null,
+      "file": "panels/1_03/1_03_21.yaml",
+      "timestamp_sec": 2,
+      "snapped_aspect": "1:1"
+    },
+    {
+      "id": "1.03.22",
+      "type": "panel",
+      "status": "not_started",
+      "job_id": null,
+      "approved_job_id": null,
+      "last_run": null,
+      "file": "panels/1_03/1_03_22.yaml",
+      "timestamp_sec": 4,
+      "snapped_aspect": "1:1"
+    },
+    {
+      "id": "1.03.23",
+      "type": "panel",
+      "status": "not_started",
+      "job_id": null,
+      "approved_job_id": null,
+      "last_run": null,
+      "file": "panels/1_03/1_03_23.yaml",
+      "timestamp_sec": 5,
+      "snapped_aspect": "16:9"
+    },
+    {
+      "id": "1.03.24",
+      "type": "panel",
+      "status": "not_started",
+      "job_id": null,
+      "approved_job_id": null,
+      "last_run": null,
+      "file": "panels/1_03/1_03_24.yaml",
+      "timestamp_sec": 4,
+      "snapped_aspect": "21:9"
+    },
+    {
+      "id": "1.03.25",
+      "type": "panel",
+      "status": "not_started",
+      "job_id": null,
+      "approved_job_id": null,
+      "last_run": null,
+      "file": "panels/1_03/1_03_25.yaml",
+      "timestamp_sec": 2,
+      "snapped_aspect": "3:4"
+    },
+    {
+      "id": "1.03.26",
+      "type": "panel",
+      "status": "not_started",
+      "job_id": null,
+      "approved_job_id": null,
+      "last_run": null,
+      "file": "panels/1_03/1_03_26.yaml",
+      "timestamp_sec": 4,
+      "snapped_aspect": "3:4"
+    },
+    {
+      "id": "1.03.27",
+      "type": "panel",
+      "status": "not_started",
+      "job_id": null,
+      "approved_job_id": null,
+      "last_run": null,
+      "file": "panels/1_03/1_03_27.yaml",
+      "timestamp_sec": 3,
+      "snapped_aspect": "3:4"
+    },
+    {
+      "id": "1.03.28",
+      "type": "panel",
+      "status": "not_started",
+      "job_id": null,
+      "approved_job_id": null,
+      "last_run": null,
+      "file": "panels/1_03/1_03_28.yaml",
+      "timestamp_sec": 2,
+      "snapped_aspect": "3:4"
+    },
+    {
+      "id": "1.03.29",
+      "type": "panel",
+      "status": "not_started",
+      "job_id": null,
+      "approved_job_id": null,
+      "last_run": null,
+      "file": "panels/1_03/1_03_29.yaml",
+      "timestamp_sec": 2,
+      "snapped_aspect": "3:4"
+    },
+    {
+      "id": "1.03.30",
+      "type": "panel",
+      "status": "not_started",
+      "job_id": null,
+      "approved_job_id": null,
+      "last_run": null,
+      "file": "panels/1_03/1_03_30.yaml",
+      "timestamp_sec": 2,
+      "snapped_aspect": "3:2"
+    },
+    {
+      "id": "1.03.31",
+      "type": "panel",
+      "status": "not_started",
+      "job_id": null,
+      "approved_job_id": null,
+      "last_run": null,
+      "file": "panels/1_03/1_03_31.yaml",
+      "timestamp_sec": 3,
+      "snapped_aspect": "3:2"
+    },
+    {
+      "id": "1.03.32",
+      "type": "panel",
+      "status": "not_started",
+      "job_id": null,
+      "approved_job_id": null,
+      "last_run": null,
+      "file": "panels/1_03/1_03_32.yaml",
+      "timestamp_sec": 5,
+      "snapped_aspect": "16:9"
+    },
+    {
+      "id": "1.03.33",
+      "type": "panel",
+      "status": "not_started",
+      "job_id": null,
+      "approved_job_id": null,
+      "last_run": null,
+      "file": "panels/1_03/1_03_33.yaml",
+      "timestamp_sec": 5,
+      "snapped_aspect": "16:9"
+    },
+    {
+      "id": "1.03.34",
+      "type": "panel",
+      "status": "not_started",
+      "job_id": null,
+      "approved_job_id": null,
+      "last_run": null,
+      "file": "panels/1_03/1_03_34.yaml",
+      "timestamp_sec": 3,
+      "snapped_aspect": "21:9"
+    },
+    {
+      "id": "1.03.35",
+      "type": "panel",
+      "status": "not_started",
+      "job_id": null,
+      "approved_job_id": null,
+      "last_run": null,
+      "file": "panels/1_03/1_03_35.yaml",
+      "timestamp_sec": 4,
+      "snapped_aspect": "16:9"
+    },
+    {
+      "id": "1.03.36",
+      "type": "panel",
+      "status": "not_started",
+      "job_id": null,
+      "approved_job_id": null,
+      "last_run": null,
+      "file": "panels/1_03/1_03_36.yaml",
+      "timestamp_sec": 3,
+      "snapped_aspect": "16:9"
+    },
+    {
+      "id": "1.03.37",
+      "type": "panel",
+      "status": "not_started",
+      "job_id": null,
+      "approved_job_id": null,
+      "last_run": null,
+      "file": "panels/1_03/1_03_37.yaml",
+      "timestamp_sec": 3,
+      "snapped_aspect": "16:9"
+    },
+    {
+      "id": "1.03.38",
+      "type": "panel",
+      "status": "not_started",
+      "job_id": null,
+      "approved_job_id": null,
+      "last_run": null,
+      "file": "panels/1_03/1_03_38.yaml",
+      "timestamp_sec": 2,
+      "snapped_aspect": "1:1"
+    },
+    {
+      "id": "1.03.39",
+      "type": "panel",
+      "status": "not_started",
+      "job_id": null,
+      "approved_job_id": null,
+      "last_run": null,
+      "file": "panels/1_03/1_03_39.yaml",
+      "timestamp_sec": 2,
+      "snapped_aspect": "1:1"
+    },
+    {
+      "id": "1.03.40",
+      "type": "panel",
+      "status": "not_started",
+      "job_id": null,
+      "approved_job_id": null,
+      "last_run": null,
+      "file": "panels/1_03/1_03_40.yaml",
+      "timestamp_sec": 6,
+      "snapped_aspect": "16:9"
+    },
+    {
+      "id": "1.03.41",
+      "type": "panel",
+      "status": "not_started",
+      "job_id": null,
+      "approved_job_id": null,
+      "last_run": null,
+      "file": "panels/1_03/1_03_41.yaml",
+      "timestamp_sec": 4,
+      "snapped_aspect": "21:9"
+    }
+  ]
+}

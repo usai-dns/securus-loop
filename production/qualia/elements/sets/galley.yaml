@@ -1,0 +1,53 @@
+# Element: Galley (environment, exterior) — stage 04
+# Two exterior views are needed in 1.03a: the distant establishing view (1.03.1) and the
+# street outside Buho's shop (1.03.2). One environment Element per facing; both recorded here.
+name: galley
+display_name: "Galley (town, exterior)"
+category: environment
+element_id: null                 # 1.03.1 facing: from the elevated hill toward the town
+street_element_id: null          # 1.03.2 facing: from outside the shop looking up the street
+master_job_id: null
+street_master_job_id: null
+status: not_started
+jutsu_3d_project_id: null        # exterior set is optional for the testrun; see blocking file
+
+# Sam verbatim (i2 1/5, 2026-11-24)
+sam_verbatim:
+  - "Add into the description of the establishing shot that there is a river between the place where the shot is originating (through the branches of an elevated tree) and the town. The river goes through a canyon, where the boys go to fish and where their stash spot is, then it flows where the land begins to flatten out and the dense forest begins. Galley should be pressed up against the forest. This shot can be from where there is still a slight rise in the topology looking down at Galley in the distance. The river is visible as a landmark."
+  - "Please include your notes about the town being more than just physically isolated, but also that it is an enforced state. Please include your notes about the active lumberyard and the conspicuous bell tower. I do not want to plant anyone from a future attack here - the distance is too great to make out anymore than just specks of people anyway."
+  - "(1.03.2) It is as though the camera is set outside the front of Buhos shop, pointing up the street. On the left hand side of the frame we can see the front door entrance, and one of the large windows. On the top left of the frame is the sign hung over the shop, a simple silhouette of a box wrench. Down the center of the frame, the cobbled road stretches into the distance."
+
+geometry_facts:
+  - "Shot origin for 1.03.1: slightly elevated ground, through the branches of a tree (branches, leaves and a small perched bird slightly out of focus)."
+  - "Spatial layers from camera: foreground tree -> river catching light in the middle distance (it has come out of a canyon upstream) -> land flattening -> dense forest with Galley pressed against its edge."
+  - "Galley skyline: a conspicuous bell tower; an active (working) lumberyard visible or inferable."
+  - "People only as specks; no named figures."
+  - "Isolation is enforced, not pastoral — 'containment that has learned to look like community' (Dennis, confirmed)."
+  - "Street: cobbled road running straight to a vanishing point; Buho's shop front on the left with door, one large window and the box-wrench sign overhead."
+  - "Technology ban: no modern vehicles, wires, antennas, lights."
+  - "TODO(sam): architecture style, roof materials, scale of the town, time of day beyond 'warm natural light from above' (Dennis's prompts assume morning)."
+
+master_prompt: >-   # 1.03.1 facing
+  Wide establishing shot, no people, looking down from a slight rise through the out-of-focus
+  branches and leaves of a foreground tree toward a small remote town in the distance, a river
+  catching the light in the middle distance below as it leaves a canyon and winds across land
+  that flattens out toward a dense forest, the town of simple low timber buildings pressed up
+  against the forest edge, a conspicuous bell tower standing above the rooflines, an active
+  lumberyard with stacked logs at the town's edge, three distinct spatial layers with strong
+  atmospheric perspective, warm natural daylight from above dappled through the canopy, the
+  place reads remote and contained rather than idyllic, {{STYLE}}, high-quality professional
+  comic book background art, sharp, 4K, no people, no characters, no animals, no birds, no
+  vehicles, no wires, no modern structures, no text, no watermark, no logos, no frame borders
+master_settings: { model: nano_banana_pro, aspect: "21:9", resolution: 2k }
+
+street_master_prompt: >-   # 1.03.2 facing
+  Tall portrait establishing shot, no people, standing in a cobbled street outside a small
+  timber repair shop and looking straight up the street, the shop's plank front door and one
+  large multi-pane window on the left side of the frame, a simple hanging sign over the door in
+  the upper left cut as the plain silhouette of a box wrench with no lettering, the cobbled road
+  running down the center of the frame to a distant vanishing point between low simple
+  buildings, a bell tower rising in the distance, warm natural daylight from above, a rural
+  low-technology town, {{STYLE}}, high-quality professional comic book background art, sharp,
+  4K, no people, no characters, no animals, no vehicles, no wires, no lamps or modern fixtures,
+  no text, no lettering, no watermark, no logos, no frame borders
+street_master_settings: { model: nano_banana_pro, aspect: "3:4", resolution: 2k }

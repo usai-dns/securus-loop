@@ -1,0 +1,137 @@
+# Qualia moodboard pipeline (B.1) — Sam's nine-step procedure as an ordered task list
+# Source: Sam, "MB pipeline" (2026-11-02, #492) and "Good2Go" (2026-12-05, #591).
+# Status key: done | in_progress | not_started | deferred | superseded
+
+name: qualia_baseline_moodboard
+status: in_progress
+gate_note: >-
+  Sam locked Style 2c on 2026-12-05 ("Lock that in for now, though we may run iterations of
+  this workflow with other art styles, so be sure it is all easily swapped"). The testrun
+  therefore proceeds on style/style.yaml. Building the full 30-image Baseline Moodboard
+  (steps 2-9) is useful but no longer a blocker for stages 02-08.
+
+# Sam's intent, verbatim (#492):
+sam_verbatim: >-
+  He should be able to give this work product to Claude and it will use Higgsfield to produce
+  the necessary images and moodboard. Here is my initial thought for how to lay it out: (1) We
+  produce some images which have the right look and feel, using their prompt text as the
+  baseline format for our image run. (2) You give me 30 prompt templates based on our initial
+  prompt text which are designed to produce the wide variety of samples needed to make a good
+  moodboard. (3) We write the instructions that Claude will need to submit our 30 prompts to
+  Higgsfield, each with our selected style references attached to it. (4) These 30 images
+  should be processed, rendered, assigned a serial number correlated to the prompt that
+  generated it, and dropped into a review folder for my friend. (5) My friend will then delete
+  any image not up to his standards. (6) Claude will then look to the review folder to identify
+  which images were deleted. (7) These deleted images will be resubmitted using the same
+  process as above, this time adding in the images which were left in the review folder as
+  additional style references. (8) My friend will then delete any image still not up to his
+  standards. (9) These remaining images will be used to create the Qualia Baseline Moodboard.
+
+collaborator_priority: "Sam (i2 2/5): 'I want you to treat my collaborators time and patience as prioritized considerations.' Every step below states what the human does and what counts as done."
+
+tasks:
+  - id: mb_01_baseline_images
+    sam_step: 1
+    title: "Produce images with the right look and feel; their prompt text becomes the baseline format"
+    status: done
+    evidence:
+      - "#9 Saga moodboard (2026-11-09)"
+      - "#11 Style 1 guerrilla documentary, #12 Style 2 MTG/RPG, #13 Style 3 painterly noir sci-fi (2026-11-20)"
+      - "#14/#18 Style 2a, #15/#19 Style 2b, #16/#20 Style 2c, #17/#21 Style 4 (2026-11-24/25)"
+    sam_decisions:
+      - "2026-11-24: 'I am most drawn to Style 2: MTG/RPG, but the colors are too rich.' Ran 2a/2b/2c + Style 4."
+      - "2026-12-05: 'Lets run with the Style 2c Moodboard ... I especially liked the restrained color palette.'"
+    output: "style/style.yaml (artist names removed per skill rule)"
+    human_checkpoint: "Sam chose 2c — done"
+
+  - id: mb_02_thirty_templates
+    sam_step: 2
+    title: "30 prompt templates derived from the baseline prompt, designed for sample variety"
+    status: not_started
+    plan: >-
+      Vary subject class across the 30 (interiors of Galley, Galley street/exterior, the river
+      canyon, character portraits at the five core angles, two-shots, hands/props close-ups,
+      night/lamp light vs. window daylight, three tonal registers: warmth / threat / aftermath),
+      hold the style string constant, keep every prompt original-character and facility-safe.
+    output: "moodboard/templates.yaml (to be written; 30 entries MB-01..MB-30, each with subject, register, aspect)"
+    human_checkpoint: "Sam reads the list before any generation"
+
+  - id: mb_03_submission_instructions
+    sam_step: 3
+    title: "Instructions for Claude to submit the 30 prompts to Higgsfield with style references attached"
+    status: in_progress
+    plan: "RUNBOOK.md covers the generic MCP order; moodboard-specific: generate_image_batch in groups of <=10, image_references = [imported media of images #20 and #16], aspect per template, model nano_banana_pro 2k"
+    prerequisite: "import #20 and #16 into the Higgsfield project as media (media_upload or media_import_url) and record their media ids in registry.json"
+    human_checkpoint: none
+
+  - id: mb_04_render_serial_review_folder
+    sam_step: 4
+    title: "Render, assign serial numbers correlated to the generating prompt, drop into a review folder"
+    status: not_started
+    serial_scheme: "MB-<template_no:02>-<attempt>  e.g. MB-07-1; filename carries the serial; registry row carries job_id"
+    review_folder: "Higgsfield project folder 'Qualia / Moodboard review' (create_folder); mirrored to R2 later"
+    human_checkpoint: none (hand-off to step 5)
+
+  - id: mb_05_first_cull
+    sam_step: 5
+    title: "Collaborator deletes any image not up to standard"
+    status: not_started
+    human_checkpoint: "collaborator — delete rejects in the review folder; nothing else to do"
+
+  - id: mb_06_detect_deletions
+    sam_step: 6
+    title: "Claude identifies which images were deleted"
+    status: not_started
+    plan: "list_project_assets / show_medias against registry rows with status 'in_review'; missing => 'rejected', present => 'kept'"
+    human_checkpoint: none
+
+  - id: mb_07_resubmit_with_survivors
+    sam_step: 7
+    title: "Resubmit the deleted prompts, adding the kept images as additional style references"
+    status: not_started
+    constraint: "<= 5 references per generation (skill, tested); choose the kept images closest in subject class to the rejected prompt"
+    human_checkpoint: none
+
+  - id: mb_08_second_cull
+    sam_step: 8
+    title: "Collaborator deletes any image still not up to standard"
+    status: not_started
+    human_checkpoint: "collaborator"
+
+  - id: mb_09_assemble_baseline
+    sam_step: 9
+    title: "Remaining images become the Qualia Baseline Moodboard"
+    status: not_started
+    plan: "one contact sheet (canvas) plus the kept set as a Higgsfield folder; record ids; the baseline then seeds the register system (backlog item qualia_register_system)"
+    human_checkpoint: "Sam approves the baseline"
+
+  - id: mb_x_style_block_lock
+    title: "Style block derived from the moodboard, pasted into every prompt"
+    status: done
+    note: "locked 2026-12-05; stage-01 test image awaits Sam's look review (style/style.yaml)"
+
+  - id: mb_x_registers
+    title: "Tonal registers built from the baseline moodboard (backlog: qualia_register_system)"
+    status: deferred
+
+# Sam's four style-iteration prompts, verbatim (i2 4/5), for the record
+style_iterations_verbatim:
+  - label: "Style 2a"
+    prompt: "Graphic novel illustration panel in the style of Magic: The Gathering, RPG character aesthetic, painterly with expressive mark making that emphasizes emotional truth over photographic accuracy."
+    images: [14, 18]
+  - label: "Style 2b"
+    prompt: "Graphic novel illustration panel in the style of Magic: The Gathering, RPG character aesthetic with natural imperfections and tactile density, painterly but graphic with bold line work that is gritty and readable."
+    images: [15, 19]
+  - label: "Style 2c"
+    prompt: "Graphic novel illustration in the style of Magic: The Gathering, RPG character aesthetic with a fine art painterly quality applied to sequential art."
+    images: [16, 20]
+    chosen: true
+  - label: "Style 4"
+    prompt: "Graphic novel illustration in the style of the Walking Dead. (Add in whatever addition descriptive text is necessary to achieve this art style)"
+    images: [17, 21]
+
+# Sam's model choices on earlier Saga tests ("Run this prompt on <Model>") — recorded, not applied to the testrun
+sam_model_choices_on_tests:
+  - { image: 7, label: "Saga2", model: "Seedream 5.0" }
+  - { image: 6, label: "Saga3", model: "GPT Image 2.5 Flare" }
+  - note: "All style boards (#9-#21) ran on Higgsfield Soul. The testrun default is nano_banana_pro 2k (skill); Sam made no per-panel model choice."

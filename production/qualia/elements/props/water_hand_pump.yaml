@@ -1,0 +1,37 @@
+# Element: water hand pump (prop) — stage 03
+name: water_hand_pump
+display_name: Water Hand Pump
+aliases: [hand_pump, pump]
+category: prop
+element_id: null
+sheet_job_id: null
+status: not_started
+
+# Confirmed description — Sam confirmed 2026-11-24
+confirmed_description: >-
+  Cast iron pitcher-style hand pump, the kind historically used for well water. Mounted or
+  placed on a sturdy base. The paint is long gone — bare iron with surface oxidation, smooth
+  where hands have worked it for years, rough where they haven't. The spout curves downward in
+  a characteristic arc. This is a fully functional object that has been in use for a long
+  time.
+
+size_m: "TODO(sam): not given. Working assumption: ~0.45 m tall body plus handle, carried in two hands by Buho in 1.03.12."
+materials_and_wear: "bare cast iron, oxidized orange-brown in the recesses, burnished smooth on the handle grip and pitcher lip where hands work it"
+signature_feature: "the downward-curving spout arc and the long pivoting handle"
+location_in_set: "TODO(sam): resting place in the shop not given. Buho carries it in both hands in 1.03.12 (a repair job, presumably). Blocking places it on the counter until confirmed."
+panels_visible: [1.03.12]
+blocking_color: green   # handheld prop (0.08, 0.85, 0.18)
+
+sheet_prompt: >-
+  Prop design reference sheet, the same original cast-iron pitcher-style well water hand pump
+  shown in three consistent views in a row: front view, side view, and three-quarter view,
+  evenly spaced, identical object in every view, plain neutral grey seamless background with
+  no shadows from outside the frame, each object casting only its own small soft contact
+  shadow directly beneath it, professional prop model sheet presentation, a sturdy base, a
+  pitcher-shaped body, a long pivoting handle, a spout curving downward in a characteristic
+  arc, paint long gone, bare iron with surface oxidation, smooth and burnished where hands have
+  worked it for years and rough where they have not, a fully functional object long in use,
+  {{STYLE}}, soft even lighting, high-quality professional comic book prop design sheet, sharp,
+  4K, single object only, no people, no hands, no other props, no overlapping ghost images, no
+  stray shadows, no text, no labels, no watermark, no logos, no frame borders
+sheet_settings: { model: nano_banana_pro, aspect: "16:9", resolution: 2k }

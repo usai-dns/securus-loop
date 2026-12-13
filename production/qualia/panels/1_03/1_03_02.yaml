@@ -1,0 +1,78 @@
+# Panel 1.03.02 — scene 1.03a — fields modeled on Sam's B.2.4.6.1 example. {{STYLE}} and <<<name>>> are runner tokens.
+id: 1.03.02
+scene: 1.03a
+page: 1
+layout_cell: row B, 50% width, 66% page height
+title: Street outside Buho's shop; Essadi approaching
+description: >-
+  Eye level, locked, the cobbled road dead center as a leading line from the near foreground to the vanishing
+  point, the front door and one large window of the repair shop frame-left, the simple box-wrench silhouette
+  sign hanging upper left, Essadi as a small distant figure on the center line of the road walking toward
+  camera leaning on Essadi's cane
+description_source: >-
+  derived from the locked DoP (2026-11-24) and Sam's panel notes; Sam's A.7.1 action line is not in the
+  export — TODO(sam)
+dialogue: 'TODO(sam): dialogue not in source material'
+sound_notes: >-
+  lighthearted folksy tune starts; carries into the next scene [audio deprioritized for the testrun —
+  Sam, i2 2/5]
+characters:
+- essadi
+props:
+- essadi_cane
+zone: street
+artist_technique_sam: null
+dop_locked: >-
+  Eye level, locked camera, centered on the cobbled road as a leading line from near foreground to Essadi's
+  small distant figure. Shop entrance and window frame-left, box wrench sign upper left, the road carrying
+  straight to the vanishing point where Essadi walks toward us. Warm natural light from above. Timestamp:
+  4 sec [locked].
+camera:
+  id: CAM_1_03_02
+  see: blocking/scene_1_03.yaml#cameras
+  continuity_family: null
+timestamp_sec: 4
+timestamp_status: locked
+sam_timestamp_range_sec: 3-4
+requested_aspect: 0.75:1
+snapped_aspect: '3:4'
+aspect_note: >-
+  requested = Dennis's ratio table from the page layouts (w:h); snapped = nearest Higgsfield fixed ratio
+references:
+  elements:
+  - essadi
+  - essadi_cane
+  - galley
+  prior_panels: []
+  blender_comp_ref:
+    media_id: null
+    render: CAM render for 1.03.02 (stage 06)
+    required: false
+  style_reference: 'images #20/#16 once imported (optional, untested)'
+  medias_rule: layout media first, then only sheets of assets visible in this shot; at most 5 total
+  active_element_ids: resolved by the runner from elements/*.yaml element_id at run time
+image_prompt: >-
+  The reference images are design sheets and style references: match their designs exactly. Composition:
+  eye level, locked, the cobbled road dead center as a leading line from the near foreground to the vanishing
+  point, the front door and one large window of the repair shop frame-left, the simple box-wrench silhouette
+  sign hanging upper left, <<<essadi>>> as a small distant figure on the center line of the road walking
+  toward camera leaning on <<<essadi_cane>>>. LIGHT: warm natural daylight from above. {{STYLE}}, deep
+  focus, the road sharp to the vanishing point, exactly 1 character, no lettering on the sign, no vehicles,
+  no wires, no gray mannequins, no blocking geometry, no flat placeholder colors, no model sheet layouts,
+  no multiple views, no text, no lettering, no labels, no speech balloons, no watermark, no logos, no
+  frame borders, no weapons, no modern technology, no face paint
+model: nano_banana_pro
+resolution: 2k
+sam_model_choice: null
+prior_draft_model: Seedream_5.0 (Dennis C-code draft 2026-12-06; superseded by the nano_banana_pro default)
+status: not_started
+job_id: null
+approved_job_id: null
+notes: >-
+  This tall portrait composition lends itself to this composition. It is as though the camera is set outside
+  the front of Buhos shop, pointing up the street. On the left hand side of the frame we can see the front
+  door entrance, and one of the large windows. On the top left of the frame is the sign hung over the
+  shop, a simple silhouette of a box wrench. Down the center of the frame, the cobbled road stretches
+  into the distance. A figure in the distance (Essadi) can be seen walking towards the shop. For the animation
+  a lighthearted folksy tune is playing in the background, which will carry over into the next scene.
+env_element: galley (street facing)

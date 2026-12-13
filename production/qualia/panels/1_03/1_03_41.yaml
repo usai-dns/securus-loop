@@ -1,0 +1,75 @@
+# Panel 1.03.41 — scene 1.03a — fields modeled on Sam's B.2.4.6.1 example. {{STYLE}} and <<<name>>> are runner tokens.
+id: 1.03.41
+scene: 1.03a
+page: 7
+layout_cell: row C, full width
+title: 'Closing: Simon''s hands, foreshortened, his face behind'
+description: >-
+  Low angle, full width: Simon's hands huge in the foreground with dramatic foreshortening, holding steel
+  calipers and a small brass gear, long nimble fingers strong for his age, his face behind them looking
+  down at the work, deep field of focus — hands and face both sharp — the scene closing on the hands because
+  that is where the story lives
+description_source: >-
+  derived from the locked DoP (2026-11-24) and Sam's panel notes; Sam's A.7.1 action line is not in the
+  export — TODO(sam)
+dialogue: 'TODO(sam): dialogue not in source material'
+sound_notes: (none) [audio deprioritized for the testrun — Sam, i2 2/5]
+characters:
+- simon
+props:
+- mantle_clock
+zone: simon_bench_low
+artist_technique_sam: >-
+  low angle shot with Simons hands big (with dramatic foreshortening) in the foreground and his face in
+  the background. Deep field of focus.
+dop_locked: >-
+  ARTIST TECHNIQUE: low angle, Simon's hands big with dramatic foreshortening in the foreground, his face
+  in the background. Deep field of focus — both sharp. REVISED from prior locked wide at eye level. The
+  scene closes on Simon's hands, which are where the story lives. Full width. Timestamp: 4 sec [locked].
+camera:
+  id: CAM_1_03_41
+  see: blocking/scene_1_03.yaml#cameras
+  continuity_family: null
+timestamp_sec: 4
+timestamp_status: locked
+sam_timestamp_range_sec: 4-5
+requested_aspect: 2.35:1
+snapped_aspect: '21:9'
+aspect_note: >-
+  requested = Dennis's ratio table from the page layouts (w:h); snapped = nearest Higgsfield fixed ratio
+references:
+  elements:
+  - simon
+  - mantle_clock
+  prior_panels:
+  - 1.03.27
+  - 1.03.38
+  blender_comp_ref:
+    media_id: null
+    render: CAM render for 1.03.41 (stage 06)
+    required: true
+  style_reference: 'images #20/#16 once imported (optional, untested)'
+  medias_rule: layout media first, then only sheets of assets visible in this shot; at most 5 total
+  active_element_ids: resolved by the runner from elements/*.yaml element_id at run time
+image_prompt: >-
+  The first reference image is a gray 3D layout of this exact shot. Repaint that exact frame as a finished
+  illustration: keep the camera angle, perspective and the position, scale and orientation of every object
+  in frame exactly as the layout shows, do not move, add, remove, resize or re-aim anything. The other
+  reference images are design sheets: match their designs exactly. Frame, matching the layout: low angle,
+  full width: <<<simon>>>'s hands huge in the foreground with dramatic foreshortening, holding steel calipers
+  and a small brass gear, long nimble fingers strong for his age, his face behind them looking down at
+  the work, deep field of focus — hands and face both sharp — the scene closing on the hands because that
+  is where the story lives. every colored mannequin becomes the named character from its design sheet,
+  no flat blue, orange, magenta, cyan, green or yellow shapes may remain anywhere; LIGHT: warm bench light
+  on the hands, window daylight on the face, cool fill behind. {{STYLE}}, deep focus, both planes sharp,
+  exactly 1 character, no gray mannequins, no blocking geometry, no flat placeholder colors, no model
+  sheet layouts, no multiple views, no text, no lettering, no labels, no speech balloons, no watermark,
+  no logos, no frame borders, no weapons, no modern technology, no face paint
+model: nano_banana_pro
+resolution: 2k
+sam_model_choice: null
+prior_draft_model: Seedream_5.0 (Dennis C-code draft 2026-12-06; superseded by the nano_banana_pro default)
+status: not_started
+job_id: null
+approved_job_id: null
+notes: (none)

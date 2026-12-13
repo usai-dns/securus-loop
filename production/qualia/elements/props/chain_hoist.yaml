@@ -1,0 +1,37 @@
+# Element: chain hoist (prop) — stage 03
+name: chain_hoist
+display_name: Chain Hoist
+category: prop
+element_id: null
+sheet_job_id: null
+status: not_started
+
+# Confirmed description — Sam confirmed as matching intent 2026-11-24 ("I liked all your prop descriptions, lets put those in.")
+confirmed_description: >-
+  Heavy-duty manual chain block hoist, forged iron construction, clearly pre-electrical in
+  manufacture. The lift hook and load hook both show significant wear. The chain is
+  thick-linked and hand-drawn. There are no manufacturer markings visible — it reads as an
+  artifact, not a product. Currently suspended from a ceiling beam above Buho's workbench,
+  centered over a cleared work surface. Used for lifting heavy mechanical assemblies.
+
+size_m: "TODO(sam): not given. Working assumption for blocking: block body ~0.35 m tall, chain fall ~1.5 m, hooks ~0.15 m."
+materials_and_wear: "forged iron, dark with handling, polished bright on the wear faces of both hooks and the chain links; no paint, no stamps or markings"
+signature_feature: "the two worn hooks and the thick hand-drawn chain hanging in a loop"
+location_in_set: "ceiling beam, centered over a cleared work surface. TODO(sam): the description says 'above Buho's workbench' — the shop geometry has Simon's and Reem's benches; confirm whether there is a third (Buho's) work surface or which bench the hoist hangs over. The 2026-12-13 shop test render hung it over open floor."
+panels_visible: "wide interiors where the beam is in frame (1.03.03, 1.03.07, 1.03.24, 1.03.34, 1.03.37) — per blocking, not guaranteed"
+blocking_color: yellow   # set prop (1.0, 0.82, 0.05)
+
+sheet_prompt: >-
+  Prop design reference sheet, the same original manual chain block hoist shown in three
+  consistent views in a row: front view, side view, and three-quarter view, evenly spaced,
+  identical object in every view, plain neutral grey seamless background with no shadows from
+  outside the frame, each object casting only its own small soft contact shadow directly
+  beneath it, professional prop model sheet presentation, a heavy-duty hand-operated chain
+  block hoist hanging from a short length of beam, forged iron construction, clearly
+  pre-electrical, thick-linked hand-drawn chain, a lift hook above and a load hook below both
+  worn bright at their bearing faces, no manufacturer markings, dark handled iron, reads as an
+  artifact not a product, {{STYLE}}, soft even lighting, high-quality professional comic book
+  prop design sheet, sharp, 4K, single object only, no people, no hands, no other props, no
+  overlapping ghost images, no stray shadows, no text, no labels, no watermark, no logos, no
+  frame borders
+sheet_settings: { model: nano_banana_pro, aspect: "16:9", resolution: 2k }

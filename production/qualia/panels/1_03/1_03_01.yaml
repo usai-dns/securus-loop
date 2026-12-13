@@ -1,0 +1,75 @@
+# Panel 1.03.01 — scene 1.03a — fields modeled on Sam's B.2.4.6.1 example. {{STYLE}} and <<<name>>> are runner tokens.
+id: 1.03.01
+scene: 1.03a
+page: 1
+layout_cell: row A, full width, 33% page height
+title: 'Establishing: Galley from the hill through the branches'
+description: >-
+  High angle looking down from a slight rise through slightly out-of-focus foreground tree branches and
+  leaves, a small bird perched soft-focus off to one side of the foreground, the river catching light
+  in the middle distance as it leaves a canyon, land flattening toward dense forest, the town of Galley
+  pressed against the forest edge far below with its conspicuous bell tower above the rooflines and a
+  working lumberyard at its edge, only specks of ambient town life at that distance, three distinct spatial
+  layers with strong atmospheric perspective
+description_source: >-
+  derived from the locked DoP (2026-11-24) and Sam's panel notes; Sam's A.7.1 action line is not in the
+  export — TODO(sam)
+dialogue: 'TODO(sam): dialogue not in source material'
+sound_notes: >-
+  bird chirps briefly then flies off screen [audio deprioritized for the testrun — Sam, i2 2/5]
+characters: []
+props: []
+zone: galley_hill
+artist_technique_sam: null
+dop_locked: >-
+  High angle looking down through foreground tree branches (slightly out of focus, natural dappled light)
+  toward Galley in the distance. River visible as a landmark between the high ground and the town. Bird
+  perched in soft foreground, town pressed against the forest edge. Atmospheric perspective on the background.
+  REVISED from prior flat establishing shot. Timestamp: 6 sec [locked] — the bird needs time to register,
+  chirp, and exit.
+camera:
+  id: CAM_1_03_01
+  see: blocking/scene_1_03.yaml#cameras
+  continuity_family: null
+timestamp_sec: 6
+timestamp_status: locked
+sam_timestamp_range_sec: 5-6
+requested_aspect: 2.35:1
+snapped_aspect: '21:9'
+aspect_note: >-
+  requested = Dennis's ratio table from the page layouts (w:h); snapped = nearest Higgsfield fixed ratio
+references:
+  elements:
+  - galley
+  prior_panels: []
+  blender_comp_ref:
+    media_id: null
+    render: CAM render for 1.03.01 (stage 06)
+    required: false
+  style_reference: 'images #20/#16 once imported (optional, untested)'
+  medias_rule: layout media first, then only sheets of assets visible in this shot; at most 5 total
+  active_element_ids: resolved by the runner from elements/*.yaml element_id at run time
+image_prompt: >-
+  The reference images are design sheets and style references: match their designs exactly. Composition:
+  high angle looking down from a slight rise through slightly out-of-focus foreground tree branches and
+  leaves, a small bird perched soft-focus off to one side of the foreground, the river catching light
+  in the middle distance as it leaves a canyon, land flattening toward dense forest, the town of Galley
+  pressed against the forest edge far below with its conspicuous bell tower above the rooflines and a
+  working lumberyard at its edge, only specks of ambient town life at that distance, three distinct spatial
+  layers with strong atmospheric perspective. LIGHT: warm natural daylight from above, dappled through
+  the canopy, haze softening the distance. {{STYLE}}, foreground branches and bird soft, middle and far
+  layers progressively hazier, no people, no readable people, no named figures, no vehicles, no wires,
+  no gray mannequins, no blocking geometry, no flat placeholder colors, no model sheet layouts, no multiple
+  views, no text, no lettering, no labels, no speech balloons, no watermark, no logos, no frame borders,
+  no weapons, no modern technology, no face paint
+model: nano_banana_pro
+resolution: 2k
+sam_model_choice: null
+prior_draft_model: Seedream_5.0 (Dennis C-code draft 2026-12-06; superseded by the nano_banana_pro default)
+status: not_started
+job_id: null
+approved_job_id: null
+notes: >-
+  This establishing shot should seem as though it is looking down on Galley from distant hill through
+  the branches of a tree. The branches and leaves are slightly out of focus, as is the small bird perched
+  off to the side. For the animation the bird can be heard chirping briefly before flying off screen.

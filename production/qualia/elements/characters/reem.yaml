@@ -1,0 +1,78 @@
+# Element: Reem (character) — stage 02
+name: reem
+display_name: Reem
+category: character
+element_id: null
+turnaround_job_id: null
+expression_job_id: null
+status: not_started
+height_m: null              # TODO(sam). Dennis's DoP draft notes "Reem is taller and confident" (relative to Simon)
+
+role: "Red Guard; significant presence across Book 1 (doc §6). In 1.03a he is the other brother at the second workbench."
+family: "Buho's grandchild; Simon's brother"
+
+# Sam's verbatim direction
+sam_verbatim:
+  - "Add in your notes on how whenever Simon is threatened or uncomfortable, Reems protectiveness will kick in, and his attention will snap to whatever is going on."   # i2 1/5
+  - "Add into the notes section of appropriate panels how Reems emotions are the most readable in the frame."                                                     # i2 1/5
+  - "Reem: use Lewis Tan from one of his younger roles, preferably one with a buzz cut if you can find it."                                                          # i2 5/5, casting reference for image pulls only
+  - "Reems workbench and his side of the room should be disorganized, messy, and be a reflection of the disparity between his mechanical aptitude and Simons."       # i2 2/5
+
+identity:
+  age: "older than Simon (Dennis working seed: early-to-mid twenties). TODO(sam): confirm."
+  build: "athletic, physically capable (working seed). TODO(sam): confirm."
+  skin: "TODO(sam): not in export"
+  face: "the most emotionally readable face in any frame he occupies — his face doesn't hold back what his body is feeling"
+  eyes: "TODO(sam)"
+  brows: "TODO(sam)"
+  hair: "buzz cut / close-cropped (Sam's casting note asks for a buzz cut)"
+  facial_hair: "TODO(sam) (default none)"
+  behavior:
+    - "protectiveness snap: when Simon is threatened or uncomfortable, Reem's attention snaps to it — reflex, not decision; his body orients toward the threat before he has consciously chosen to react (pinned to 1.03.13; standing note whenever both boys are in frame and something is wrong)"
+    - "mechanical aptitude lower than Simon's; his bench is messy"
+  wardrobe: "workshop clothing with a Red Guard undertone beneath the civilian surface (working seed). TODO(sam): garments; a wardrobe color that separates him from Simon."
+  do_not_include:
+    - "visible weapons or armor in 1.03a (facility-safe; he is at a workbench)"
+    - "jewelry, accessories, bags on the sheet"
+
+likeness_policy: "as simon.yaml — actor named for image pulls only; sheets are generated from the description; no real-person likeness."
+
+workspace_signature_features:
+  - "buzz cut silhouette"
+  - "broader shoulders / taller than Simon"
+  - "open, legible expressions"
+
+turnaround_prompt: >-
+  Character turnaround model sheet, four consistent full-body views in a row: front view,
+  three-quarter view, side profile, and back view, evenly spaced, each figure standing upright
+  in a neutral relaxed pose with arms at the sides, full head-to-toe framing with both feet
+  visible, identical original character on all views, plain neutral grey seamless background,
+  professional character model sheet presentation, {{STYLE}}, understated expressive face, a
+  young man older than his brother with an athletic capable build and an open readable face,
+  {{TODO_sam:skin}}, {{TODO_sam:eyes}}, {{TODO_sam:brows}}, very short buzz-cut hair,
+  {{TODO_sam:facial_hair}}, wearing {{TODO_sam:wardrobe_head_to_toe}} worn workshop clothing,
+  no jewelry, no accessories, no bag, no weapons, soft even lighting with gentle form shading,
+  high-quality professional comic book character design sheet, sharp, 4K, single character
+  only, no other people, no extra figures beyond the four views, no props, no text, no labels,
+  no watermark, no logos, no frame borders, no distorted anatomy, no extra fingers, the
+  character is original and does not resemble any real person or existing copyrighted character
+turnaround_settings: { model: nano_banana_pro, aspect: "16:9", resolution: 2k }
+
+expression_prompt: >-
+  Character expression sheet of the exact same original character shown in the reference
+  turnaround image, matching face, hair, skin, wardrobe and art style exactly, a three-by-three
+  grid of head-and-shoulders portraits, evenly spaced, consistent scale, framing and lighting
+  across all nine panels, plain neutral grey seamless background. Top row, neutral: front view,
+  three-quarter view, side profile. Middle row: easy good humor mid-sentence, pointing off
+  frame (three-quarter), head just snapped up, alert, eyes locked on something off frame
+  (front), protective tension forming, jaw set (three-quarter). Bottom row: anger held back
+  (front), worry for his brother (three-quarter), quiet after a hard moment (profile). Every
+  expression fully legible — this face hides nothing. Identical face in every panel:
+  {{TODO_sam:restate_face}}, buzz-cut hair, workshop collar visible at the bottom of each
+  panel. {{STYLE}}, soft even lighting, high-quality professional comic book character
+  expression sheet, sharp, 4K, single character only, no other people, no props, no text, no
+  labels, no panel numbers, no watermark, no logos, no distorted anatomy, the character is
+  original and does not resemble any real person or existing copyrighted character
+expression_settings: { model: nano_banana_pro, aspect: "1:1", resolution: 2k, image_references: [turnaround_job_id] }
+
+panels_present: [1.03.03, 1.03.04, 1.03.05, 1.03.07, 1.03.11, 1.03.13, 1.03.24, 1.03.26, 1.03.29, 1.03.34, 1.03.37, 1.03.40]

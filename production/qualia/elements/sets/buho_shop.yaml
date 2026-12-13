@@ -1,0 +1,67 @@
+# Element: Buho's repair shop, interior (environment) — stage 04
+name: buho_shop
+display_name: "Buho's Shop (interior)"
+aliases: [shop_interior]
+category: environment
+element_id: null
+master_job_id: null
+status: not_started
+camera_faces: "+Y (from just inside the front door toward the counter and back wall) — include this element only on shots facing the same way (1.03.03, 1.03.05, 1.03.07, 1.03.24, 1.03.34, 1.03.37)"
+jutsu_3d_project_id: null     # created once at stage 04; see blocking/scene_1_03.yaml
+
+# Fixed geometry facts (locked by Sam's notes + DoP; see sources)
+geometry_facts:
+  - "Two workbenches against OPPOSITE walls, very different from each other (Sam, 1.03.7 correction + i2 2/5)."
+  - "Simon's bench = LEFT wall as seen from the front door (frame-left in the entrance-facing wide shots 1.03.3/1.03.7/1.03.24): hyper-organized, tools on the wall near it tightly spaced — 'reflecting his mind'."
+  - "Reem's bench = RIGHT wall: disorganized, messy — 'a reflection of the disparity between his mechanical aptitude and Simons'."
+  - "Front wall faces the street: front door (opens inward) with a bell above it that rings when the door opens (1.03.6); two large windows flank the door; the windows are the primary interior light source (1.03.9)."
+  - "A sign hangs over the shop outside: a simple silhouette of a box wrench (1.03.2)."
+  - "Counter and shelving in the depth of the shop; Buho walks back to 'the shelves' (1.03.9). Zones: counter area, Simon's workbench, the shelves, the front window."
+  - "Chain hoist from a ceiling beam over a cleared work surface (location TODO(sam), see chain_hoist.yaml)."
+  - "Plank floor (Essadi's cane audible on it)."
+  - "Low-technology community: only what a repair shop in such a town would plausibly contain — hand tools, the confirmed mechanical props, 'the organized chaos of honest work'. Nothing of Buho's other life (no Skritter tracking, no electronics). No plunger, no helmet (those are at the river stash spot)."
+
+# Sam verbatim (i2 2/5, 2026-11-24)
+sam_verbatim:
+  - "It should be in the descriptions that the two workbenches are very different. Simons workbench and all the tools on the wall near it should be hyper organized and tightly spaced reflecting his mind. Reems workbench and his side of the room should be disorganized, messy, and be a reflection of the disparity between his mechanical aptitude and Simons."
+  - "You mixed this location up with the stash spot near the river. The plunger and the helmet are located there, not in the shop."
+
+# Dimensions — from Dennis's Blender model prompt (2026-11-20). NOT Sam-confirmed: TODO(sam) review.
+dimensions_m:
+  width_x: 7.0
+  depth_y: 9.0
+  ceiling_z: 3.0
+  front_door: { width: 1.0, height: 2.1, position: "centered on front wall, opens inward" }
+  front_windows: { count: 2, width: 1.5, height: 1.2, sill: 0.9, position: "flanking the door" }
+  counter: { length: 1.8, height: 0.9, depth: 0.6, note: "Blender prompt says both 'perpendicular to the front wall' and 'parallel to the front wall, facing the door' ~1.5 m in — contradictory; TODO(sam). Blocking uses parallel, ~2.0 m in." }
+  shelving_behind_counter: { width: 2.0, height: 2.0, depth: 0.4, shelves: 5 }
+  workbenches: { length: 3.0, height: 0.9, depth: 0.75, note: "flush against left and right walls, running from about the counter line toward the back" }
+  tool_walls: "panels above bench height on left, right and back walls (2.0 x 1.0, mounted at 1.0)"
+  lamps: "4 hanging fixtures in a 2x2 grid at 2.3 m over the main workspace"
+  floor: "wooden planks"
+
+master_prompt: >-
+  Wide establishing shot of an empty interior environment, no people, a small single-story
+  repair shop in a rural low-technology town seen from just inside the front door looking
+  toward the back, plank floor, timber ceiling beams with four simple hanging lamps, a long
+  wooden counter across the middle distance with a tall five-shelf unit of parts and jars
+  behind it, on the LEFT wall a long workbench that is hyper-organized — every hand tool hung
+  in tight precise rows on the wall board above it, parts in labeled-looking but unlettered
+  tins, a vise, a small lamp — on the RIGHT wall an identical bench that is a mess — tools
+  scattered, things piled and stacked, oily rags, a half-built contraption — a heavy forged-iron
+  chain block hoist hanging from a ceiling beam over a cleared work surface, in the FOREGROUND
+  edges the two large front windows flanking the door pour warm daylight into the room as the
+  primary light source, dust in the light, surfaces of worn wood, bare iron and brass, the
+  atmosphere of decades of honest work, {{STYLE}}, warm window light from behind the camera
+  with cool violet shadow in the depth, high-quality professional comic book background art,
+  sharp, 4K, no people, no characters, no animals, no mantle clock, no water hand pump, no
+  electronics, no screens, no wiring, no text, no lettering, no labels, no watermark, no
+  logos, no frame borders
+master_settings: { model: nano_banana_pro, aspect: "16:9", resolution: 2k }
+
+prior_runs:
+  - job_id: b7d7b7ed-7ec2-4a84-8893-f65a120fbdd9   # renders/test-2026-12-13/03_buho_shop_master.png
+    served_model: nano_banana_2
+    verdict: "test; all geometry facts present; gibberish lettering on tool labels; hoist over open floor; NOT approved — awaiting Sam on bench sides and look"
+
+top_plan_render: "required at stage 04 (roof hidden) — see blocking file"

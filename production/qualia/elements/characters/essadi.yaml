@@ -1,0 +1,82 @@
+# Element: Essadi (character) — stage 02
+name: essadi
+display_name: Essadi
+full_name_note: "Dennis's earlier bible read gives 'Ali Essadi' (thread 2026-11-09). TODO(sam): confirm."
+category: character
+element_id: null
+turnaround_job_id: null
+expression_job_id: null
+status: not_started
+height_m: null              # TODO(sam). Smaller than Buho.
+
+role: "antagonist presence in 1.03a; an elder who speaks (or believes he speaks) for the people of Galley; brings a stopped mantle clock for repair"
+
+# Sam's verbatim direction
+sam_verbatim:
+  - "Add in your notes on his behavioral context, physicality, and moral disgust towards Simon. I also like the idea about contrasting his physical diminishment with his social inflation - he should seem imposing to the boys because he seems to speak for the people of the town, but he does not intimidate Buho in the least. Add in Essadis cane into the Elements ID set (A.4.3.4) and give it a distinctive description appropriate to the rural environment, perhaps something that has a natural-looking bulb at the top fit to his hand."   # i2 1/5
+  - "Essadi: use F. Murray Abraham from Amadeus as a reference"   # i2 5/5, casting reference for image pulls only
+  - "Notes - Essadi is leaning heavily on his cane."              # Sam's example panel fields (1.03.11), 2026-11-20
+
+identity:
+  age: "older than Buho (Dennis: 'older, and slower'). Working seed: 60s. TODO(sam): confirm."
+  build: "slight, physically diminished, smaller than Buho"
+  skin: "TODO(sam)"
+  face: "compressed moral disgust and social inflation at once; mouth tightens when he has to acknowledge Simon exists; does not look at Simon directly when speaking about him"
+  eyes: "TODO(sam)"
+  brows: "TODO(sam)"
+  hair: "TODO(sam): not in export"
+  facial_hair: "TODO(sam)"
+  physicality: "moves with the deliberate economy of a man who has learned to make diminishment look like dignity; leans heavily on his cane; the cane is audible on the plank floor with every step (1.03.10)"
+  behavior:
+    - "carries himself as though the weight of community opinion sits on his shoulders and he has chosen to bear it — imposing to the boys, tiresome to Buho"
+    - "moral disgust toward Simon is quiet and settled, not loud"
+    - "accusatory pointing finger (1.03.30)"
+  wardrobe: "formal, conservative elder clothing appropriate to a rural low-technology town (working seed). TODO(sam): garments and color."
+  do_not_include:
+    - "period costume or powdered wig from the casting reference (explicitly flagged as interference)"
+    - "weapons"
+
+props_owned: [essadi_cane, mantle_clock]
+
+likeness_policy: "as simon.yaml — actor named for image pulls only; sheets generated from the description; no real-person likeness."
+
+workspace_signature_features:
+  - "narrow, upright, stiff silhouette with the cane as a third leg"
+  - "tight mouth"
+  - "formal dark elder clothing against the workshop's browns"
+
+turnaround_prompt: >-
+  Character turnaround model sheet, four consistent full-body views in a row: front view,
+  three-quarter view, side profile, and back view, evenly spaced, each figure standing upright
+  in a neutral pose with arms at the sides, full head-to-toe framing with both feet visible,
+  identical original character on all views, plain neutral grey seamless background,
+  professional character model sheet presentation, {{STYLE}}, understated expressive face, a
+  slight, physically diminished old man who holds himself stiffly upright with brittle
+  dignity, {{TODO_sam:skin}}, a narrow face with a tight disapproving mouth, {{TODO_sam:eyes}},
+  {{TODO_sam:brows}}, {{TODO_sam:hair}}, {{TODO_sam:facial_hair}}, wearing
+  {{TODO_sam:wardrobe_head_to_toe}} formal conservative elder clothing of a rural low-technology
+  town, no jewelry, no accessories, no bag, no cane on this sheet, soft even lighting with
+  gentle form shading, high-quality professional comic book character design sheet, sharp, 4K,
+  single character only, no other people, no extra figures beyond the four views, no props, no
+  text, no labels, no watermark, no logos, no frame borders, no distorted anatomy, no extra
+  fingers, the character is original and does not resemble any real person or existing
+  copyrighted character
+turnaround_settings: { model: nano_banana_pro, aspect: "16:9", resolution: 2k }
+
+expression_prompt: >-
+  Character expression sheet of the exact same original character shown in the reference
+  turnaround image, matching face, hair, skin, wardrobe and art style exactly, a three-by-three
+  grid of head-and-shoulders portraits, evenly spaced, consistent scale, framing and lighting
+  across all nine panels, plain neutral grey seamless background. Top row, neutral: front view,
+  three-quarter view, side profile. Middle row: squinting disgust at something small below him
+  (three-quarter), tight-mouthed contempt refusing to look at someone directly (profile),
+  self-important declaration mid-sentence (front). Bottom row: cold anger (front), accusatory
+  intensity, chin raised (three-quarter), stiff dignity in retreat (three-quarter). Identical
+  face in every panel: {{TODO_sam:restate_face_and_hair}}, formal collar visible at the bottom
+  of each panel. {{STYLE}}, soft even lighting, high-quality professional comic book character
+  expression sheet, sharp, 4K, single character only, no other people, no props, no text, no
+  labels, no panel numbers, no watermark, no logos, no distorted anatomy, the character is
+  original and does not resemble any real person or existing copyrighted character
+expression_settings: { model: nano_banana_pro, aspect: "1:1", resolution: 2k, image_references: [turnaround_job_id] }
+
+panels_present: [1.03.02, 1.03.05, 1.03.06, 1.03.10, 1.03.14, 1.03.15, 1.03.16, 1.03.17, 1.03.18, 1.03.20, 1.03.22, 1.03.23, 1.03.30, 1.03.31, 1.03.33, 1.03.34, 1.03.35]

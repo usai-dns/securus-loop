@@ -1,0 +1,87 @@
+# Panel 1.03.03 — scene 1.03a — fields modeled on Sam's B.2.4.6.1 example. {{STYLE}} and <<<name>>> are runner tokens.
+id: 1.03.03
+scene: 1.03a
+page: 1
+layout_cell: row B right, 25% width, ~22% height
+title: 'Wide interior master: both brothers at their benches'
+description: >-
+  Wide interior from just inside the front door looking toward the back of the shop: Simon frame-left,
+  bent over his hyper-organized bench with absorbed reverent focus, both hands on small clock parts; Reem
+  frame-right working at his messy bench; the full depth of the shop between them — counter, back shelving,
+  tool walls; Simon's tool wall in tight ordered rows, Reem's side scattered and piled; chain hoist
+description_source: >-
+  derived from the locked DoP (2026-11-24) and Sam's panel notes; Sam's A.7.1 action line is not in the
+  export — TODO(sam)
+dialogue: 'TODO(sam): dialogue not in source material'
+sound_notes: >-
+  folksy tune carries over; fades as dialogue picks up [audio deprioritized for the testrun — Sam, i2
+  2/5]
+characters:
+- simon
+- reem
+props:
+- chain_hoist
+- mantle_clock
+zone: shop_wide
+artist_technique_sam: null
+dop_locked: >-
+  Wide interior, locked camera. Simon frame-left at his bench, Reem frame-right at his, the full depth
+  of the shop visible between them — counter, shelving, tool walls. Both brothers working, the shop encompassed.
+  Sound crossfade from exterior folksy tune beginning to fade. Timestamp: 6 sec [locked].
+camera:
+  id: CAM_A_master
+  see: blocking/scene_1_03.yaml#cameras
+  continuity_family: A
+timestamp_sec: 6
+timestamp_status: locked
+sam_timestamp_range_sec: 5-6
+requested_aspect: '1:1'
+snapped_aspect: '1:1'
+aspect_note: >-
+  requested = Dennis's ratio table from the page layouts (w:h); snapped = nearest Higgsfield fixed ratio
+references:
+  elements:
+  - simon
+  - reem
+  - chain_hoist
+  - mantle_clock
+  - buho_shop
+  prior_panels: []
+  blender_comp_ref:
+    media_id: 1ab4f13e-fb04-4186-9048-e0906019b95d
+    render: CAM render for 1.03.03 (stage 06)
+    required: true
+    note: >-
+      v1 layout from REGISTRY.md (2026-12-13); v2 mirrored re-render pending — re-import and replace
+  style_reference: 'images #20/#16 once imported (optional, untested)'
+  medias_rule: layout media first, then only sheets of assets visible in this shot; at most 5 total
+  active_element_ids: resolved by the runner from elements/*.yaml element_id at run time
+image_prompt: >-
+  The first reference image is a gray 3D layout of this exact shot. Repaint that exact frame as a finished
+  illustration: keep the camera angle, perspective and the position, scale and orientation of every object
+  in frame exactly as the layout shows, do not move, add, remove, resize or re-aim anything. The other
+  reference images are design sheets: match their designs exactly. Frame, matching the layout: wide interior
+  from just inside the front door looking toward the back of the shop: the blue mannequin at the left-wall
+  bench is <<<simon>>> frame-left, bent over his hyper-organized bench with absorbed reverent focus, both
+  hands on small clock parts; the magenta mannequin at the right-wall bench is <<<reem>>> frame-right
+  working at his messy bench; the full depth of the shop between them — counter, back shelving, tool walls;
+  Simon's tool wall in tight ordered rows, Reem's side scattered and piled; the yellow block on the ceiling
+  beam is the <<<chain_hoist>>>. every colored mannequin becomes the named character from its design sheet,
+  no flat blue, orange, magenta, cyan, green or yellow shapes may remain anywhere; the environment matches
+  the Buho's shop design sheet; LIGHT: daylight through the two large front windows behind the camera
+  is the warm amber key, cool violet fill deepening toward the back wall, the four hanging lamps as small
+  warm practicals. {{STYLE}}, deep focus, exactly 2 characters, no gray mannequins, no blocking geometry,
+  no flat placeholder colors, no model sheet layouts, no multiple views, no text, no lettering, no labels,
+  no speech balloons, no watermark, no logos, no frame borders, no weapons, no modern technology, no face
+  paint
+model: nano_banana_pro
+resolution: 2k
+sam_model_choice: null
+prior_draft_model: Seedream_5.0 (Dennis C-code draft 2026-12-06; superseded by the nano_banana_pro default)
+status: not_started
+job_id: null
+approved_job_id: null
+notes: >-
+  Simon is at one of the workbenches and Reem is at the other one. The shot is a wide enough angle to
+  encompass the majority of the shops interior. The animation has the same light-hearted tune carrying
+  over from previous scene. The background music fades as the dialog picks up.

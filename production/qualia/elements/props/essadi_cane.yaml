@@ -1,0 +1,41 @@
+# Element: Essadi's cane (prop) — stage 03  (Elements ID set A.4.3.4)
+name: essadi_cane
+display_name: "Essadi's Cane"
+category: prop
+element_id: null
+sheet_job_id: null
+status: not_started
+
+# Sam's direction (i2 1/5): "give it a distinctive description appropriate to the rural
+# environment, perhaps something that has a natural-looking bulb at the top fit to his hand."
+# Confirmed description — Sam: "Essadis Cane: as I described" (i2 5/5, 2026-11-24)
+confirmed_description: >-
+  A walking cane cut from a mature hardwood — the wood grain runs the full length, unvarnished,
+  polished smooth by long use. The shaft is straight but the handle is not carved or added —
+  it is a natural growth node at the top of the branch where it split from the tree, shaped by
+  nature and then refined by hand. The knob fits the palm specifically, as though it was chosen
+  for this hand. Dark with age and handling. Iron ferrule at the tip, worn nearly flat.
+extra_note: "It belongs to this landscape — it looks like it came from the same forest Galley is pressed against. (Dennis, confirmed in the same pass)"
+
+size_m: "TODO(sam): not given. Blocking assumes 0.90 m, hand height for a slight old man."
+materials_and_wear: "unvarnished hardwood dark with age and handling, grain visible full length; iron ferrule worn nearly flat"
+signature_feature: "the natural growth-node knob at the top, palm-fitted"
+owner: essadi
+sound: "audible on the plank floor with each step (1.03.10, Sam's note)"
+panels_visible: [1.03.02 (distant), 1.03.10, 1.03.11 (Sam's example: leaning heavily), 1.03.14, 1.03.15, 1.03.16, 1.03.17, 1.03.18, 1.03.20, 1.03.22, 1.03.23, 1.03.31, 1.03.33, 1.03.34, 1.03.35]
+blocking_color: green   # handheld prop
+
+sheet_prompt: >-
+  Prop design reference sheet, the same original walking cane shown in three consistent views
+  in a row: full-length front view, full-length side view, and a close three-quarter view of
+  the handle, evenly spaced, identical object in every view, plain neutral grey seamless
+  background with no shadows from outside the frame, each object casting only its own small
+  soft contact shadow directly beneath it, professional prop model sheet presentation, a cane
+  cut from a mature hardwood branch with the grain running its full length, unvarnished and
+  polished smooth by long use, the shaft straight, the handle not carved but a natural growth
+  node where the branch split from the tree, shaped by nature and refined by hand, a knob that
+  fits a palm, wood dark with age and handling, an iron ferrule at the tip worn nearly flat,
+  {{STYLE}}, soft even lighting, high-quality professional comic book prop design sheet, sharp,
+  4K, single object only, no people, no hands, no other props, no overlapping ghost images, no
+  stray shadows, no text, no labels, no watermark, no logos, no frame borders
+sheet_settings: { model: nano_banana_pro, aspect: "16:9", resolution: 2k }

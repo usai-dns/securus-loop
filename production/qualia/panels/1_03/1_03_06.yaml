@@ -1,0 +1,76 @@
+# Panel 1.03.06 — scene 1.03a — fields modeled on Sam's B.2.4.6.1 example. {{STYLE}} and <<<name>>> are runner tokens.
+id: 1.03.06
+scene: 1.03a
+page: 2
+layout_cell: row A, 40%
+title: The door opens; the bell rings
+description: >-
+  Medium shot on the front door as it swings inward, the small brass bell on its bracket above the door
+  frame mid-ring, warm exterior light flooding through the opening and backlighting the entering silhouette
+  — Essadi leaning on Essadi's cane at the threshold
+description_source: >-
+  derived from the locked DoP (2026-11-24) and Sam's panel notes; Sam's A.7.1 action line is not in the
+  export — TODO(sam)
+dialogue: 'TODO(sam): dialogue not in source material'
+sound_notes: >-
+  bell rings as the door opens; Simon's voice a little distant [audio deprioritized for the testrun —
+  Sam, i2 2/5]
+characters:
+- essadi
+props:
+- essadi_cane
+zone: door
+artist_technique_sam: null
+dop_locked: >-
+  Medium shot on the door as it opens, bell visible and ringing above it. Simon's voice slightly distant.
+  Eye level. Warm window light backlighting the opening door. Timestamp: 3 sec [locked].
+camera:
+  id: CAM_1_03_06
+  see: blocking/scene_1_03.yaml#cameras
+  continuity_family: null
+timestamp_sec: 3
+timestamp_status: locked
+sam_timestamp_range_sec: 2-3
+requested_aspect: 1.2:1
+snapped_aspect: '5:4'
+aspect_note: >-
+  requested = Dennis's ratio table from the page layouts (w:h); snapped = nearest Higgsfield fixed ratio
+references:
+  elements:
+  - essadi
+  - essadi_cane
+  prior_panels:
+  - 1.03.02
+  - 1.03.03
+  blender_comp_ref:
+    media_id: null
+    render: CAM render for 1.03.06 (stage 06)
+    required: true
+  style_reference: 'images #20/#16 once imported (optional, untested)'
+  medias_rule: layout media first, then only sheets of assets visible in this shot; at most 5 total
+  active_element_ids: resolved by the runner from elements/*.yaml element_id at run time
+image_prompt: >-
+  The first reference image is a gray 3D layout of this exact shot. Repaint that exact frame as a finished
+  illustration: keep the camera angle, perspective and the position, scale and orientation of every object
+  in frame exactly as the layout shows, do not move, add, remove, resize or re-aim anything. The other
+  reference images are design sheets: match their designs exactly. Frame, matching the layout: medium
+  shot on the front door as it swings inward, the small brass bell on its bracket above the door frame
+  mid-ring, warm exterior light flooding through the opening and backlighting the entering silhouette
+  — the orange mannequin is <<<essadi>>> leaning on <<<essadi_cane>>> at the threshold. every colored
+  mannequin becomes the named character from its design sheet, no flat blue, orange, magenta, cyan, green
+  or yellow shapes may remain anywhere; LIGHT: strong warm backlight from the open door, the interior
+  around it in cool shadow. {{STYLE}}, door and bell sharp, silhouette slightly soft in the glare, exactly
+  1 character, no gray mannequins, no blocking geometry, no flat placeholder colors, no model sheet layouts,
+  no multiple views, no text, no lettering, no labels, no speech balloons, no watermark, no logos, no
+  frame borders, no weapons, no modern technology, no face paint
+model: nano_banana_pro
+resolution: 2k
+sam_model_choice: null
+prior_draft_model: Seedream_5.0 (Dennis C-code draft 2026-12-06; superseded by the nano_banana_pro default)
+status: not_started
+job_id: null
+approved_job_id: null
+notes: >-
+  A bell can be seen above the door ringing as it opens. For the animation the ringing bell can be heard,
+  and Simons voice is a little distant.
+visibility_flag: 'TODO(sam): whether Essadi is visible in this frame or only the door and bell'

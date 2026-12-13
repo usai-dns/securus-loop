@@ -1,0 +1,94 @@
+# Panel 1.03.11 — scene 1.03a — fields modeled on Sam's B.2.4.6.1 example. {{STYLE}} and <<<name>>> are runner tokens.
+id: 1.03.11
+scene: 1.03a
+page: 2
+layout_cell: row C, 60%
+title: Close-up Reem, mid-sentence
+description: >-
+  Close-up, Reem, his face carrying the full emotional weight of the moment — mid-sentence, one hand raised
+  pointing off frame toward Simon's bench, open good humor just beginning to shift as he registers the
+  visitor, every feeling legible
+description_source: >-
+  derived from the locked DoP (2026-11-24) and Sam's panel notes; Sam's A.7.1 action line is not in the
+  export — TODO(sam)
+dialogue: 'Reem: (pointing off frame) It guides the drive chain between - oh!'
+sound_notes: >-
+  Reem's dialogue begins; carries into 1.03.12 [audio deprioritized for the testrun — Sam, i2 2/5]
+characters:
+- reem
+props: []
+zone: reem_bench
+artist_technique_sam: null
+dop_locked: >-
+  Close-up, Reem. His emotions most readable in frame. Reem's dialogue beginning here, carrying over into
+  1.03.12. Timestamp: 3 sec [locked].
+camera:
+  id: CAM_1_03_11
+  see: blocking/scene_1_03.yaml#cameras
+  continuity_family: C
+timestamp_sec: 3
+timestamp_status: locked
+sam_timestamp_range_sec: 2-3
+requested_aspect: 1.8:1
+snapped_aspect: '16:9'
+aspect_note: >-
+  requested = Dennis's ratio table from the page layouts (w:h); snapped = nearest Higgsfield fixed ratio
+references:
+  elements:
+  - reem
+  prior_panels:
+  - 1.03.07
+  blender_comp_ref:
+    media_id: 573d4e95-e91d-42e6-a96a-0e9c964c0140
+    render: CAM render for 1.03.11 (stage 06)
+    required: true
+    note: >-
+      v1 layout from REGISTRY.md (2026-12-13); v2 mirrored re-render pending — re-import and replace
+  style_reference: 'images #20/#16 once imported (optional, untested)'
+  medias_rule: layout media first, then only sheets of assets visible in this shot; at most 5 total
+  active_element_ids: resolved by the runner from elements/*.yaml element_id at run time
+image_prompt: >-
+  The first reference image is a gray 3D layout of this exact shot. Repaint that exact frame as a finished
+  illustration: keep the camera angle, perspective and the position, scale and orientation of every object
+  in frame exactly as the layout shows, do not move, add, remove, resize or re-aim anything. The other
+  reference images are design sheets: match their designs exactly. Frame, matching the layout: close-up,
+  the magenta mannequin is <<<reem>>>, his face carrying the full emotional weight of the moment — mid-sentence,
+  one hand raised pointing off frame toward Simon's bench, open good humor just beginning to shift as
+  he registers the visitor, every feeling legible. every colored mannequin becomes the named character
+  from its design sheet, no flat blue, orange, magenta, cyan, green or yellow shapes may remain anywhere;
+  LIGHT: soft window daylight from the street side on his face, cool fill behind. {{STYLE}}, Reem sharp,
+  exactly 1 character, no gray mannequins, no blocking geometry, no flat placeholder colors, no model
+  sheet layouts, no multiple views, no text, no lettering, no labels, no speech balloons, no watermark,
+  no logos, no frame borders, no weapons, no modern technology, no face paint
+model: nano_banana_pro
+resolution: 2k
+sam_model_choice: null
+prior_draft_model: Seedream_5.0 (Dennis C-code draft 2026-12-06; superseded by the nano_banana_pro default)
+status: not_started
+job_id: null
+approved_job_id: null
+notes: Reems dialog begins in this shot and carries over into 1.03.12
+sam_example_description: >-
+  1.03.11 Essadi leans over Simons workbench squinting at all the intricate parts with a look of disgust.
+  Preoccupied with their work, the boys arent paying attention to him.
+sam_example_fields:
+  Notes: Essadi is leaning heavily on his cane.
+  Artist Techniques: Leading lines and rule of thirds
+  GN Image Size: 3.4:4
+  DoP: >-
+    Mid-shot with slow zoom, depth of focus puts the clock Simon is working in clear view with a very
+    slight blur for everything else in order to draw the viewers eye.
+  Time Stamp: 3-5 seconds
+  GN Image References: >-
+    Moodboard, Elements: Simon, Elements: Essadi, Elements: Mantle Clock, GN Image from 1.03.10, Blender
+    Compositional Ref image for GN image of 1.03.11
+sam_example_aspect: 3.4:4 (Sam's example) -> snaps to 4:5; the live run shot 1.03.11 at 4:5
+live_run_note: >-
+  REGISTRY.md (2026-12-13): the live run blocked 1.03.11 as Sam's example composition — mid-shot along
+  Simon's bench with Essadi leaning over it (CAM_11_mid_1_03_11, 35 mm), refs: layout, Simon turnaround,
+  Essadi turnaround, clock sheet, cane sheet. That supersedes the Reem close-up prompt below until Sam
+  rules.
+reconcile_flag: >-
+  TODO(sam): Sam's B.2.4.6.1 example for 1.03.11 shows Essadi over Simon's workbench (mid-shot, slow zoom,
+  clock in focus) while the locked DoP (2026-11-24) is a Reem close-up. The example was labeled 'just
+  an example' but its dialogue matches the 1.03.11-12 carry-over. Confirm which composition is 1.03.11.

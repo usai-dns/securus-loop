@@ -6,3 +6,6 @@ screenshots/
 # local secrets for wrangler dev
 .dev.vars
 .claude/worktrees/
+
+# Qualia production: full-res renders live in Higgsfield (by job id); keep only previews + RESULTS.md in git
+production/qualia/renders/**/*.png

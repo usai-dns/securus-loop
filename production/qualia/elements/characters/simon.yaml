@@ -1,0 +1,99 @@
+# Element: Simon (character) — stage 02
+name: simon
+display_name: Simon
+category: character
+element_id: null            # filled by the runner after elements_create
+turnaround_job_id: null
+expression_job_id: null
+status: not_started
+height_m: null              # TODO(sam): height not in source material
+
+role: "protagonist; highest frame count in Book 1 (doc §6)"
+family: "Buho's grandchild; Reem's brother ('the boys', 'both brothers' in Sam's panel notes)"
+
+# Sam's verbatim direction (Testrun i2 1/5, 2026-11-24)
+sam_verbatim:
+  - "Make sure his hands are well rendered as they will be a recurring image throughout story - they should look nimble but strong for his age."
+  - "Add your notes about focused, reverent attention for technology - that was good and should be in there in general, and specifically attached to the notes in panels 1.03.4, 1.03.10, 1.03.11, and 1.03.13."
+  - "Do not include any reference to the blue tribal paint as Simon does not ever wear any."
+  - "Simon: use Forrest Wheeler from Fresh off the Boat as the model reference."   # (i2 5/5) casting reference for image pulls only — see likeness_policy
+
+identity:
+  age: "mid-adolescence (doc §6 pull list targets ages ~14-16; Dennis working seed: 'approximately 14-15'). TODO(sam): confirm exact age read."
+  build: "lean (Dennis working seed). TODO(sam): confirm."
+  skin: "TODO(sam): not in export (working seed says East Asian; derived from casting reference, not from the bible)"
+  face: "focused, intelligent, composed — 'the cool brother' register (doc §6 note). TODO(sam): face specifics."
+  eyes: "TODO(sam): color/shape not in export"
+  brows: "TODO(sam)"
+  hair: "dark (working seed). TODO(sam): length/texture — the 2026-12-13 test turnaround gave tighter curls; Sam to confirm."
+  facial_hair: none
+  hands: "nimble but strong for his age; a recurring image throughout the story — render with care in every panel where they appear (1.03.27, 1.03.41 especially, and anywhere he works at the bench)"
+  behavior: "focused, reverent attention for technology — absorption, as if the objects in his hands are worth more care than most people give anything (applies generally; pinned to 1.03.4, 1.03.10, 1.03.11, 1.03.13)"
+  wardrobe: "practical workshop clothing (working seed). TODO(sam): specific garments and a wardrobe color that separates him from Reem."
+  do_not_include:
+    - "blue tribal paint — never"
+    - "jewelry, accessories, bags (sheet rule)"
+    - "any modern technology on his person"
+
+likeness_policy: >-
+  Sam named an actor as the model reference for pulling reference images. Under the original-
+  characters rule (no real-person likeness) the element sheets are generated from the descriptive
+  identity above, not from actor photos. TODO(sam): confirm the actor pull is for face-geometry
+  study only and is not attached to generations.
+
+workspace_signature_features:   # skill 02: 2-3 features that read at thumbnail size
+  - "hands (long, capable, precise) — the motif"
+  - "stillness and downward focus of the head while working"
+  - "TODO(sam): one wardrobe silhouette cue"
+
+turnaround_prompt: >-
+  Character turnaround model sheet, four consistent full-body views in a row: front view,
+  three-quarter view, side profile, and back view, evenly spaced, each figure standing upright
+  in a neutral relaxed pose with arms at the sides, full head-to-toe framing with both feet
+  visible, identical original character on all views, plain neutral grey seamless background,
+  professional character model sheet presentation, {{STYLE}}, understated expressive face,
+  an adolescent boy in mid-adolescence with a lean build, {{TODO_sam:skin}}, a composed focused
+  intelligent face, {{TODO_sam:eyes}}, {{TODO_sam:brows}}, dark hair {{TODO_sam:hair_length_texture}},
+  no facial hair, hands clearly visible and carefully rendered — long nimble fingers that read
+  strong for his age, wearing {{TODO_sam:wardrobe_head_to_toe}} practical workshop clothing,
+  no jewelry, no accessories, no bag, no face paint or markings of any kind, soft even lighting
+  with gentle form shading, high-quality professional comic book character design sheet,
+  sharp, 4K, single character only, no other people, no extra figures beyond the four views,
+  no props, no text, no labels, no watermark, no logos, no frame borders, no distorted
+  anatomy, no extra fingers, the character is original and does not resemble any real person
+  or existing copyrighted character
+turnaround_settings: { model: nano_banana_pro, aspect: "16:9", resolution: 2k }
+
+expression_prompt: >-
+  Character expression sheet of the exact same original character shown in the reference
+  turnaround image, matching face, hair, skin, wardrobe and art style exactly, a three-by-three
+  grid of head-and-shoulders portraits, evenly spaced, consistent scale, framing and lighting
+  across all nine panels, plain neutral grey seamless background. Top row, neutral: front view,
+  three-quarter view, side profile. Middle row: absorbed reverent focus looking down at
+  something in his hands (three-quarter), quiet pleased concentration (front), attention just
+  interrupted, looking up (three-quarter). Bottom row: unease and vulnerability, eyes slightly
+  wide (front), hurt, processing, jaw tight (three-quarter), small private relief after a hard
+  moment (profile). Identical face in every panel: {{TODO_sam:restate_face_and_hair}}, workshop
+  collar visible at the bottom of each panel. {{STYLE}}, soft even lighting, high-quality
+  professional comic book character expression sheet, sharp, 4K, single character only, no
+  other people, no props, no text, no labels, no panel numbers, no watermark, no logos, no
+  distorted anatomy, no face paint, the character is original and does not resemble any real
+  person or existing copyrighted character
+expression_settings: { model: nano_banana_pro, aspect: "1:1", resolution: 2k, image_references: [turnaround_job_id] }
+
+hands_sheet_prompt: >-   # extra sheet because the hands are the motif (not in the skill templates)
+  Hand study reference sheet of the same original adolescent boy from the reference turnaround,
+  six views of the same pair of hands on a plain neutral grey background: open palms, relaxed
+  at rest, holding a small brass gear between thumb and forefinger, holding steel calipers,
+  gripping a small screwdriver, one hand foreshortened toward the viewer, long nimble fingers
+  that read strong for his age, carefully rendered knuckles and tendons, {{STYLE}}, soft even
+  lighting, sharp, 4K, no face, no other people, no text, no labels, no watermark, no logos,
+  no extra fingers, no distorted anatomy
+hands_sheet_settings: { model: nano_banana_pro, aspect: "3:2", resolution: 2k, image_references: [turnaround_job_id] }
+
+prior_runs:
+  - job_id: 1ef4c312-ebb4-41ab-8cdb-ebe6825bd60a   # renders/test-2026-12-13/02_simon_turnaround.png
+    served_model: nano_banana_2
+    verdict: "test only, NOT approved as element source — reads ~20 years old, cel/cartoon drift; Sam to rule on age, hair, build, clothing"
+
+panels_present: [1.03.03, 1.03.04, 1.03.05, 1.03.07, 1.03.08, 1.03.16, 1.03.17, 1.03.21, 1.03.22, 1.03.23, 1.03.24, 1.03.25, 1.03.26, 1.03.27, 1.03.28, 1.03.29, 1.03.31, 1.03.34, 1.03.37, 1.03.38, 1.03.39, 1.03.40, 1.03.41]

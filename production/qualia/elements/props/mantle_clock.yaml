@@ -1,0 +1,48 @@
+# Element: mantle clock (prop) — stage 03
+name: mantle_clock
+display_name: Mantle Clock
+category: prop
+element_id: null
+sheet_job_id: null
+status: not_started
+
+# Confirmed description — Sam confirmed 2026-11-24
+confirmed_description: >-
+  Heavy brass-cased mantle clock, the case built for a stone or wood mantle surface.
+  Approximately 30–35cm tall. Convex beveled glass over the face. Roman numeral dial in white
+  or cream enamel. The pendulum is visible through the lower glass panel. The key-wound
+  mechanism is present but non-functional — the clock is stopped. Scratched and tarnished on
+  the case but not damaged. This is the specific object Essadi brings in for repair.
+
+size_m: "0.30–0.35 tall (confirmed); width/depth TODO(sam) — blocking assumes 0.25 wide x 0.12 deep"
+materials_and_wear: "brass case scratched and tarnished but undamaged; convex beveled glass; cream enamel dial"
+parts: "Roman-numeral dial, convex beveled glass door, lower glass panel showing a stopped pendulum, key-wound movement, winding key holes on the dial"
+signature_feature: "the stopped pendulum visible through the lower glass"
+state: "stopped; in 1.03.11 (Sam's example) its intricate parts are laid out on Simon's workbench; in 1.03.32 Buho examines 'the clock piece' in his hands"
+owner: essadi
+location_in_set: "TODO(sam): at scene open — already on Simon's bench being worked (Sam's 1.03.11 example: 'the clock Simon is working', 'squinting at all the intricate parts') or carried in by Essadi? The confirmed description says Essadi 'brings in' the clock. Blocking assumes it is on Simon's bench from 1.03.03."
+panels_visible: [1.03.11 (per Sam's example), 1.03.27 (gear in Simon's hand), 1.03.32, 1.03.33, 1.03.41 (gear)]
+blocking_color: green   # handheld prop
+
+sheet_prompt: >-
+  Prop design reference sheet, the same original heavy brass-cased mantle clock shown in three
+  consistent views in a row: front view, side view, and three-quarter view, evenly spaced,
+  identical object in every view, plain neutral grey seamless background with no shadows from
+  outside the frame, each object casting only its own small soft contact shadow directly
+  beneath it, professional prop model sheet presentation, about thirty-five centimetres tall,
+  a brass case built to sit on a stone or wood mantle, convex beveled glass over a cream enamel
+  dial with Roman numerals, a lower glass panel through which a stopped pendulum hangs, two
+  key-wind holes in the dial, the case scratched and tarnished with age but not damaged,
+  {{STYLE}}, soft even lighting, high-quality professional comic book prop design sheet, sharp,
+  4K, single object only, no people, no hands, no other props, no overlapping ghost images, no
+  stray shadows, no text, no labels, no watermark, no logos, no frame borders
+sheet_settings: { model: nano_banana_pro, aspect: "16:9", resolution: 2k }
+
+companion_sheet_prompt: >-   # the opened movement, because 1.03.11/1.03.27/1.03.32 show parts, not the closed case
+  Prop reference sheet of the same brass mantle clock from the reference sheet with its back
+  open and the movement partly disassembled on a plain neutral grey surface: the brass case,
+  the removed back plate, a row of small brass gears, the escapement, a loose pendulum rod and
+  bob, a pair of steel calipers lying beside them, every part casting only its own small soft
+  contact shadow, {{STYLE}}, soft even lighting, sharp, 4K, no people, no hands, no text, no
+  labels, no watermark, no logos, no frame borders
+companion_sheet_settings: { model: nano_banana_pro, aspect: "3:2", resolution: 2k, image_references: [sheet_job_id] }

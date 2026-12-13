@@ -1,0 +1,80 @@
+# Element: Buho (character) — stage 02
+name: buho
+display_name: Buho
+category: character
+element_id: null
+turnaround_job_id: null
+expression_job_id: null
+status: not_started
+height_m: null              # TODO(sam). Physically larger than Essadi (Dennis: "Essadi is physically smaller than Buho")
+
+role: "owner of the repair shop in Galley; father figure for both Simon and Reem; their grandfather"
+
+# Sam's verbatim direction
+sam_verbatim:
+  - "Add in the fact that Buho is the father figure for both Simon and Reem. Add in your notes about his physicality. Add in the duality of his genuine warmth and the constantly evaluating eyes. Add in your notes about how Buho holds both the shop and the family with the same steady hands - that he is the reason the boys have a home."   # i2 1/5
+  - "Buho: use William Hurt in one of his later roles for that fully-weathered look."   # i2 5/5, casting reference for image pulls only
+  - "since there is a technology ban, and people here are expected to live simple lives, Buho would not put any Skritter tracking out where anyone can see it. His own grandchildren dont know about any of that activity. For them hes just eccentric, teaching them about technology in a place where he shouldnt."   # i2 2/5
+
+identity:
+  age: "old, 'fully-weathered' (Sam). Dennis working seed: late 60s to early 70s. TODO(sam): confirm."
+  build: "heavy-set, decades of physical work visible in his frame (working seed). TODO(sam): confirm."
+  skin: "weathered. TODO(sam): tone."
+  face: "genuine warmth that is not a mask, and behind it eyes always running a quiet calculation — he watches the boys with love and assessment at the same time (confirmed 2026-11-25)"
+  eyes: "constantly evaluating. TODO(sam): color."
+  brows: "TODO(sam)"
+  hair: "TODO(sam): not in export"
+  facial_hair: "TODO(sam)"
+  hands: "steady, large craftsman's hands — 'holds both the shop and the family with the same steady hands'; subject of 1.03.39 (tool set down, then ruffles Simon's hair)"
+  physicality: "a man who has worked with his hands for decades; moves with economy and weight; no purposeless gesture; stillness as expressive as movement; when he sets something down it stays set down"
+  behavior:
+    - "father figure for both boys; the reason they have a home, a trade and each other"
+    - "not intimidated by Essadi in the least — finds men like him tiresome, not threatening"
+    - "to his grandchildren he is just an eccentric old man teaching them things they shouldn't know; nothing of his other life is visible"
+  wardrobe: "worn, lived-in workshop clothing (working seed). TODO(sam): garments. (Skill example registry uses a slate-gray coverall for a different Buho — do not reuse.)"
+  do_not_include:
+    - "any visible tracking devices, electronics or modern technology"
+    - "jewelry, accessories on the sheet"
+
+likeness_policy: "as simon.yaml — actor named for image pulls only; sheets generated from the description; no real-person likeness."
+
+workspace_signature_features:
+  - "mass and stillness; the largest silhouette in the cast"
+  - "large steady hands"
+  - "weathered face with warm mouth and evaluating eyes"
+
+turnaround_prompt: >-
+  Character turnaround model sheet, four consistent full-body views in a row: front view,
+  three-quarter view, side profile, and back view, evenly spaced, each figure standing upright
+  in a neutral relaxed pose with arms at the sides, full head-to-toe framing with both feet
+  visible, identical original character on all views, plain neutral grey seamless background,
+  professional character model sheet presentation, {{STYLE}}, understated expressive face, an
+  old heavy-set man, fully weathered, decades of hand work visible in his frame and posture,
+  {{TODO_sam:skin}}, a warm face with quietly evaluating eyes, {{TODO_sam:eyes}},
+  {{TODO_sam:brows}}, {{TODO_sam:hair}}, {{TODO_sam:facial_hair}}, large steady craftsman's
+  hands clearly visible, wearing {{TODO_sam:wardrobe_head_to_toe}} worn lived-in workshop
+  clothing, no jewelry, no accessories, no bag, soft even lighting with gentle form shading,
+  high-quality professional comic book character design sheet, sharp, 4K, single character
+  only, no other people, no extra figures beyond the four views, no props, no text, no labels,
+  no watermark, no logos, no frame borders, no distorted anatomy, no extra fingers, the
+  character is original and does not resemble any real person or existing copyrighted character
+turnaround_settings: { model: nano_banana_pro, aspect: "16:9", resolution: 2k }
+
+expression_prompt: >-
+  Character expression sheet of the exact same original character shown in the reference
+  turnaround image, matching face, hair, skin, wardrobe and art style exactly, a three-by-three
+  grid of head-and-shoulders portraits, evenly spaced, consistent scale, framing and lighting
+  across all nine panels, plain neutral grey seamless background. Top row, neutral: front view,
+  three-quarter view, side profile. Middle row: warm amusement while listening (three-quarter),
+  quiet calculating attention, eyes narrowed slightly (front), face half in shadow turning away
+  from a light source (profile). Bottom row: compressed cold anger, not explosive (front),
+  steady unyielding refusal (three-quarter), tired aftermath, what it cost him (three-quarter).
+  Identical face in every panel: {{TODO_sam:restate_face_and_hair}}, workshop collar visible
+  at the bottom of each panel. {{STYLE}}, soft even lighting, high-quality professional comic
+  book character expression sheet, sharp, 4K, single character only, no other people, no
+  props, no text, no labels, no panel numbers, no watermark, no logos, no distorted anatomy,
+  the character is original and does not resemble any real person or existing copyrighted
+  character
+expression_settings: { model: nano_banana_pro, aspect: "1:1", resolution: 2k, image_references: [turnaround_job_id] }
+
+panels_present: [1.03.09, 1.03.12, 1.03.14, 1.03.15, 1.03.16, 1.03.17, 1.03.18, 1.03.19, 1.03.20, 1.03.22, 1.03.23, 1.03.32, 1.03.33, 1.03.34, 1.03.36, 1.03.39, 1.03.40]

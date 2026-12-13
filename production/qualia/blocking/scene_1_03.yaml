@@ -1,0 +1,190 @@
+# 3D blocking spec — scene 1.03a (Buho's shop) — stages 04/05/06 of previs-to-panel
+# Geometry comes from here; appearance from Elements; style from style/style.yaml.
+# Rendering status: deferred (no 3D Jutsu project created yet). Everything here is data for
+# the stage 04-06 runs; positions marked (AI) are proposals for Sam to ship or change.
+
+scene: "1.03a"
+status: deferred
+jutsu_3d_project_id: null
+revision: null
+
+conventions:                     # skill stage 04 rules
+  units: metres
+  up: Z
+  origin: "floor, center of the FRONT wall (street side); +Y runs into the shop; +X is the right-hand wall as you enter"
+  role_prefixes: [ENV_, PRP_, CHR_, CAM_, LGT_]
+  render: "EEVEE 1280x720, 16 samples; max 8 renders per run; publish via artifacts.file(...).publish()"
+  mannequin_colors:              # never reused in the scene
+    simon:  { rgb: [0.06, 0.25, 0.95], name: blue }
+    reem:   { rgb: [1.00, 0.42, 0.03], name: orange }
+    buho:   { rgb: [0.90, 0.10, 0.60], name: magenta }
+    essadi: { rgb: [0.10, 0.80, 0.90], name: cyan }
+    handheld_props: { rgb: [0.08, 0.85, 0.18], name: green }   # cane, pump, clock, calipers/gear
+    set_props:      { rgb: [1.00, 0.82, 0.05], name: yellow }  # benches, counter, shelves, hoist
+    extra_props:    { rgb: [0.50, 0.20, 0.90], name: purple }
+
+# ---------------------------------------------------------------- SET
+set:
+  name: ENV_buho_shop
+  source: "Dennis's Blender model prompt (2026-11-20) + Sam's notes; dimensions NOT Sam-confirmed (TODO(sam))"
+  room: { x: [-3.5, 3.5], y: [0.0, 9.0], z: [0.0, 3.0] }
+  front_wall_y: 0.0
+  door:     { center: [0.0, 0.0], width: 1.0, height: 2.1, hinge: "TODO(sam) (left assumed)", opens: inward, bell: { pos: [0.0, 0.15, 2.25], note: "small brass bell on a bracket above the inside of the door frame; rings when the door opens (1.03.6, 1.03.24)" } }
+  windows:
+    - { name: ENV_window_L, center_x: -2.0, sill_z: 0.9, width: 1.5, height: 1.2, wall: front }
+    - { name: ENV_window_R, center_x:  2.0, sill_z: 0.9, width: 1.5, height: 1.2, wall: front }
+  counter:   { name: ENV_counter, center: [0.0, 2.3, 0.45], size: [1.8, 0.6, 0.9], note: "parallel to the front wall, facing the door (AI resolution of the contradictory prompt; TODO(sam))" }
+  shelving:  { name: ENV_shelves, center: [0.0, 8.8, 1.0], size: [2.0, 0.4, 2.0], shelves: 5, note: "moved to the BACK wall (AI) so the shop depth stays visible between the benches as the DoP requires; Dennis's prompt had it directly behind the counter. TODO(sam)" }
+  benches:
+    - { name: ENV_bench_simon, wall: left,  center: [-3.125, 4.0, 0.45], size: [0.75, 3.0, 0.9], top_z: 0.9, character: simon, state: "hyper-organized; tool board above in tight rows" }
+    - { name: ENV_bench_reem,  wall: right, center: [ 3.125, 4.0, 0.45], size: [0.75, 3.0, 0.9], top_z: 0.9, character: reem,  state: "messy; scattered tools, piles" }
+  tool_boards:
+    - { name: ENV_toolboard_L, wall: left,  center: [-3.48, 4.0, 1.5], size: [0.04, 2.0, 1.0], state: ordered }
+    - { name: ENV_toolboard_R, wall: right, center: [ 3.48, 4.0, 1.5], size: [0.04, 2.0, 1.0], state: cluttered }
+    - { name: ENV_toolboard_B, wall: back,  center: [-2.0, 8.98, 1.5], size: [2.0, 0.04, 1.0] }
+  beam_and_hoist:
+    beam: { name: ENV_beam, center: [0.0, 4.5, 2.85], size: [7.0, 0.2, 0.3] }
+    hoist: { name: PRP_chain_hoist, hang_point: [0.0, 4.5, 2.7], chain_bottom_z: 1.3, note: "'centered over a cleared work surface above Buho's workbench' — which surface is TODO(sam); hung mid-room over the counter line for now (AI)" }
+  lamps:
+    - { name: LGT_lamp_1, pos: [-1.5, 3.0, 2.3] }
+    - { name: LGT_lamp_2, pos: [ 1.5, 3.0, 2.3] }
+    - { name: LGT_lamp_3, pos: [-1.5, 6.0, 2.3] }
+    - { name: LGT_lamp_4, pos: [ 1.5, 6.0, 2.3] }
+  floor: "plank grid plane"
+  lights:
+    - { name: LGT_window_sun, kind: SUN, direction: "from -Y (street) downward ~40 deg, warm", note: "primary interior light per 1.03.9" }
+    - { name: LGT_window_L_fill, kind: AREA_or_POINT, pos: [-2.0, 0.3, 1.5], warm: true }
+    - { name: LGT_window_R_fill, kind: AREA_or_POINT, pos: [ 2.0, 0.3, 1.5], warm: true }
+    - { name: LGT_lamps, kind: POINT, note: "emissive lamp shades plus a real point light at each lamp" }
+  invented_geometry: ["counter placement", "shelving on back wall", "hoist hang point", "lamp grid", "bell bracket", "door hinge side"]
+  signature_landmark: "the two benches with their opposite states, read in gray by prop density: left board with evenly spaced small boxes, right board with scattered boxes and a pile on the bench"
+
+exterior_sets:
+  galley_hill_1_03_01: { status: deferred, note: "optional for the testrun; the 1.03.1 prompt can run without a layout (no characters). If built: origin at playable-area center, +Y = direction the galley master faces, Sun light matching it." }
+  street_1_03_02:      { status: deferred, note: "optional; one camera only; Essadi as a distant mannequin on the road center line" }
+
+# ---------------------------------------------------------------- PROPS
+props:
+  - { name: PRP_mantle_clock,  color: green,  size: [0.25, 0.12, 0.33], rest: "on Simon's bench, back open, parts laid out (AI; TODO(sam) see mantle_clock.yaml)", pos_open: [-3.0, 3.6, 0.9] }
+  - { name: PRP_calipers_gear, color: green,  size: [0.15, 0.03, 0.02], rest: "Simon's bench; in his hand at 1.03.27 and 1.03.41", pos_open: [-3.0, 4.2, 0.9] }
+  - { name: PRP_water_hand_pump, color: green, size: [0.25, 0.35, 0.45], rest: "on the counter (AI; TODO(sam)); in Buho's hands at 1.03.12", pos_open: [0.6, 2.3, 0.9] }
+  - { name: PRP_essadi_cane,   color: green,  size: [0.04, 0.04, 0.90], rest: "in Essadi's right hand always (TODO(sam) which hand)" }
+  - { name: PRP_chain_hoist,   color: yellow, see: set.beam_and_hoist }
+  - { name: PRP_bench_tools_L, color: yellow, note: "24 small boxes in 3 even rows on the left tool board" }
+  - { name: PRP_bench_tools_R, color: yellow, note: "14 boxes scattered on the right board, a pile of 6 on the bench, a tall cylinder (contraption)" }
+
+# ---------------------------------------------------------------- ACTORS (positions at key beats; AI proposals)
+actor_heights_m: { simon: "TODO(sam) (1.65 assumed)", reem: "TODO(sam) (1.80 assumed)", buho: "TODO(sam) (1.85 assumed)", essadi: "TODO(sam) (1.68 assumed, stooped)" }
+actors:
+  simon:
+    mannequin: CHR_simon
+    beats:
+      - { panels: [1.03.03, 1.03.04, 1.03.05, 1.03.07, 1.03.08], pos: [-2.7, 4.0, 0], facing: [-1, 0, 0], pose: "seated or standing bent over the bench, both hands on small parts, head down" }
+      - { panels: [1.03.10, 1.03.16, 1.03.17, 1.03.21, 1.03.22, 1.03.23], pos: [-2.7, 4.0, 0], facing: [0.7, -0.7, 0], pose: "turned on his stool toward the counter/Essadi; 1.03.16 we see the back of his head" }
+      - { panels: [1.03.24, 1.03.25, 1.03.26, 1.03.27, 1.03.28, 1.03.29, 1.03.31], pos: [-2.7, 4.0, 0], facing: [-1, 0, 0], pose: "at the bench; 1.03.27/41 right hand raised toward camera holding calipers and gear" }
+      - { panels: [1.03.34, 1.03.37, 1.03.38, 1.03.39, 1.03.40, 1.03.41], pos: [-2.7, 4.0, 0], facing: [-1, 0, 0], pose: "bench; 1.03.39 head lowered under Buho's hand" }
+  reem:
+    mannequin: CHR_reem
+    beats:
+      - { panels: [1.03.03, 1.03.04, 1.03.05, 1.03.07], pos: [2.7, 4.5, 0], facing: [1, 0, 0], pose: "standing at his bench, working" }
+      - { panels: [1.03.11, 1.03.13], pos: [2.7, 4.5, 0], facing: [-0.5, -0.85, 0], pose: "turned toward the door/counter; 1.03.11 pointing off frame (toward Simon's bench); 1.03.13 head snapped up" }
+      - { panels: [1.03.24, 1.03.26, 1.03.29, 1.03.34, 1.03.37, 1.03.40], pos: [2.7, 4.5, 0], facing: [-0.9, -0.4, 0], pose: "turned toward Simon" }
+  buho:
+    mannequin: CHR_buho
+    beats:
+      - { panels: [1.03.09], pos: [0.8, 1.6, 0], facing: [0, 1, 0], pose: "mid-pivot, back to the windows, starting toward the back shelves" }
+      - { panels: [1.03.12], pos: [0.5, 5.5, 0], facing: [0, -1, 0], pose: "waist-up, carrying the hand pump in both hands, walking back toward the counter" }
+      - { panels: [1.03.14, 1.03.15, 1.03.16, 1.03.17, 1.03.18, 1.03.19, 1.03.20, 1.03.22, 1.03.23], pos: [-0.6, 3.0, 0], facing: [-0.7, 0.2, 0], pose: "standing behind/beside the counter facing Essadi; 1.03.19 right hand extended out, palm up or open, held" }
+      - { panels: [1.03.32, 1.03.33, 1.03.34], pos: [0.0, 3.0, 0], facing: [0, -1, 0], pose: "across the counter from Essadi, clock piece in both hands at chest height" }
+      - { panels: [1.03.36], pos: [0.0, 3.0, 0], facing: [0, -1, 0], pose: "watching the door, slight profile to camera" }
+      - { panels: [1.03.39, 1.03.40], pos: [-2.0, 4.2, 0], facing: [-1, 0, 0], pose: "beside Simon; sets a tool on the bench, ruffles Simon's hair (1.03.39); 1.03.40 walking from the counter to the boys, slow" }
+  essadi:
+    mannequin: CHR_essadi
+    cane: PRP_essadi_cane
+    beats:
+      - { panels: [1.03.02], pos: "street, ~25 m up the road on its center line", facing: "toward camera", pose: "walking with the cane" }
+      - { panels: [1.03.05], pos: [-2.0, -1.5, 0], facing: [0.3, 1, 0], pose: "outside, passing the left window toward the door" }
+      - { panels: [1.03.06, 1.03.10], pos: [0.0, 0.4, 0], facing: [0, 1, 0], pose: "in the doorway / first steps in, leaning heavily on the cane" }
+      - { panels: [1.03.11], pos: [-2.0, 3.6, 0], facing: [-1, 0, 0], pose: "(Sam's example) leaning over Simon's workbench, squinting at the parts with disgust; TODO(sam) reconcile with locked DoP (Reem close-up)" }
+      - { panels: [1.03.14, 1.03.15, 1.03.16, 1.03.17, 1.03.18, 1.03.20, 1.03.22, 1.03.23], pos: [-0.6, 1.6, 0], facing: [0.3, 0.95, 0], pose: "in front of the counter facing Buho, stiff, cane planted" }
+      - { panels: [1.03.30, 1.03.31], pos: [-1.6, 2.8, 0], facing: [-0.6, 0.8, 0], pose: "arm extended, finger pointing at Simon" }
+      - { panels: [1.03.33, 1.03.34], pos: [0.0, 1.6, 0], facing: [0, 1, 0], pose: "across the counter from Buho" }
+      - { panels: [1.03.35], pos: [-0.3, 0.9, 0], facing: [0, -1, 0], pose: "turning toward the door to leave" }
+  continuity_flags:
+    - "TODO(sam): WHO slams the door at 1.03.24? Dennis's DoP reads it as Essadi's departure, but Essadi is in frame through 1.03.30-1.03.35 and departs at 1.03.35/36. Blocking keeps Essadi inside after 1.03.24 and leaves the 1.03.24 slam unassigned."
+    - "TODO(sam): Is Reem in frame during 1.03.16-1.03.23? Sam's 1.03.16 note places Essadi 'talking to Reem' with Buho behind and the back of Simon's head in frame; Reem is off frame in the locked DoP."
+
+# ---------------------------------------------------------------- CAMERAS (one per panel; derived from the locked DoP)
+# position/target null => set at stage 06 in 3D Jutsu; lens_mm provisional (AI). movement is the clip-level camera behavior.
+camera_defaults: { locked: true, handheld: false, movement: static_hold, lens_mm: 35, height_z: 1.5 }
+cameras:
+  - { id: CAM_1_03_01, panel: 1.03.01, set: galley_hill, shot: wide_establishing, angle: high, distance: far, lens_mm: 50, movement: static_hold, position: null, target: null, notes: "through out-of-focus foreground branches; bird soft in foreground; river, flattening land, town at forest edge" }
+  - { id: CAM_1_03_02, panel: 1.03.02, set: street, shot: wide, angle: eye, distance: far, lens_mm: 35, movement: static_hold, position: "street center line outside the shop door, facing up the street", target: "vanishing point", notes: "portrait 3:4; door + window frame-left, sign upper-left; Essadi tiny at the vanishing point" }
+  - { id: CAM_A_master, panel: 1.03.03, family: A, shot: wide, angle: eye, distance: far, lens_mm: 24, movement: static_hold, position: [0.0, 0.6, 1.6], target: [0.0, 6.0, 1.3], notes: "just inside the door facing +Y; Simon's bench frame-left, Reem's frame-right, counter/shelves/tool walls in the depth. Reused exactly by 1.03.07, 1.03.24, 1.03.37 (and loosely 1.03.34)." }
+  - { id: CAM_1_03_04, panel: 1.03.04, family: B, shot: medium, angle: eye, distance: mid, lens_mm: 35, movement: static_hold, position: [-1.3, 0.8, 1.55], target: [1.0, 6.0, 1.2], notes: "offset 1-1.5 m toward Simon's wall, aimed slightly right so Simon's bench is the near plane and Reem's bench the far plane (overlapping forms)" }
+  - { id: CAM_1_03_05, panel: 1.03.05, shot: wide_two_shot, angle: eye, distance: far, lens_mm: 24, movement: static_hold, position: [0.0, 6.0, 1.6], target: [0.0, 0.0, 1.3], notes: "REVERSE master on the room axis facing the front wall so a front window is in frame with Essadi outside it (slightly off center). Symmetric. Simon's bench reads frame-RIGHT here. TODO(sam): confirm; the alternative (entrance-facing camera) cannot show the windows." }
+  - { id: CAM_1_03_06, panel: 1.03.06, shot: medium, angle: eye, distance: mid, lens_mm: 50, movement: static_hold, position: [0.9, 3.2, 1.6], target: [0.0, 0.0, 1.6], notes: "on the door; bell in frame above it; door opening inward backlit by exterior light" }
+  - { id: CAM_1_03_07, panel: 1.03.07, family: A, same_as: CAM_A_master, movement: static_hold }
+  - { id: CAM_1_03_08, panel: 1.03.08, family: B, shot: medium, angle: eye, distance: mid, lens_mm: 50, movement: static_hold, position: null, target: "Simon at bench, slight three-quarter toward camera", notes: "camera forward-right of Simon so he turns three-quarter to it when he looks up" }
+  - { id: CAM_1_03_09, panel: 1.03.09, shot: medium, angle: eye, distance: mid, lens_mm: 50, movement: static_hold, position: [0.4, 4.6, 1.6], target: [0.8, 1.6, 1.5], notes: "from the shop depth looking toward the windows; Buho pivots away from the windows toward camera/back shelves, face going into shadow (windows behind him)" }
+  - { id: CAM_1_03_10, panel: 1.03.10, shot: medium, angle: eye, distance: mid, lens_mm: 35, movement: static_hold, position: null, target: "Essadi in the doorway", notes: "warm backlight from the door fading as he steps in; Simon at his bench visible in the background per DoP" }
+  - { id: CAM_1_03_11, panel: 1.03.11, family: B, shot: close_up, angle: eye, distance: near, lens_mm: 85, movement: slow_push_in, position: null, target: "Reem's face", notes: "Sam's example DoP for 1.03.11 said 'Mid-shot with slow zoom, depth of focus puts the clock Simon is working in clear view'; locked DoP is a Reem close-up — TODO(sam) reconcile" }
+  - { id: CAM_1_03_12, panel: 1.03.12, shot: medium, angle: eye, distance: mid, lens_mm: 50, movement: static_hold, position: null, target: "Buho waist-up", notes: "pump in both hands" }
+  - { id: CAM_1_03_13, panel: 1.03.13, family: C, shot: close_up, angle: eye, distance: near, lens_mm: 85, movement: static_hold, position: null, target: "Reem's face", notes: "head snaps up inside the frame" }
+  - { id: CAM_1_03_14, panel: 1.03.14, family: D, shot: two_shot, angle: eye, distance: mid, lens_mm: 35, movement: static_hold, position: null, target: "midpoint between Buho and Essadi", notes: "profile-ish, opposite each other; flash cut" }
+  - { id: CAM_1_03_15, panel: 1.03.15, family: D, shot: close_two_shot, angle: eye, distance: near, lens_mm: 50, movement: static_hold, position: null, target: "same axis as CAM_1_03_14, tighter" }
+  - { id: CAM_1_03_16, panel: 1.03.16, shot: medium_long, angle: eye, distance: mid, lens_mm: 35, movement: static_hold, position: null, target: "Essadi", notes: "from behind Simon's shoulder/head: Simon foreground back-of-head, Essadi mid, Buho background" }
+  - { id: CAM_1_03_17, panel: 1.03.17, shot: medium, angle: eye, distance: mid, lens_mm: 35, movement: static_hold, position: null, target: "the three", notes: "continuation; may hold CAM_1_03_16 or step slightly" }
+  - { id: CAM_1_03_18, panel: 1.03.18, family: D, shot: two_shot, angle: low, distance: mid, lens_mm: 28, movement: static_hold, position: null, height_z: 0.7, target: "both old men's faces", notes: "Sam: low-angle showing the high emotion of both" }
+  - { id: CAM_1_03_19, panel: 1.03.19, shot: medium, angle: eye, distance: mid, lens_mm: 50, movement: static_hold, position: null, target: "Buho, hand extended" }
+  - { id: CAM_1_03_20, panel: 1.03.20, shot: medium, angle: eye, distance: mid, lens_mm: 35, movement: static_hold, position: null, target: "Essadi and Buho" }
+  - { id: CAM_1_03_21, panel: 1.03.21, shot: medium, angle: high, distance: mid, lens_mm: 35, movement: static_hold, position: null, height_z: 2.6, target: "Simon at bench", notes: "Sam: high angle with Simon as the focus emphasizing his vulnerability; reused by 1.03.40" }
+  - { id: CAM_1_03_22, panel: 1.03.22, shot: medium, angle: eye, distance: mid, lens_mm: 35, movement: static_hold, position: null, target: "Essadi/Simon/Buho triangle" }
+  - { id: CAM_1_03_23, panel: 1.03.23, shot: medium_wide, angle: eye, distance: mid_far, lens_mm: 28, movement: static_hold, position: null, target: "the three in the counter/bench space" }
+  - { id: CAM_1_03_24, panel: 1.03.24, family: A, same_as: CAM_A_master, movement: static_hold, notes: "EXACT mirror of 1.03.07 — identical transform" }
+  - { id: CAM_1_03_25, panel: 1.03.25, shot: medium_close, angle: eye, distance: near, lens_mm: 50, movement: push_in_quick, roll_deg: 10, position: null, target: "Simon", notes: "deliberate Dutch angle ~8-12 deg (Dennis: 10); tall 3:4 panel" }
+  - { id: CAM_1_03_26, panel: 1.03.26, shot: medium, angle: eye, distance: mid, lens_mm: 35, movement: static_or_subtle_rack_focus, position: null, target: "Simon and Reem" }
+  - { id: CAM_1_03_27, panel: 1.03.27, shot: close_up_split, angle: slight_low, distance: near, lens_mm: 35, movement: static_hold, position: null, target: "between Simon's face and his raised hand", notes: "face one side, hand with calipers and gear the other, hand foreshortened toward camera" }
+  - { id: CAM_1_03_28, panel: 1.03.28, family: B, shot: close_up, angle: eye, distance: near, lens_mm: 85, movement: static_hold, position: null, target: "Simon" }
+  - { id: CAM_1_03_29, panel: 1.03.29, shot: medium_close, angle: eye, distance: near, lens_mm: 50, movement: static_hold, position: null, target: "Reem and Simon" }
+  - { id: CAM_1_03_30, panel: 1.03.30, shot: extreme_close_up, angle: low, distance: very_near, lens_mm: 24, movement: static_hold, position: null, target: "Essadi's fingertip, body receding behind the arm", notes: "camera low and slightly behind the finger; tip sharp, nearest point slightly soft" }
+  - { id: CAM_1_03_31, panel: 1.03.31, shot: medium, angle: eye, distance: mid, lens_mm: 35, movement: static_hold, position: null, target: "Essadi toward Simon" }
+  - { id: CAM_1_03_32, panel: 1.03.32, family: E, shot: ots, angle: eye, distance: near, lens_mm: 85, movement: static_hold, focus: "clock piece sharp dead center, Buho's face soft behind", position: null, target: "clock piece in Buho's hands", notes: "Sam: shallow depth of field" }
+  - { id: CAM_1_03_33, panel: 1.03.33, family: E, shot: ots_reverse, angle: eye, distance: near, lens_mm: 85, movement: static_hold, position: null, target: "across the counter, reverse of CAM_1_03_32" }
+  - { id: CAM_1_03_34, panel: 1.03.34, shot: wide, angle: eye, distance: far, lens_mm: 24, movement: static_hold, position: null, target: "all four in position", notes: "visual exhale; near the master axis" }
+  - { id: CAM_1_03_35, panel: 1.03.35, shot: medium, angle: eye, distance: mid, lens_mm: 50, movement: static_hold, position: null, target: "Essadi turning to leave" }
+  - { id: CAM_1_03_36, panel: 1.03.36, shot: medium_close, angle: eye, distance: near, lens_mm: 85, movement: static_hold, position: null, target: "Buho, slight profile, watching the door" }
+  - { id: CAM_1_03_37, panel: 1.03.37, family: A, same_as: CAM_A_master, shot: wide_medium, notes: "may tighten slightly on the two brothers; same facing" }
+  - { id: CAM_1_03_38, panel: 1.03.38, family: B, shot: close_up, angle: eye, distance: near, lens_mm: 85, movement: static_hold, position: null, target: "Simon's face" }
+  - { id: CAM_1_03_39, panel: 1.03.39, shot: close_up, angle: slight_high, distance: near, lens_mm: 50, movement: static_hold, position: null, target: "Buho's hands at the bench, then on Simon's head" }
+  - { id: CAM_1_03_40, panel: 1.03.40, shot: medium_long, angle: high, distance: mid, lens_mm: 35, movement: slow_push_or_track, position: null, height_z: 2.6, target: "Simon, with Buho walking toward the boys", notes: "echo of CAM_1_03_21 transform" }
+  - { id: CAM_1_03_41, panel: 1.03.41, shot: close_up, angle: low, distance: very_near, lens_mm: 24, movement: static_hold, focus: deep, position: null, target: "Simon's foreshortened hands in foreground, face behind, both sharp" }
+
+# ---------------------------------------------------------------- CAMERA ANIMATIONS (stage 09 input; data only)
+# One clip per panel (A.7.10 is a CLIP-LEVEL prompt, Sam 2026-11-24). t in seconds from clip start; end = locked timestamp.
+# Rendering/animation of these is deferred. Keyframes capture Sam's and Dennis's locked camera behavior only.
+camera_animations:
+  status: deferred
+  default: "static hold for the panel's timestamp_sec; life comes from the actors, not the camera"
+  clips:
+    - { panel: 1.03.01, duration_s: 6, keys: [{t: 0, camera: CAM_1_03_01, state: hold}, {t: 6, camera: CAM_1_03_01, state: hold}], action: "bird chirps once ~t=1.5, flies off screen by ~t=3; leaves shift" }
+    - { panel: 1.03.02, duration_s: 4, keys: [{t: 0, state: hold}, {t: 4, state: hold}], action: "Essadi advances toward camera but stays distant" }
+    - { panel: 1.03.09, duration_s: 5, keys: [{t: 0, state: hold, note: "opens on Buho mid-pivot"}, {t: 5, state: hold}], action: "pivot completes ~t=2, face into shadow, walks toward back shelves" }
+    - { panel: 1.03.11, duration_s: 3, keys: [{t: 0, lens_mm: 70}, {t: 3, lens_mm: 85}], movement: slow_push_in, note: "Sam's example: 'Mid-shot with slow zoom'" }
+    - { panel: 1.03.13, duration_s: 2, keys: [{t: 0, state: hold}, {t: 2, state: hold}], action: "head snaps up at ~t=0.5" }
+    - { panel: 1.03.16, duration_s: 7, keys: [{t: 0, state: hold}, {t: 7, state: hold}], action: "ambient: Buho's posture shifts, Simon still, Essadi speaking" }
+    - { panel: 1.03.24, duration_s: 4, keys: [{t: 0, state: hold}, {t: 4, state: hold}], action: "door slams off frame at t=0, bell rings gratingly, held silence, expressions held" }
+    - { panel: 1.03.25, duration_s: 2, keys: [{t: 0, distance: mid, roll_deg: 10}, {t: 2, distance: near, roll_deg: 10}], movement: push_in_quick }
+    - { panel: 1.03.26, duration_s: 4, keys: [{t: 0, focus: simon}, {t: 4, focus: reem}], movement: subtle_rack_focus, note: "or static; not a snap cut" }
+    - { panel: 1.03.32, duration_s: 5, keys: [{t: 0, state: hold}, {t: 5, state: hold}], action: "Buho's hands turn the clock piece; something alive in frame" }
+    - { panel: 1.03.33, duration_s: 5, keys: [{t: 0, state: hold}, {t: 5, state: hold}] }
+    - { panel: 1.03.40, duration_s: 6, keys: [{t: 0, camera: CAM_1_03_40}, {t: 6, camera: CAM_1_03_40, distance: slightly_nearer}], movement: slow_push_or_track, action: "Buho walks from the counter to the boys, slow and deliberate" }
+    - { panel: 1.03.41, duration_s: 4, keys: [{t: 0, state: hold}, {t: 4, state: hold}] }
+  all_other_panels: "static hold, duration = timestamp_sec in panels/1_03/*.yaml"
+
+# ---------------------------------------------------------------- RENDER PLAN (stage 04-06, when un-deferred)
+render_plan:
+  stage_04: ["master from CAM_A_master", "top plan with ceiling/beam hidden", "reverse master from CAM_1_03_05"]
+  stage_05: ["master with all four mannequins at the 1.03.14 beat (check contact and facing)"]
+  stage_06: ["all 41 cameras at 1280x720 in runs of <= 8 renders; import each render to Higgsfield immediately (media_import_url) and record the media id in the panel's references.blender_comp_ref"]
+  note: "0 credits for building and rendering; a build plus 2 renders fits one operation"

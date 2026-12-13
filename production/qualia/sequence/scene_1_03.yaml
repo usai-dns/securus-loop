@@ -1,0 +1,475 @@
+# Ordered panel list for scene 1.03a with locked timestamps, running totals and page layouts
+scene: 1.03a
+book: 1
+scene_number: 3
+numbering_rule: >-
+  X.YY.Z = Book X, Scene YY, Panel Z; panels 1-41 of this sequence map one-to-one to 1.03.1-1.03.41 (Sam,
+  i2 2/5; locked)
+pages: 7
+panel_count: 41
+total_runtime_sec_locked: 139
+runtime_note: >-
+  sum of the per-panel locked timestamps = 139 s (2 min 19 s). The document and system_state quote 'approximately
+  2 min 8 sec' / 128 s; the per-panel values do not add up to that — TODO(dennis/sam): reconcile (the
+  per-panel values are treated as authoritative here).
+page_layout_shorthand_rules: >-
+  Rows lettered from the top; panels listed left to right as number(width%); bracket = stacked sub-column,
+  slash separates its sub-rows; row heights after the row letter when unequal; gutters and trim always
+  assumed (Affinity Publisher, 6.625 x 10.25 in page, 0.125 in bleed)
+page_5_layout_flag: >-
+  Page 5 layout flag (added 2026-11-20): The page 5 layout as described by Sam — panel 25 at 50% horizontal
+  / 66% vertical, panels 26 and 27 each at 25% horizontal / 33% vertical stacked to its right, panels
+  28 and 29 below 26 and 27 at identical proportions, then panels 30 and 31 splitting the bottom third
+  at 50% each — reads as: a tall left column (panel 25) spanning the top two-thirds of the page height;
+  a 2x2 grid of four panels (26-29) filling the right column in that same top two-thirds; and a split
+  bottom strip (30-31). Locked by Sam 2026-11-24. The layout IMAGE Dennis generated for the pages was
+  wrong (tool limitation, not a notation error) — the shorthand and ratios stand.
+animation_support_image_ratio: 16:9 for all AniSupImg fields (standard screen); AniSup/animation runs
+  are deferred
+pages_layout:
+- page: 1
+  panels:
+  - 1.03.01
+  - 1.03.02
+  - 1.03.03
+  - 1.03.04
+  - 1.03.05
+  shorthand: |-
+    2-row: A(33) B(66)
+    A: 1(100)
+    B: 2(50) [3 / 4 / 5](25)
+  note: >-
+    RECONSTRUCTED from the ratio table (1 full width 33% tall; 2 at 50%x66%; 3-5 at 25%x~22% each). A.6.1.1
+    original not in export — TODO(sam): confirm where panels 3-5 sit (stacked column right of 2 is assumed).
+- page: 2
+  panels:
+  - 1.03.06
+  - 1.03.07
+  - 1.03.08
+  - 1.03.09
+  - 1.03.10
+  - 1.03.11
+  - 1.03.12
+  shorthand: |-
+    3-row equal
+    A: 6(40) 7(60)
+    B: 8(33) 9(33) 10(33)
+    C: 11(60) 12(40)
+  note: reconstructed
+- page: 3
+  panels:
+  - 1.03.13
+  - 1.03.14
+  - 1.03.15
+  - 1.03.16
+  - 1.03.17
+  - 1.03.18
+  shorthand: |-
+    3-row equal
+    A: 13(100)
+    B: 14(20) 15(20) 16(60)
+    C: 17(50) 18(50)
+  note: reconstructed; 14 and 15 are 20% slivers
+- page: 4
+  panels:
+  - 1.03.19
+  - 1.03.20
+  - 1.03.21
+  - 1.03.22
+  - 1.03.23
+  - 1.03.24
+  shorthand: |-
+    3-row equal
+    A: 19(33) 20(33) 21(33)
+    B: 22(33) 23(66)
+    C: 24(100)
+  note: reconstructed
+- page: 5
+  panels:
+  - 1.03.25
+  - 1.03.26
+  - 1.03.27
+  - 1.03.28
+  - 1.03.29
+  - 1.03.30
+  - 1.03.31
+  shorthand: |-
+    2-row: A(66) B(33)
+    A: 25(50) [26(50) 27(50) / 28(50) 29(50)](50)
+    B: 30(50) 31(50)
+  note: >-
+    LOCKED by Sam 2026-11-24 ('You also correctly interpreted my plain language description of page five
+    - go ahead and lock that one in.')
+- page: 6
+  panels:
+  - 1.03.32
+  - 1.03.33
+  - 1.03.34
+  - 1.03.35
+  - 1.03.36
+  shorthand: |-
+    3-row: A(30) B(40) C(30)
+    A: 32(50) 33(50)
+    B: 34(100)
+    C: 35(50) 36(50)
+  note: reconstructed
+- page: 7
+  panels:
+  - 1.03.37
+  - 1.03.38
+  - 1.03.39
+  - 1.03.40
+  - 1.03.41
+  shorthand: |-
+    3-row equal
+    A: 37(66) 38(33)
+    B: 39(33) 40(66)
+    C: 41(100)
+  note: reconstructed
+sound_arc:
+- folk tune starts 1.03.02
+- carries into 1.03.03
+- fades through 1.03.04
+- bell as door opens 1.03.06
+- voices distant 1.03.06-1.03.10
+- cane audible 1.03.10
+- bell rings gratingly as the door slams 1.03.24, then held silence
+open_flags:
+- '1.03.24: who slams the door (Essadi is still present through 1.03.35) — TODO(sam)'
+- >-
+  1.03.11: Sam's example composition (Essadi over Simon's bench) vs locked DoP (Reem close-up) — TODO(sam)
+- >-
+  1.03.05: camera must face the front wall for Essadi to be seen through a window; Simon then reads frame-right
+  — TODO(sam)
+- >-
+  Page 1 and pages 2-4, 6-7 shorthands are reconstructed from the ratio table — TODO(sam) confirm against
+  A.6.1.x
+order:
+- panel: 1.03.01
+  file: panels/1_03/1_03_01.yaml
+  page: 1
+  title: 'Establishing: Galley from the hill through the branches'
+  timestamp_sec: 6
+  running_total_sec: 6
+  requested_aspect: 2.35:1
+  snapped_aspect: '21:9'
+- panel: 1.03.02
+  file: panels/1_03/1_03_02.yaml
+  page: 1
+  title: Street outside Buho's shop; Essadi approaching
+  timestamp_sec: 4
+  running_total_sec: 10
+  requested_aspect: 0.75:1
+  snapped_aspect: '3:4'
+- panel: 1.03.03
+  file: panels/1_03/1_03_03.yaml
+  page: 1
+  title: 'Wide interior master: both brothers at their benches'
+  timestamp_sec: 6
+  running_total_sec: 16
+  requested_aspect: '1:1'
+  snapped_aspect: '1:1'
+- panel: 1.03.04
+  file: panels/1_03/1_03_04.yaml
+  page: 1
+  title: Simon at bench, Reem overlapping in the background
+  timestamp_sec: 3
+  running_total_sec: 19
+  requested_aspect: '1:1'
+  snapped_aspect: '1:1'
+- panel: 1.03.05
+  file: panels/1_03/1_03_05.yaml
+  page: 1
+  title: Symmetrical two-shot; Essadi seen through the window
+  timestamp_sec: 2
+  running_total_sec: 21
+  requested_aspect: '1:1'
+  snapped_aspect: '1:1'
+- panel: 1.03.06
+  file: panels/1_03/1_03_06.yaml
+  page: 2
+  title: The door opens; the bell rings
+  timestamp_sec: 3
+  running_total_sec: 24
+  requested_aspect: 1.2:1
+  snapped_aspect: '5:4'
+- panel: 1.03.07
+  file: panels/1_03/1_03_07.yaml
+  page: 2
+  title: Wide master again; brothers look up at the entrance
+  timestamp_sec: 2
+  running_total_sec: 26
+  requested_aspect: 1.8:1
+  snapped_aspect: '16:9'
+- panel: 1.03.08
+  file: panels/1_03/1_03_08.yaml
+  page: 2
+  title: Simon looks up from his work
+  timestamp_sec: 2
+  running_total_sec: 28
+  requested_aspect: '1:1'
+  snapped_aspect: '1:1'
+- panel: 1.03.09
+  file: panels/1_03/1_03_09.yaml
+  page: 2
+  title: Buho turns away from the windows into shadow
+  timestamp_sec: 5
+  running_total_sec: 33
+  requested_aspect: '1:1'
+  snapped_aspect: '1:1'
+- panel: 1.03.10
+  file: panels/1_03/1_03_10.yaml
+  page: 2
+  title: Essadi enters on his cane
+  timestamp_sec: 4
+  running_total_sec: 37
+  requested_aspect: '1:1'
+  snapped_aspect: '1:1'
+- panel: 1.03.11
+  file: panels/1_03/1_03_11.yaml
+  page: 2
+  title: Close-up Reem, mid-sentence
+  timestamp_sec: 3
+  running_total_sec: 40
+  requested_aspect: 1.8:1
+  snapped_aspect: '16:9'
+- panel: 1.03.12
+  file: panels/1_03/1_03_12.yaml
+  page: 2
+  title: Buho carries the hand pump, listening
+  timestamp_sec: 4
+  running_total_sec: 44
+  requested_aspect: 1.2:1
+  snapped_aspect: '5:4'
+- panel: 1.03.13
+  file: panels/1_03/1_03_13.yaml
+  page: 3
+  title: Reem's head snaps up
+  timestamp_sec: 2
+  running_total_sec: 46
+  requested_aspect: 2.35:1
+  snapped_aspect: '21:9'
+- panel: 1.03.14
+  file: panels/1_03/1_03_14.yaml
+  page: 3
+  title: Buho and Essadi opposite each other in anger
+  timestamp_sec: 2
+  running_total_sec: 48
+  requested_aspect: 0.6:1
+  snapped_aspect: '9:16'
+- panel: 1.03.15
+  file: panels/1_03/1_03_15.yaml
+  page: 3
+  title: 'Closer: the confrontation continues'
+  timestamp_sec: 2
+  running_total_sec: 50
+  requested_aspect: 0.6:1
+  snapped_aspect: '9:16'
+- panel: 1.03.16
+  file: panels/1_03/1_03_16.yaml
+  page: 3
+  title: 'Three planes: Simon''s head, Essadi, Buho behind'
+  timestamp_sec: 7
+  running_total_sec: 57
+  requested_aspect: 1.8:1
+  snapped_aspect: '16:9'
+- panel: 1.03.17
+  file: panels/1_03/1_03_17.yaml
+  page: 3
+  title: Sustained tension, three figures
+  timestamp_sec: 5
+  running_total_sec: 62
+  requested_aspect: 1.5:1
+  snapped_aspect: '3:2'
+- panel: 1.03.18
+  file: panels/1_03/1_03_18.yaml
+  page: 3
+  title: Low angle on both old men
+  timestamp_sec: 1
+  running_total_sec: 63
+  requested_aspect: 1.5:1
+  snapped_aspect: '3:2'
+- panel: 1.03.19
+  file: panels/1_03/1_03_19.yaml
+  page: 4
+  title: Buho's hand out, held
+  timestamp_sec: 2
+  running_total_sec: 65
+  requested_aspect: '1:1'
+  snapped_aspect: '1:1'
+- panel: 1.03.20
+  file: panels/1_03/1_03_20.yaml
+  page: 4
+  title: The confrontation begins to resolve
+  timestamp_sec: 4
+  running_total_sec: 69
+  requested_aspect: '1:1'
+  snapped_aspect: '1:1'
+- panel: 1.03.21
+  file: panels/1_03/1_03_21.yaml
+  page: 4
+  title: 'High angle on Simon: vulnerability'
+  timestamp_sec: 2
+  running_total_sec: 71
+  requested_aspect: '1:1'
+  snapped_aspect: '1:1'
+- panel: 1.03.22
+  file: panels/1_03/1_03_22.yaml
+  page: 4
+  title: Power dynamics in posture
+  timestamp_sec: 4
+  running_total_sec: 75
+  requested_aspect: '1:1'
+  snapped_aspect: '1:1'
+- panel: 1.03.23
+  file: panels/1_03/1_03_23.yaml
+  page: 4
+  title: Sustained weight, medium-wide
+  timestamp_sec: 5
+  running_total_sec: 80
+  requested_aspect: '2:1'
+  snapped_aspect: '16:9'
+- panel: 1.03.24
+  file: panels/1_03/1_03_24.yaml
+  page: 4
+  title: Exact mirror of 1.03.07, everything changed
+  timestamp_sec: 4
+  running_total_sec: 84
+  requested_aspect: 2.35:1
+  snapped_aspect: '21:9'
+- panel: 1.03.25
+  file: panels/1_03/1_03_25.yaml
+  page: 5
+  title: Dutch angle on Simon's unease
+  timestamp_sec: 2
+  running_total_sec: 86
+  requested_aspect: 0.75:1
+  snapped_aspect: '3:4'
+- panel: 1.03.26
+  file: panels/1_03/1_03_26.yaml
+  page: 5
+  title: Held beat, the brothers
+  timestamp_sec: 4
+  running_total_sec: 90
+  requested_aspect: 0.75:1
+  snapped_aspect: '3:4'
+- panel: 1.03.27
+  file: panels/1_03/1_03_27.yaml
+  page: 5
+  title: 'Split: Simon''s face / hand with calipers and gear'
+  timestamp_sec: 3
+  running_total_sec: 93
+  requested_aspect: 0.75:1
+  snapped_aspect: '3:4'
+- panel: 1.03.28
+  file: panels/1_03/1_03_28.yaml
+  page: 5
+  title: Simon processing
+  timestamp_sec: 2
+  running_total_sec: 95
+  requested_aspect: 0.75:1
+  snapped_aspect: '3:4'
+- panel: 1.03.29
+  file: panels/1_03/1_03_29.yaml
+  page: 5
+  title: The brothers together, aftermath
+  timestamp_sec: 2
+  running_total_sec: 97
+  requested_aspect: 0.75:1
+  snapped_aspect: '3:4'
+- panel: 1.03.30
+  file: panels/1_03/1_03_30.yaml
+  page: 5
+  title: Essadi's accusing finger, foreshortened
+  timestamp_sec: 2
+  running_total_sec: 99
+  requested_aspect: 1.5:1
+  snapped_aspect: '3:2'
+- panel: 1.03.31
+  file: panels/1_03/1_03_31.yaml
+  page: 5
+  title: Essadi's judgment directed at Simon
+  timestamp_sec: 3
+  running_total_sec: 102
+  requested_aspect: 1.5:1
+  snapped_aspect: '3:2'
+- panel: 1.03.32
+  file: panels/1_03/1_03_32.yaml
+  page: 6
+  title: 'OTS: the clock piece sharp, Buho soft behind'
+  timestamp_sec: 5
+  running_total_sec: 107
+  requested_aspect: 1.65:1
+  snapped_aspect: '16:9'
+- panel: 1.03.33
+  file: panels/1_03/1_03_33.yaml
+  page: 6
+  title: 'Reverse OTS: Essadi'
+  timestamp_sec: 5
+  running_total_sec: 112
+  requested_aspect: 1.65:1
+  snapped_aspect: '16:9'
+- panel: 1.03.34
+  file: panels/1_03/1_03_34.yaml
+  page: 6
+  title: 'Wide: all four in position'
+  timestamp_sec: 3
+  running_total_sec: 115
+  requested_aspect: 2.35:1
+  snapped_aspect: '21:9'
+- panel: 1.03.35
+  file: panels/1_03/1_03_35.yaml
+  page: 6
+  title: Essadi prepares to leave
+  timestamp_sec: 4
+  running_total_sec: 119
+  requested_aspect: 1.65:1
+  snapped_aspect: '16:9'
+- panel: 1.03.36
+  file: panels/1_03/1_03_36.yaml
+  page: 6
+  title: Buho watches Essadi go
+  timestamp_sec: 3
+  running_total_sec: 122
+  requested_aspect: 1.65:1
+  snapped_aspect: '16:9'
+- panel: 1.03.37
+  file: panels/1_03/1_03_37.yaml
+  page: 7
+  title: 'The shop as it was: Reem and Simon'
+  timestamp_sec: 3
+  running_total_sec: 125
+  requested_aspect: '2:1'
+  snapped_aspect: '16:9'
+- panel: 1.03.38
+  file: panels/1_03/1_03_38.yaml
+  page: 7
+  title: Close-up Simon, processing
+  timestamp_sec: 2
+  running_total_sec: 127
+  requested_aspect: '1:1'
+  snapped_aspect: '1:1'
+- panel: 1.03.39
+  file: panels/1_03/1_03_39.yaml
+  page: 7
+  title: 'Buho''s hands: tool set down, hair ruffled'
+  timestamp_sec: 2
+  running_total_sec: 129
+  requested_aspect: '1:1'
+  snapped_aspect: '1:1'
+- panel: 1.03.40
+  file: panels/1_03/1_03_40.yaml
+  page: 7
+  title: 'High angle: Buho comes back to the boys'
+  timestamp_sec: 6
+  running_total_sec: 135
+  requested_aspect: '2:1'
+  snapped_aspect: '16:9'
+- panel: 1.03.41
+  file: panels/1_03/1_03_41.yaml
+  page: 7
+  title: 'Closing: Simon''s hands, foreshortened, his face behind'
+  timestamp_sec: 4
+  running_total_sec: 139
+  requested_aspect: 2.35:1
+  snapped_aspect: '21:9'

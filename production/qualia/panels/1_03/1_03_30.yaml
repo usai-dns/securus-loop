@@ -1,0 +1,73 @@
+# Panel 1.03.30 — scene 1.03a — fields modeled on Sam's B.2.4.6.1 example. {{STYLE}} and <<<name>>> are runner tokens.
+id: 1.03.30
+scene: 1.03a
+page: 5
+layout_cell: row B, 50%
+title: Essadi's accusing finger, foreshortened
+description: >-
+  Extreme close-up, camera low and slightly behind the extended arm: Essadi's pointing finger foreshortened
+  and huge in the foreground, accusatory, the fingertip sharp, the nearest skin slightly soft, Essadi's
+  narrow body and tight face receding behind the arm
+description_source: >-
+  derived from the locked DoP (2026-11-24) and Sam's panel notes; Sam's A.7.1 action line is not in the
+  export — TODO(sam)
+dialogue: 'TODO(sam): dialogue not in source material'
+sound_notes: (none) [audio deprioritized for the testrun — Sam, i2 2/5]
+characters:
+- essadi
+props: []
+zone: counter_bench
+artist_technique_sam: null
+dop_locked: >-
+  REVISED from prior gesture description per Sam's note. Extreme close-up, Essadi's finger foreshortened
+  and large in the foreground — accusatory, confrontational. Camera low and slightly behind the finger,
+  tip sharp, nearest point slightly soft. Essadi's body recedes behind the extended arm. Timestamp: 2
+  sec [locked].
+camera:
+  id: CAM_1_03_30
+  see: blocking/scene_1_03.yaml#cameras
+  continuity_family: null
+timestamp_sec: 2
+timestamp_status: locked
+sam_timestamp_range_sec: 2-3
+timestamp_variant_note: thread [set] list (2026-11-25) says 3 s; governing doc says 2 s — doc value used
+requested_aspect: 1.5:1
+snapped_aspect: '3:2'
+aspect_note: >-
+  requested = Dennis's ratio table from the page layouts (w:h); snapped = nearest Higgsfield fixed ratio
+references:
+  elements:
+  - essadi
+  prior_panels:
+  - 1.03.10
+  - 1.03.22
+  blender_comp_ref:
+    media_id: null
+    render: CAM render for 1.03.30 (stage 06)
+    required: true
+  style_reference: 'images #20/#16 once imported (optional, untested)'
+  medias_rule: layout media first, then only sheets of assets visible in this shot; at most 5 total
+  active_element_ids: resolved by the runner from elements/*.yaml element_id at run time
+image_prompt: >-
+  The first reference image is a gray 3D layout of this exact shot. Repaint that exact frame as a finished
+  illustration: keep the camera angle, perspective and the position, scale and orientation of every object
+  in frame exactly as the layout shows, do not move, add, remove, resize or re-aim anything. The other
+  reference images are design sheets: match their designs exactly. Frame, matching the layout: extreme
+  close-up, camera low and slightly behind the extended arm: <<<essadi>>>'s pointing finger (the orange
+  mannequin's extended arm) foreshortened and huge in the foreground, accusatory, the fingertip sharp,
+  the nearest skin slightly soft, Essadi's narrow body and tight face receding behind the arm. every colored
+  mannequin becomes the named character from its design sheet, no flat blue, orange, magenta, cyan, green
+  or yellow shapes may remain anywhere; LIGHT: warm daylight from the front windows raking in from the
+  street side, cool violet fill in the shop depth, hanging lamps as warm practicals. {{STYLE}}, fingertip
+  sharp, nearest point slightly soft, Essadi behind softer, exactly 1 character, no gray mannequins, no
+  blocking geometry, no flat placeholder colors, no model sheet layouts, no multiple views, no text, no
+  lettering, no labels, no speech balloons, no watermark, no logos, no frame borders, no weapons, no modern
+  technology, no face paint
+model: nano_banana_pro
+resolution: 2k
+sam_model_choice: null
+prior_draft_model: Seedream_5.0 (Dennis C-code draft 2026-12-06; superseded by the nano_banana_pro default)
+status: not_started
+job_id: null
+approved_job_id: null
+notes: The finger is foreshortened and large in the frame

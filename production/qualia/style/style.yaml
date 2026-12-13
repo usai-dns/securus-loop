@@ -1,0 +1,129 @@
+# Qualia — locked style block (stage 01 of previs-to-panel)
+# Source: Sam's approved "Style 2c" prompt (securus-loop images #20, 2026-11-25,
+# and #16, 2026-11-24), locked by Sam on 2026-12-05 ("Good2Go"):
+#   "Lets run with the Style 2c Moodboard ... I especially liked the restrained
+#    color palette - it could easily be modified for different registers later.
+#    Lock that in for now, though we may run iterations of this workflow with
+#    other art styles, so be sure it is all easily swapped."
+# Rewrite rule applied (skill): no artist or franchise names in prompts. Sam's
+# prompt named Aleksi Briclot, Yoji Shinkawa and "Magic: The Gathering card art";
+# those are replaced with descriptive language. Everything else is kept.
+
+id: qualia_style_2c
+status: pending_sam_approval   # Style 2c is Sam's choice; the exact string awaits his look review of the stage-01 test
+locked_by: sam
+locked_on: "2026-12-05"
+swappable: true   # one string, pasted verbatim into every prompt as {{STYLE}}; swap here only
+canonical_note: >-
+  The live run (REGISTRY.md, 2026-12-13) generated the first Element sheets with the string below,
+  and Elements carry the style of their sheets (skill lesson), so that string is canonical here.
+  alternate_string_v2 is the variant drafted from #20's prompt language; switch only by rebuilding
+  the sheets.
+
+approved_reference_image: "securus-loop images #20 / #16"
+reference_image_notes:
+  - "#20 (2026-11-25 00:03, hf 01a21003-3cb2-7f80-adda-b020d6159750) is the one Sam praised for the restrained palette."
+  - "#16 (2026-11-24 23:14, hf 01a20fd6-90cd-7e13-af75-62ec15eac614) is the earlier 2c pass; richer jewel tones, use as secondary."
+  - "Both were generated on Higgsfield Soul (soul) at 1536x1536, not on nano_banana_pro."
+  - "Once imported as media, #20 may be attached as a style reference on panels (skill: 'Ideas, not tested')."
+
+# The locked string. {{STYLE}} in every other file expands to exactly this.
+style_string: >-
+  graphic novel illustration with the finish of premium collectible fantasy card art,
+  rich oil-painting texture meeting sequential-art composition, cinematic painterly
+  realism with strong graphic silhouettes and crisp mechanical-design linework on
+  hard-surface objects, highly detailed rendering in faces and hands loosening to
+  expressive gestural brushstrokes toward the edges, backgrounds dissolving into
+  impressionistic brushwork, warm golden rim light against cool violet shadow,
+  restrained muted baseline palette of amber, charcoal, teal, violet and gold,
+  visible brush texture and impasto highlights, atmospheric depth, mood contemplative
+  and quietly charged
+
+# What was removed / replaced from Sam's approved #20 prompt, for the record
+rewrites:
+  - from: "in the style of Magic: The Gathering card art"
+    to: "with the finish of premium collectible fantasy card art"
+  - from: "Illustration style blends Aleksi Briclot and Yoji Shinkawa — cinematic painterly realism with strong graphic silhouette"
+    to: "cinematic painterly realism with strong graphic silhouettes and crisp mechanical-design linework on hard-surface objects"
+  - note: "Jim Murray (Sam's reference for 2c) and Dennis's earlier block naming Francis Bacon, Egon Schiele and Hollingsworth are NOT used; descriptive terms only."
+
+# Sam's verbatim prompt for #20 (kept as data; never pasted into a generation)
+sam_prompt_2c_verbatim: >-
+  A graphic novel character portrait rendered in the style of Magic: The Gathering card art —
+  rich oil-painting texture meets sequential art composition. A striking fictional young woman
+  stands in a three-quarter view, her angular jaw and high cheekbones catching warm golden rim
+  light from the left while cool violet shadow fills the right side of her face. Her eyes are
+  sharp and intelligent, one slightly narrowed with quiet intensity, irises rendered in deep
+  amber. Her dark hair is pulled loosely back with a few strands escaping across her forehead.
+  She wears layered structured garments suggesting a world between science fiction and arcane
+  fantasy — muted charcoal and deep teal fabrics with subtle geometric paneling. The background
+  dissolves into impressionistic brushwork, deep midnight blue with faint luminous particles
+  suggesting energy or something metaphysical. The painting quality is highly detailed in the
+  face and hands, loosening to expressive gestural strokes at the edges. Mood is contemplative,
+  powerful, quietly dangerous. Color palette: amber, charcoal, teal, violet, gold. Illustration
+  style blends Aleksi Briclot and Yoji Shinkawa — cinematic painterly realism with strong
+  graphic silhouette.
+
+# Sam's palette direction (i2 4/5, 2026-11-24), verbatim:
+#   "I want a colorful comic book, but the instructions for a saturated palette were just too
+#    much ... what I want is the flexibility to modify the color palette based on the mood and
+#    atmosphere of the scene. I need a baseline color palette applied so that I can create
+#    tonal registers later based off of a template moodboard."
+palette:
+  baseline:                    # hex values are GUESSES sampled by eye from image #20
+    amber:         "#D9A441"
+    gold_rim:      "#F2C14E"
+    charcoal:      "#2B2B30"
+    teal:          "#2F6F73"
+    violet_shadow: "#5A4A8A"
+    gold:          "#C9A227"
+    midnight_blue: "#141E3C"
+    warm_skin:     "#E8B86D"
+    dark_leather:  "#3A2A20"
+  register_rule: "baseline holds; registers shift the accent layer only (more amber = warmth, cooler blue = threat). Registers are a backlog item (qualia_register_system); none defined yet."
+  saturation: "restrained / muted; never jewel-toned or neon"
+
+texture_rules:
+  - "oil-painting surface: visible brushwork, impasto on highlights, no clean vector lines, no cel shading"
+  - "detail hierarchy: tightest rendering on faces and hands, then hard-surface props (mechanical-design linework), loosest at frame edges and backgrounds"
+  - "backgrounds dissolve into impressionistic brushwork; depth by atmosphere, not by outline"
+  - "subtle paper/canvas grain acceptable; no halftone dots, no digital noise"
+
+lighting_rules:
+  - "key: warm golden light (window or lamp) with cool violet fill in shadow; rim light on the key side"
+  - "interior scenes: the front windows of Buho's shop are the primary light source (established by 1.03.9); turning away from them puts a face in shadow"
+  - "chiaroscuro is strong but not horror-grade; shadows are charged, not empty"
+  - "exterior (1.03.1, 1.03.2): warm natural daylight from above, dappled through foliage in 1.03.1"
+
+negative_list:
+  - "no text, no lettering, no labels, no captions, no speech balloons, no watermark, no logos, no signatures"
+  - "no frame borders, no panel gutters, no multiple views (except on model sheets)"
+  - "no saturated jewel-tone palette, no neon accents, no pure black fills"
+  - "no photographic realism, no 3D-render look, no anime or cel shading, no flat vector art"
+  - "no artist names, no franchise names, no real-person likeness"
+  - "no blue tribal face paint on Simon (Sam, i2 1/5: 'Simon does not ever wear any')"
+  - "no modern electronics, screens, wiring or tracking devices anywhere in the shop (technology ban; Buho hides his other life)"
+  - "no plunger, no helmet in the shop (those are at the river stash spot, not the shop — Sam, i2 2/5)"
+  - "no weapons, no nudity, no gore (facility-safe content; viewed through a prison messaging system)"
+  - "no gray mannequins, no blocking geometry, no flat placeholder colors (stage 07 repaint rule)"
+
+# Stage 01 test (skill: nano_banana_pro, 16:9, 2k, ONE test image, at most two revisions,
+# composition is irrelevant and not a revision reason — only the look is under review)
+style_lock_test:
+  model: nano_banana_pro
+  aspect: "16:9"
+  resolution: 2k
+  prompt: >-
+    Still life on an old wooden repair-shop workbench: a heavy brass-cased mantle clock with
+    convex beveled glass and a cream Roman-numeral dial, its back open, tiny gears and a pair
+    of steel calipers laid out in a neat row beside it, a single hanging lamp pooling warm
+    golden light from the upper left, cool violet shadow filling the right side, a shuttered
+    window glowing softly in the background. No people. {{STYLE}}. No text, no labels, no
+    watermark, no logos, no frame borders.
+  prior_run:
+    job_id: 242a5f80-cb8d-43c9-9fc4-8ab9ef3d92a5    # renders/test-2026-12-13/01_style_lock_test.png
+    served_model: nano_banana_2
+    verdict: "not approved; drifted toward clean digital illustration — 'visible brush texture and impasto highlights' added to the string above in response"
+  revisions_used: 1
+  revisions_max: 2
+  approval: null   # Sam's look review pending
