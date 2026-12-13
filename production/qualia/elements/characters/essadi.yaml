@@ -3,11 +3,11 @@ name: essadi
 display_name: Essadi
 full_name_note: "Dennis's earlier bible read gives 'Ali Essadi' (thread 2026-11-09). TODO(sam): confirm."
 category: character
-element_id: null
-turnaround_job_id: null
-expression_job_id: null
-status: not_started
-height_m: null              # TODO(sam). Smaller than Buho.
+element_id: da86a91b-31d7-4fbd-ab72-393876fd120c      # REGISTRY.md, live run 2026-12-13
+turnaround_job_id: 3a34a3f5-496a-4987-b5a2-c7f4fde65b53
+expression_job_id: null     # not generated yet
+status: element_created_pending_sam_approval
+height_m: 1.68              # live-run working value (REGISTRY.md), not Sam-confirmed — TODO(sam). Smaller than Buho.
 
 role: "antagonist presence in 1.03a; an elder who speaks (or believes he speaks) for the people of Galley; brings a stopped mantle clock for repair"
 

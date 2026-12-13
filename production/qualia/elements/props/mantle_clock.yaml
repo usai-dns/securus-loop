@@ -2,9 +2,9 @@
 name: mantle_clock
 display_name: Mantle Clock
 category: prop
-element_id: null
-sheet_job_id: null
-status: not_started
+element_id: 7eed095d-140b-4238-879b-fe9b8fc56cc7      # REGISTRY.md, live run 2026-12-13
+sheet_job_id: 0db2de6b-f586-4ac3-90c4-b73f8b345bac
+status: element_created_pending_sam_approval
 
 # Confirmed description — Sam confirmed 2026-11-24
 confirmed_description: >-
@@ -22,7 +22,7 @@ state: "stopped; in 1.03.11 (Sam's example) its intricate parts are laid out on 
 owner: essadi
 location_in_set: "TODO(sam): at scene open — already on Simon's bench being worked (Sam's 1.03.11 example: 'the clock Simon is working', 'squinting at all the intricate parts') or carried in by Essadi? The confirmed description says Essadi 'brings in' the clock. Blocking assumes it is on Simon's bench from 1.03.03."
 panels_visible: [1.03.11 (per Sam's example), 1.03.27 (gear in Simon's hand), 1.03.32, 1.03.33, 1.03.41 (gear)]
-blocking_color: green   # handheld prop
+blocking_color: yellow  # set prop in the live build (REGISTRY.md): on Simon's bench under his hands
 
 sheet_prompt: >-
   Prop design reference sheet, the same original heavy brass-cased mantle clock shown in three

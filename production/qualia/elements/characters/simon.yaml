@@ -2,11 +2,11 @@
 name: simon
 display_name: Simon
 category: character
-element_id: null            # filled by the runner after elements_create
-turnaround_job_id: null
-expression_job_id: null
-status: not_started
-height_m: null              # TODO(sam): height not in source material
+element_id: 76cbcda0-e1d5-498a-bed7-3ee32b75466c      # REGISTRY.md, live run 2026-12-13
+turnaround_job_id: 1ef4c312-ebb4-41ab-8cdb-ebe6825bd60a
+expression_job_id: d9695d21-a110-41d3-af13-368bc8c97e95   # came back as a 5x2 grid, identity consistent, accepted by the live run
+status: element_created_pending_sam_approval
+height_m: 1.78              # live-run working value (REGISTRY.md), not Sam-confirmed — TODO(sam)
 
 role: "protagonist; highest frame count in Book 1 (doc §6)"
 family: "Buho's grandchild; Reem's brother ('the boys', 'both brothers' in Sam's panel notes)"
@@ -94,6 +94,6 @@ hands_sheet_settings: { model: nano_banana_pro, aspect: "3:2", resolution: 2k, i
 prior_runs:
   - job_id: 1ef4c312-ebb4-41ab-8cdb-ebe6825bd60a   # renders/test-2026-12-13/02_simon_turnaround.png
     served_model: nano_banana_2
-    verdict: "test only, NOT approved as element source — reads ~20 years old, cel/cartoon drift; Sam to rule on age, hair, build, clothing"
+    verdict: "RESULTS.md: reads ~20 years old, cel/cartoon drift; Sam to rule on age, hair, build, clothing. The live run nevertheless used it as the Element source (REGISTRY.md) — rebuild the Element if Sam changes the design."
 
 panels_present: [1.03.03, 1.03.04, 1.03.05, 1.03.07, 1.03.08, 1.03.16, 1.03.17, 1.03.21, 1.03.22, 1.03.23, 1.03.24, 1.03.25, 1.03.26, 1.03.27, 1.03.28, 1.03.29, 1.03.31, 1.03.34, 1.03.37, 1.03.38, 1.03.39, 1.03.40, 1.03.41]

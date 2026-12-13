@@ -84,6 +84,13 @@ is set (stage 06 done for this camera).
   run at 1280x720, import each render immediately and write its media id into the panel's
   `references.blender_comp_ref.media_id`. Family A panels (03, 07, 24, 37) share one transform.
 
+## Live ids (2026-12-13, from REGISTRY.md)
+
+Higgsfield media project `0b6cb418-c08e-4067-9189-675e1db7fc97`; 3D Jutsu set
+`9ab42d19-e9a1-474f-816a-adc9c86898a8` (rev 2); Sam's #20 as style-reference media
+`d529e2d9-712c-4987-a7c2-6d914fb6c2ea`. Element and sheet ids are in `registry.json` and the
+element files. Check `REGISTRY.md` first on every resume; it is the runner's own ledger.
+
 ## First-run plan
 
 Order and gates (each line waits for Sam's checkpoint before the next):

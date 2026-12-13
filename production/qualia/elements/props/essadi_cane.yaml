@@ -2,9 +2,9 @@
 name: essadi_cane
 display_name: "Essadi's Cane"
 category: prop
-element_id: null
-sheet_job_id: null
-status: not_started
+element_id: 9430627d-cec0-425f-b2ec-a2d91db093ad      # REGISTRY.md, live run 2026-12-13
+sheet_job_id: df3ec552-c780-4f03-9d12-8b1ac86d1a3d
+status: element_created_pending_sam_approval
 
 # Sam's direction (i2 1/5): "give it a distinctive description appropriate to the rural
 # environment, perhaps something that has a natural-looking bulb at the top fit to his hand."

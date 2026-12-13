@@ -27,8 +27,17 @@ reference_image_notes:
   - "Both were generated on Higgsfield Soul (soul) at 1536x1536, not on nano_banana_pro."
   - "Once imported as media, #20 may be attached as a style reference on panels (skill: 'Ideas, not tested')."
 
-# The locked string. {{STYLE}} in every other file expands to exactly this.
+# The string in use. {{STYLE}} in every other file expands to exactly this (as used for the live sheets).
 style_string: >-
+  graphic novel illustration with the finish of premium collectible fantasy card art: oil-painting
+  texture with visible brush strokes, no hard ink outlines, forms built from light and color, faces
+  and hands tightly detailed while edges loosen into gestural strokes, dramatic chiaroscuro with warm
+  amber key light and cool violet-teal shadow, palette of amber, charcoal, teal, violet and gold,
+  grounded realistic anatomy
+
+# Variant kept for Sam's look review (closer to #20's own wording; adds impasto and the
+# "mechanical-design linework" reading of the removed artist names). Not in use.
+alternate_string_v2: >-
   graphic novel illustration with the finish of premium collectible fantasy card art,
   rich oil-painting texture meeting sequential-art composition, cinematic painterly
   realism with strong graphic silhouettes and crisp mechanical-design linework on
@@ -38,6 +47,8 @@ style_string: >-
   restrained muted baseline palette of amber, charcoal, teal, violet and gold,
   visible brush texture and impasto highlights, atmospheric depth, mood contemplative
   and quietly charged
+
+style_reference_media_id: d529e2d9-712c-4987-a7c2-6d914fb6c2ea   # Sam's #20 imported into the Higgsfield project (REGISTRY.md)
 
 # What was removed / replaced from Sam's approved #20 prompt, for the record
 rewrites:
@@ -123,7 +134,7 @@ style_lock_test:
   prior_run:
     job_id: 242a5f80-cb8d-43c9-9fc4-8ab9ef3d92a5    # renders/test-2026-12-13/01_style_lock_test.png
     served_model: nano_banana_2
-    verdict: "not approved; drifted toward clean digital illustration — 'visible brush texture and impasto highlights' added to the string above in response"
+    verdict: "palette held; texture read cleaner than #20. Live-run decision (REGISTRY.md): keep the string, pass #20 (style_reference_media_id) as a style reference on the first final to test whether the look compounds (skill: untested idea)"
   revisions_used: 1
   revisions_max: 2
   approval: null   # Sam's look review pending

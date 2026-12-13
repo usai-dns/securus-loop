@@ -2,11 +2,11 @@
 name: reem
 display_name: Reem
 category: character
-element_id: null
-turnaround_job_id: null
-expression_job_id: null
-status: not_started
-height_m: null              # TODO(sam). Dennis's DoP draft notes "Reem is taller and confident" (relative to Simon)
+element_id: e282063a-c476-4925-9ba3-efc5f4849ceb      # REGISTRY.md, live run 2026-12-13
+turnaround_job_id: ddbd344a-b273-4673-ab0f-1eb7f976a364
+expression_job_id: null     # not generated yet
+status: element_created_pending_sam_approval
+height_m: 1.78              # live-run working value (REGISTRY.md), not Sam-confirmed — TODO(sam). Dennis's DoP draft notes "Reem is taller and confident" (relative to Simon)
 
 role: "Red Guard; significant presence across Book 1 (doc §6). In 1.03a he is the other brother at the second workbench."
 family: "Buho's grandchild; Simon's brother"

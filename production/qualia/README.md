@@ -36,7 +36,8 @@ Simon, no modern technology in the shop.
 production/qualia/
   README.md                      this file
   RUNBOOK.md                     exact MCP step order per panel + first-run plan
-  registry.json                  one row per style / element / panel: status, ids, last_run
+  registry.json                  one row per style / element / panel: status, ids, last_run (mirrors REGISTRY.md)
+  REGISTRY.md                    the live run's own ledger (written by the runner, not by this config pass) — wins on any id
   style/style.yaml               locked style string, palette, texture/light rules, negatives, stage-01 test prompt
   elements/
     characters/{simon,reem,buho,essadi}.yaml   identity notes, element_id: null, T1 turnaround + T2 expression prompts
@@ -90,6 +91,17 @@ at most (the skill's tested ceiling).
 - **Registry in D1**: securus-loop keeps a D1 registry (images / requests tables) for anything
   that is sent to Sam through Securus; `registry.json` here is the production source of truth,
   and the D1 row records the delivery.
+
+## State on 2026-12-13
+
+A live run has already created Elements for Simon, Reem, Essadi, the mantle clock, Essadi's
+cane and the shop interior, a Higgsfield project, a 3D Jutsu set (revision 2) and v1 layouts
+for 1.03.3 and 1.03.11 (ids in `REGISTRY.md`, mirrored into `registry.json` and the element
+files with status `element_created_pending_sam_approval`). Buho, the chain hoist, the hand pump
+and the Galley exteriors are not built. The live set's geometry differs from Sam's notes in a
+few places (door wall, window count, master-camera facing); they are listed in
+`blocking/scene_1_03.yaml#live_build_record.discrepancies_vs_spec` and need a call before
+family-A panels are painted.
 
 ## Open questions for Sam (collected from the files)
 

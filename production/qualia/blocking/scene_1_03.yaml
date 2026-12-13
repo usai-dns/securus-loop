@@ -4,9 +4,37 @@
 # the stage 04-06 runs; positions marked (AI) are proposals for Sam to ship or change.
 
 scene: "1.03a"
-status: deferred
-jutsu_3d_project_id: null
-revision: null
+status: in_progress_live   # a live build exists (REGISTRY.md); animation/renders beyond stage 06 remain deferred
+jutsu_3d_project_id: 9ab42d19-e9a1-474f-816a-adc9c86898a8    # REGISTRY.md
+revision: 2
+
+# ---------------------------------------------------------------- LIVE BUILD RECORD (REGISTRY.md, 2026-12-13)
+# REGISTRY.md is the ledger of what was actually built; this file is the Sam-derived spec. Where they
+# differ, the live build is what exists in 3D Jutsu today and the spec below is what Sam's notes say.
+live_build_record:
+  source: REGISTRY.md
+  conventions: "metres, Z up, origin at the floor centre of the front (window) wall, +Y into the shop; room X -4..4, Y 0..9, beams Z 3.0"
+  front_wall: "THREE windows at X -2.4, 0, 2.4 (1.4 wide, sill 0.9, top 2.4), emissive panes + Sun outside"
+  door_with_bell: "+X wall at Y 1.3, bell Z 2.35 (after the v2 mirror)"
+  simon_bench: "+X wall, Y 3.0-6.6, top 0.9; stool at (3.0, 4.75); organized bench = Simon (decision for Sam)"
+  reem_bench: "-X wall, Y 3.0-6.6, top 0.9; cluttered, vise"
+  buho_work_table: "(0, 4.5) 1.6 x 0.9 x 0.9 with the chain hoist above it from the Y 4.5 beam, hook Z 1.5 (invented)"
+  water_hand_pump: "(-1.7, 5.9)"
+  counter: "(-0.6, 7.0)"
+  shelving: "back wall Y 8.75, 6 m wide, 2.4 high"
+  mantle_clock: "yellow set-prop mannequin on Simon's bench under his hands ~(3.5, 5.0, 0.9), dial facing -X"
+  mannequin_colors: "Simon blue, Essadi orange, Reem magenta, cane green (handheld), clock yellow (set prop)"
+  heights_m: { simon: 1.78, reem: 1.78, essadi: 1.68, buho: null }
+  cameras:
+    CAM_01_master_wide_1_03_3: "faces the front windows like the environment Element; v1 (0.3, 8.3, 1.6)->(-0.1, 3.0, 1.1) 20 mm, v2 mirrored (-0.3, 8.3, 1.6)->(0.1, 3.0, 1.1); layout media v1 1ab4f13e-fb04-4186-9048-e0906019b95d"
+    CAM_11_mid_1_03_11: "mid-shot along Simon's bench, Essadi leaning over it, 4:5; v1 (-2.35, 7.1, 1.5)->(-3.25, 4.4, 1.0) 35 mm f/2, v2 (2.3, 7.2, 1.62)->(3.25, 4.75, 0.98); layout media v1 573d4e95-e91d-42e6-a96a-0e9c964c0140"
+    CAM_00_top_plan: "ortho, scale 10.5, at (0, 4.5, 14)"
+  discrepancies_vs_spec:
+    - "door on the +X side wall vs Sam's 1.03.2 (door and window on the street facade under the sign) — TODO(sam)"
+    - "three front windows vs two flanking the door — TODO(sam)"
+    - "master camera faces the windows (from the back) vs the DoP's entrance-facing wide for 1.03.3/7/24 (which cannot show the windows; see CAM_1_03_05 note) — TODO(dennis): pick one facing for family A and re-render"
+    - "colour map: this file now follows the live build (Simon blue, Essadi orange, Reem magenta); Buho = cyan is this file's assignment, Buho not yet built"
+    - "the live 1.03.11 follows Sam's example composition (Essadi over Simon's bench), not the locked 'Reem close-up' DoP"
 
 conventions:                     # skill stage 04 rules
   units: metres
@@ -14,13 +42,13 @@ conventions:                     # skill stage 04 rules
   origin: "floor, center of the FRONT wall (street side); +Y runs into the shop; +X is the right-hand wall as you enter"
   role_prefixes: [ENV_, PRP_, CHR_, CAM_, LGT_]
   render: "EEVEE 1280x720, 16 samples; max 8 renders per run; publish via artifacts.file(...).publish()"
-  mannequin_colors:              # never reused in the scene
+  mannequin_colors:              # never reused in the scene; aligned to the live build (REGISTRY.md)
     simon:  { rgb: [0.06, 0.25, 0.95], name: blue }
-    reem:   { rgb: [1.00, 0.42, 0.03], name: orange }
-    buho:   { rgb: [0.90, 0.10, 0.60], name: magenta }
-    essadi: { rgb: [0.10, 0.80, 0.90], name: cyan }
-    handheld_props: { rgb: [0.08, 0.85, 0.18], name: green }   # cane, pump, clock, calipers/gear
-    set_props:      { rgb: [1.00, 0.82, 0.05], name: yellow }  # benches, counter, shelves, hoist
+    essadi: { rgb: [1.00, 0.42, 0.03], name: orange }
+    reem:   { rgb: [0.90, 0.10, 0.60], name: magenta }
+    buho:   { rgb: [0.10, 0.80, 0.90], name: cyan }      # not yet built; assigned here
+    handheld_props: { rgb: [0.08, 0.85, 0.18], name: green }   # cane, pump, calipers/gear
+    set_props:      { rgb: [1.00, 0.82, 0.05], name: yellow }  # benches, counter, shelves, hoist, mantle clock (on the bench)
     extra_props:    { rgb: [0.50, 0.20, 0.90], name: purple }
 
 # ---------------------------------------------------------------- SET
@@ -65,7 +93,7 @@ exterior_sets:
 
 # ---------------------------------------------------------------- PROPS
 props:
-  - { name: PRP_mantle_clock,  color: green,  size: [0.25, 0.12, 0.33], rest: "on Simon's bench, back open, parts laid out (AI; TODO(sam) see mantle_clock.yaml)", pos_open: [-3.0, 3.6, 0.9] }
+  - { name: PRP_mantle_clock,  color: yellow, size: [0.25, 0.12, 0.33], rest: "on Simon's bench under his hands (live build); back open, parts laid out (AI; TODO(sam) see mantle_clock.yaml)", pos_open: [-3.0, 3.6, 0.9] }
   - { name: PRP_calipers_gear, color: green,  size: [0.15, 0.03, 0.02], rest: "Simon's bench; in his hand at 1.03.27 and 1.03.41", pos_open: [-3.0, 4.2, 0.9] }
   - { name: PRP_water_hand_pump, color: green, size: [0.25, 0.35, 0.45], rest: "on the counter (AI; TODO(sam)); in Buho's hands at 1.03.12", pos_open: [0.6, 2.3, 0.9] }
   - { name: PRP_essadi_cane,   color: green,  size: [0.04, 0.04, 0.90], rest: "in Essadi's right hand always (TODO(sam) which hand)" }

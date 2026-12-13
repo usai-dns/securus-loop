@@ -3,11 +3,11 @@ name: buho_shop
 display_name: "Buho's Shop (interior)"
 aliases: [shop_interior]
 category: environment
-element_id: null
-master_job_id: null
-status: not_started
-camera_faces: "+Y (from just inside the front door toward the counter and back wall) — include this element only on shots facing the same way (1.03.03, 1.03.05, 1.03.07, 1.03.24, 1.03.34, 1.03.37)"
-jutsu_3d_project_id: null     # created once at stage 04; see blocking/scene_1_03.yaml
+element_id: 3489be37-5cd1-41e8-907d-b58b788a1808      # REGISTRY.md, live run 2026-12-13
+master_job_id: b7d7b7ed-7ec2-4a84-8893-f65a120fbdd9
+status: element_created_pending_sam_approval
+camera_faces: "the FRONT WINDOWS (REGISTRY.md: the live master looks from the back of the shop toward the window wall; organized bench screen-left) — include this element only on shots facing the same way. NOTE: this is the reverse of the entrance-facing wide the DoP describes for 1.03.3/1.03.7/1.03.24; see blocking/scene_1_03.yaml#live_build_record."
+jutsu_3d_project_id: 9ab42d19-e9a1-474f-816a-adc9c86898a8   # REGISTRY.md; revision 2 (set mirrored on X)
 
 # Fixed geometry facts (locked by Sam's notes + DoP; see sources)
 geometry_facts:
@@ -62,6 +62,12 @@ master_settings: { model: nano_banana_pro, aspect: "16:9", resolution: 2k }
 prior_runs:
   - job_id: b7d7b7ed-7ec2-4a84-8893-f65a120fbdd9   # renders/test-2026-12-13/03_buho_shop_master.png
     served_model: nano_banana_2
-    verdict: "test; all geometry facts present; gibberish lettering on tool labels; hoist over open floor; NOT approved — awaiting Sam on bench sides and look"
+    verdict: "all geometry facts present; gibberish lettering on tool labels; hoist over open floor (RESULTS.md). The live run made this the environment Element; Sam's approval of bench sides and look still pending."
+
+live_build_discrepancies:   # REGISTRY.md set record vs the Sam-derived facts above — TODO(sam)/TODO(dennis)
+  - "Door: live build puts the door (with bell) on the +X side wall; Sam's 1.03.2 note has the door and a large window on the same street-facing facade under the box-wrench sign."
+  - "Windows: live build has THREE front windows; Dennis's Blender prompt and Sam's '1.03.2 ... one of the large windows' imply two flanking the door."
+  - "Bench sides: live build (after the v2 mirror) puts Simon's organized bench on the +X wall; in the entrance-facing DoP wide Simon is frame-left. Both agree the ORGANIZED bench is Simon's."
+  - "A central 'Buho's work table' with the chain hoist above it was invented by the live build to satisfy 'above Buho's workbench' — TODO(sam)."
 
 top_plan_render: "required at stage 04 (roof hidden) — see blocking file"
