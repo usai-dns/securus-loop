@@ -1503,6 +1503,20 @@ async function phaseSend(env, { deadline = Infinity } = {}) {
           await setState(env.DB, 'stamps_alert_at', new Date().toISOString());
         }
         break;
+      } else if (sendResult.attachmentLimit) {
+        // Securus daily attachment cap (Dec 2026): the part cannot go until the
+        // cap resets. Leave it pending (no retry burned), stop this send phase,
+        // alert Dennis at most once per 24h. Text-only parts queued behind it
+        // go out on the next cycle once the cap has lifted.
+        results.push({ queueId: qp.id, part: `${qp.part_num}/${qp.total_parts}`, status: 'blocked_attachment_cap', error: sendResult.error });
+        console.log(`queue #${qp.id} BLOCKED: Securus attachment cap reached — leaving pending, stopping send phase`);
+        await setState(env.DB, 'attachment_cap_hit_at', new Date().toISOString());
+        const lastAlert = await getState(env.DB, 'attachment_cap_alert_at');
+        if (!lastAlert || (Date.now() - new Date(lastAlert).getTime()) > 24 * 60 * 60 * 1000) {
+          await notifyDennis(env, `securus-agent: Securus daily attachment cap reached — queue #${qp.id} (and any later parts with images) will retry on later cycles once the cap resets.`);
+          await setState(env.DB, 'attachment_cap_alert_at', new Date().toISOString());
+        }
+        break;
       } else {
         // persist the compose diagnostic with the error — console logs from
         // cron runs are otherwise unreachable

@@ -488,6 +488,21 @@ export async function composeAndSend(page, { contactId, contactName, subject, bo
       return { success: false, error: 'Insufficient stamps — purchase stamps to resume sending', insufficientStamps: true, modalText };
     }
 
+    // Dec 2026: Securus caps attachments per day. After 14 images sent in one
+    // evening, every further send with ANY attachment opened an Error modal
+    // "You have reached the maximum number of attachments." — the part is not
+    // sent and must wait for the daily reset, so don't burn its retries.
+    if (/maximum number of attachments/i.test(modalText)) {
+      log('COMPOSE', 'ERROR: attachment limit reached — Securus daily attachment cap');
+      await page.evaluate(() => {
+        const overlay = document.querySelector('.reveal-overlay');
+        const close = overlay && [...overlay.querySelectorAll('button, a.button, .close-button')]
+          .find(b => /cancel|close|×|ok/i.test(b.textContent || ''));
+        if (close) close.click();
+      }).catch(() => {});
+      return { success: false, error: 'Securus attachment limit reached — daily cap on attachments', attachmentLimit: true, modalText };
+    }
+
     log('COMPOSE', 'ERROR: could not find Confirm button in modal');
     log('COMPOSE', `modal content: ${modalText}`);
     const rescue = await sentFolderHas(page, subject).catch(() => null);

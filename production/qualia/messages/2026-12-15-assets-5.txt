@@ -1,0 +1,13 @@
+Sam - asset series, the FINALS next to their layouts. One new picture attached here (1.03.11 version B); the others are in my "Qualia pipeline v1 - 2/2" message: picture 1 there is the 1.03.11 blocking still, picture 2 the 1.03.3 blocking still, picture 3 the finished 1.03.11 version A, picture 4 the finished 1.03.3 master. Daily attachment cap again.
+
+1.03.11, VERSION A (picture 3 of message 2/2). Painted from the gray mid-shot layout plus four sheets: Simon turnaround, Essadi turnaround, clock sheet, cane sheet. Essadi leaning over Simon's bench squinting at the parts with disgust, Simon preoccupied with the clock, the bell and door behind Essadi, the window upper right. Compare to its blocking still: nothing moved.
+
+ATTACHED - 1.03.11, VERSION B. Same layout and same three character and clock sheets, but the fifth reference slot went to your Style 2c image (#20) as a style reference instead of the cane sheet. Result: warmer, more painterly, closer to #20's palette, but the cane turned generic because its sheet was not in the set. That is the trade-off of the five-reference limit. Tell me which you prefer - A for exact props, B for the paint - and I will tune the next ones that way.
+
+1.03.3, THE WIDE MASTER (picture 4 of message 2/2). Painted from the gray master layout plus Simon's turnaround, Reem's turnaround and the painted shop Element. Simon at his bench on the left with the clock, door and bell beyond him, three windows, hoist over the central table, pump, Reem's messy bench on the right. Reem is not painted because he was outside the 20 mm camera's frame in the layout - that is a camera fix, not a painting fix.
+
+HOW A PANEL GETS MADE, in order: you write the panel like your B.2.4.6.1 example; I set the mannequins and the camera from your DoP line and render the gray layout; the painting gets the layout first and then only the sheets of what is in the shot, five references at most; we review the final against the layout; layout wrong goes back to the 3D scene for free, paint drift gets one targeted retry; an approved panel becomes a reference for the next panel in the same setup.
+
+WHAT TO COMMENT ON. A versus B. Whether the painting is holding the sheets - same Simon, same Essadi, same clock. Light: I keyed everything to the front windows as you specified. Depth of field in 1.03.11: your DoP says the clock sharp and a very slight blur on everything else. Anything in the finals that contradicts your notes. And the big one: once you answer the facade and bench questions from my last message, I rebuild the set and we run 1.03.1 onward in order.
+
+Dennis
