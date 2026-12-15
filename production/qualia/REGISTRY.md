@@ -69,3 +69,6 @@ Review (stage 08, my pass): all three held the layout exactly (viewpoint, positi
 - 2026-12-13 [02] Simon expression sheet came back as a 5×2 grid instead of 3×3; identity consistent across all ten; accepted.
 - 2026-12-13 [04] v1 built the organized bench and door on -X; environment Element shows them screen-left when facing the windows, i.e. +X. Fixed by mirroring the set (parent empty, scale -1 on X), cameras re-placed by hand. Lesson: derive wall sides from the environment master BEFORE building.
 - 2026-12-13 [05] v1 CAM_11: Simon's head occluded the clock. Fixed by moving the clock under his hands (+0.65 m along the bench) and raising the camera 12 cm. Geometry fix, no prompt change.
+
+## Delivered to Sam
+- 2026-12-15 — "Qualia pipeline v1 - 1/2" (outbound #618): overview + steps; attached worker images 22–26 (Simon, Essadi, Reem turnarounds; clock and cane sheets). "2/2" (outbound #619): questions 1–8; attached 27–30 (blocking stills for 1.03.11 and 1.03.3, finals 1.03.11 A and 1.03.3). Text in `messages/2026-12-15-pipeline-v1-to-sam.md`. Studio images enter the worker via `POST /import-image`, attach via `POST /send-to/{contact}` with `imageIds`.

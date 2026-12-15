@@ -2610,11 +2610,61 @@ export default {
       const contactId = decodeURIComponent(url.pathname.split('/')[2] || '').toLowerCase();
       const contact = await getContact(env.DB, contactId);
       if (!contact) return Response.json({ success: false, error: `unknown contact "${contactId}"` });
-      const { subject, body, docTag } = await request.json();
+      const { subject, body, docTag, imageIds } = await request.json();
       if (!subject || !body) return Response.json({ success: false, error: 'subject and body required' });
       const parts = splitForSend(subject, body);
-      await queueOutboundParts(env.DB, { inboundId: null, seriesId: null, parts, docTag: docTag || null, contactId, securusId: contact.securus_id });
-      return Response.json({ success: true, contact: contactId, name: contact.name, securusId: contact.securus_id, parts: parts.length, note: 'queued — will send on next /send or cron' });
+      // imageIds (optional): stored `images` rows to attach, ≤ 5 per message;
+      // batch i goes on part i, overflow batches get their own short parts
+      const batches = chunkImageIds(imageIds);
+      const wanted = batches.flat();
+      if (wanted.length) {
+        const found = await getImages(env.DB, wanted);
+        const missing = wanted.filter(id => !found.some(img => img.id === id));
+        if (missing.length) return Response.json({ success: false, error: `unknown image id(s): ${missing.join(', ')}` }, { status: 400 });
+        const foreign = found.filter(img => (img.contact_id || DEFAULT_CONTACT) !== contactId);
+        if (foreign.length) return Response.json({ success: false, error: `image(s) belong to another contact: ${foreign.map(i => i.id).join(', ')}` }, { status: 400 });
+      }
+      for (let i = parts.length; i < batches.length; i++) {
+        parts.push({ subject: `${subject} (images ${i + 1}/${batches.length})`, body: `Attachments ${i + 1}/${batches.length} for "${subject}".` });
+      }
+      const queueIds = await queueOutboundParts(env.DB, { inboundId: null, seriesId: null, parts, docTag: docTag || null, contactId, securusId: contact.securus_id });
+      const attached = [];
+      for (let i = 0; i < batches.length; i++) {
+        if (!queueIds[i]) break;
+        attached.push({ queueId: queueIds[i], imageIds: await setPartImageIds(env.DB, queueIds[i], batches[i]) });
+      }
+      return Response.json({ success: true, contact: contactId, name: contact.name, securusId: contact.securus_id, parts: parts.length, queueIds, attached, note: 'queued — will send on next /send or cron' });
+    }
+
+    // /import-image — admin: store an external image (e.g. a Higgsfield studio
+    // render) as an `images` row so it can be attached via /send-to or a reply.
+    // POST JSON { contact, docTag, label, prompt?, model?, mime?, dataB64 }.
+    // Token-gated. Keep inputs small (≤ ~1400px JPEG): compose downscales to
+    // 1280px anyway and D1 rows are chunked at 900KB of base64.
+    if (url.pathname === '/import-image' && request.method === 'POST') {
+      if (!dashAuthed()) return Response.json({ error: 'unauthorized' }, { status: 401 });
+      let payload;
+      try { payload = await request.json(); } catch { return Response.json({ error: 'invalid JSON' }, { status: 400 }); }
+      const contactId = (payload.contact || '').toLowerCase();
+      const docTag = (payload.docTag || '').toLowerCase();
+      const dataB64 = typeof payload.dataB64 === 'string' ? payload.dataB64.replace(/^data:[^,]+,/, '').replace(/\s+/g, '') : '';
+      if (!contactId || !docTag || !dataB64) return Response.json({ error: 'contact, docTag and dataB64 are required' }, { status: 400 });
+      if (!/^[A-Za-z0-9+/=]+$/.test(dataB64)) return Response.json({ error: 'dataB64 is not base64' }, { status: 400 });
+      if (dataB64.length > 6 * 1024 * 1024) return Response.json({ error: 'image too large (max ~4.5MB decoded)' }, { status: 413 });
+      const contact = await getContact(env.DB, contactId);
+      if (!contact) return Response.json({ error: `unknown contact "${contactId}"` }, { status: 400 });
+      const mime = /^image\/(jpeg|png|webp)$/.test(payload.mime || '') ? payload.mime : 'image/jpeg';
+      try {
+        const id = await saveImage(env.DB, {
+          contactId, docTag, intent: payload.intent || 'imported',
+          prompt: payload.prompt || `imported: ${payload.label || 'image'}`,
+          label: payload.label || null, model: payload.model || 'import',
+          hfRequestId: payload.sourceId || null, mime, dataB64, cost: 0,
+        });
+        return Response.json({ success: true, imageId: id, contact: contactId, docTag, mime, bytes: Math.round(dataB64.length * 0.75), viewAt: `/image/${id}?token=…` });
+      } catch (err) {
+        return Response.json({ success: false, error: err.message }, { status: 500 });
+      }
     }
 
     // /fix-dupes — find inbound messages that have outbound responses but aren't marked responded

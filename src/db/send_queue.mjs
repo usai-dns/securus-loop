@@ -9,9 +9,11 @@ export function safeSubject(s) {
     .substring(0, 40);
 }
 
+// returns the queue ids of the inserted parts, in part order
 export async function queueOutboundParts(db, { inboundId, seriesId, parts, docTag, contactId, securusId }) {
+  const ids = [];
   for (let i = 0; i < parts.length; i++) {
-    await db.prepare(
+    const r = await db.prepare(
       `INSERT INTO send_queue (inbound_id, series_id, part_num, total_parts, subject, body, doc_tag, contact_id, securus_id)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
     ).bind(
@@ -25,8 +27,10 @@ export async function queueOutboundParts(db, { inboundId, seriesId, parts, docTa
       contactId || 'sam',
       securusId || null
     ).run();
+    if (r?.meta?.last_row_id) ids.push(r.meta.last_row_id);
   }
   console.log(`queued ${parts.length} parts for inbound ${inboundId} (contact ${contactId || 'sam'})`);
+  return ids;
 }
 
 // failed parts are retried automatically on later cron cycles, spaced by
