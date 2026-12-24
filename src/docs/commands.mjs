@@ -4,39 +4,54 @@
 // makeupdate {name} N/M — part N of M in a batch (wait for all M before responding)
 // makefull {name} {request} — generate a full-length document, auto-split into multiple emails
 
+// Spanish aliases (Dec 2026, for Ricardo): the first line may also read
+//   CrearTema {nombre} / NuevoTema {nombre} / TemaNuevo {nombre}   → makenew
+//   ActualizarTema {nombre} [N/M] / Actualizar {nombre} [N/M]      → makeupdate
+//   DocumentoCompleto {nombre}                                     → makefull
+// Spaces inside the keyword are optional ("Crear tema"). Tags are folded to
+// ASCII (accents stripped, ñ → n) so "Economía" and "economia" are one topic.
+const TAG = '([\\p{L}\\p{N}_]+)';
+const FULL_RE = new RegExp(`^(?:makefull|documento\\s*completo)\\s+${TAG}`, 'iu');
+const NEW_RE = new RegExp(`^(?:makenew|crear\\s*(?:tema|documento)|nuevo\\s*(?:tema|documento)|tema\\s*nuevo)\\s+${TAG}`, 'iu');
+const UPDATE_RE = new RegExp(`^(?:makeupdate|actualizar\\s*(?:tema|documento)|agregar\\s*a)\\s+${TAG}`, 'iu');
+
+export function normalizeTag(tag) {
+  return String(tag || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase().replace(/[^a-z0-9_]/g, '');
+}
+
 export function parseDocCommand(messageBody) {
   if (!messageBody) return { command: null, docTag: null, cleanBody: messageBody, batch: null };
 
   const lines = messageBody.split('\n');
   const firstLine = lines[0].trim();
-  const firstLineLower = firstLine.toLowerCase();
   const cleanBody = lines.slice(1).join('\n').trim();
 
   // match: makefull {word} — long-form document request
-  const fullMatch = firstLineLower.match(/^makefull\s+(\w+)/i);
-  if (fullMatch) {
+  const fullMatch = firstLine.match(FULL_RE);
+  if (fullMatch && normalizeTag(fullMatch[1])) {
     return {
       command: 'makefull',
-      docTag: fullMatch[1].toLowerCase(),
+      docTag: normalizeTag(fullMatch[1]),
       cleanBody,
       batch: null,
     };
   }
 
   // match: makenew {word}
-  const newMatch = firstLineLower.match(/^makenew\s+(\w+)/i);
-  if (newMatch) {
+  const newMatch = firstLine.match(NEW_RE);
+  if (newMatch && normalizeTag(newMatch[1])) {
     return {
       command: 'makenew',
-      docTag: newMatch[1].toLowerCase(),
+      docTag: normalizeTag(newMatch[1]),
       cleanBody,
       batch: null,
     };
   }
 
   // match: makeupdate {word} [N/M] — with optional batch indicator
-  const updateMatch = firstLineLower.match(/^makeupdate\s+(\w+)/i);
-  if (updateMatch) {
+  const updateMatch = firstLine.match(UPDATE_RE);
+  if (updateMatch && normalizeTag(updateMatch[1])) {
     const batchMatch = firstLine.match(/(\d+)\s*\/\s*(\d+)/);
     const batch = batchMatch
       ? { part: parseInt(batchMatch[1], 10), total: parseInt(batchMatch[2], 10) }
@@ -44,7 +59,7 @@ export function parseDocCommand(messageBody) {
 
     return {
       command: 'makeupdate',
-      docTag: updateMatch[1].toLowerCase(),
+      docTag: normalizeTag(updateMatch[1]),
       cleanBody,
       batch,
     };
@@ -54,10 +69,26 @@ export function parseDocCommand(messageBody) {
 }
 
 // Build the acknowledgment prefix for the AI response based on the doc command
-export function docAcknowledgment(command, docTag, batchInfo) {
+export function docAcknowledgment(command, docTag, batchInfo, language = 'en') {
   if (!command || !docTag) return '';
 
   const name = docTag.charAt(0).toUpperCase() + docTag.slice(1);
+
+  if (language === 'es') {
+    if (command === 'makenew') {
+      return `Abrí un documento nuevo de ${name} y le agregué tus notas junto con mi investigación y mis respuestas.\n\n`;
+    }
+    if (command === 'makeupdate') {
+      if (batchInfo) {
+        return `Recibí y junté las ${batchInfo.total} partes de tu actualización de ${name} y agregué todo a tu documento, con mi investigación y mis respuestas.\n\n`;
+      }
+      return `Actualicé tu documento de ${name} con estas notas y mis respuestas.\n\n`;
+    }
+    if (command === 'makefull') {
+      return `Aquí tienes el documento completo de ${name} que pediste. Va dividido en varios mensajes por el límite de caracteres; léelos en orden.\n\n`;
+    }
+    return '';
+  }
 
   if (command === 'makenew') {
     return `I've started a new ${name} document and added your notes and my research/responses to it.\n\n`;
@@ -184,7 +215,7 @@ export function parseReferenceDirectives(messageBody) {
   const refs = [];
   const kept = [];
   const scanLimit = Math.min(lines.length, 8);
-  const refRe = /^\s*(?:make\s*-?\s*reference|reference|makeref)\s*:?\s+(.+)$/i;
+  const refRe = /^\s*(?:make\s*-?\s*reference|reference|makeref|referencia)\s*:?\s+(.+)$/i;
   for (let i = 0; i < lines.length; i++) {
     const m = i < scanLimit ? lines[i].match(refRe) : null;
     if (m) {
@@ -215,7 +246,7 @@ export function parseImageCommand(messageBody) {
   if (!messageBody) return { isImage: false };
   const lines = messageBody.split('\n');
   const first = lines[0].trim();
-  const m = first.match(/^make\s*-?\s*(?:image|img|picture)\b\s*(.*)$/i);
+  const m = first.match(/^(?:make\s*-?\s*(?:image|img|picture)|(?:crear|hacer)?\s*imagen)\b\s*:?\s*(.*)$/i);
   if (!m) return { isImage: false };
   const rest = (m[1] || '').trim();
   const body = lines.slice(1).join('\n').trim();
@@ -244,7 +275,7 @@ export function parseInlineImage(messageBody) {
   const scanLimit = Math.min(lines.length, 10);
   for (let i = 0; i < lines.length; i++) {
     if (imagePrompt === null && i < scanLimit && i > 0) {  // not line 0 (that's the doc command)
-      const m = lines[i].match(/^\s*make\s*-?\s*(?:image|img|picture)\s*:?\s*(.*)$/i);
+      const m = lines[i].match(/^\s*(?:make\s*-?\s*(?:image|img|picture)|(?:crear|hacer)?\s*imagen)\s*:?\s*(.*)$/i);
       if (m) {
         let p = (m[1] || '').trim();
         const q = p.match(/^["'“”](.+?)["'“”]$/s) || p.match(/^\((.+)\)$/s);
@@ -279,7 +310,7 @@ export function normalizeModelHint(text) {
   return null;
 }
 
-const IMG_DIRECTIVE_RE = /^\s*make\s*-?\s*(?:image|img)\s*(?:([-–—:]+)\s*)?(.*)$/i;
+const IMG_DIRECTIVE_RE = /^\s*(?:make\s*-?\s*(?:image|img)|(?:crear|hacer)?\s*imagen)\s*(?:([-–—:]+)\s*)?(.*)$/i;
 // trailing "(Run this prompt on Seedream 5.0)" — also "(run on X)", "(use X)",
 // "(model: X)"; parentheses optional, must sit at the END of the prompt
 const MODEL_HINT_RE = /[\s,;.-]*\(?\s*(?:run\s+(?:this\s+|the\s+)?(?:prompt\s+)?(?:on|with|using|in)|use|using|model\s*:?|on)\s+([^()]+?)\s*\)?\s*\.?\s*$/i;

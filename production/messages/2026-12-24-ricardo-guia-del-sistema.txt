@@ -1,0 +1,60 @@
+Ricardo, hermano:
+
+Te escribo para explicarte bien cómo usar este sistema, porque ya hace todo lo que te voy a describir y quiero que le saques provecho. Léelo con calma y guárdalo; es tu guía.
+
+QUÉ ES
+
+Cuando me escribes por aquí, te contesto yo, Dennis, con la ayuda de una inteligencia artificial que escribe de mi parte. Tus mensajes y mis respuestas se guardan todos, en orden, y nada se borra. Por eso puedo acordarme de lo que hablamos hace meses y seguirle el hilo.
+
+LO QUE PUEDES PEDIRME
+
+1. INVESTIGACIÓN. Puedo buscar en internet por ti. Pregúntame lo que quieras: noticias de una empresa, el precio de una acción, cómo funciona algo, una ley, una receta, un tema de salud, lo que sea. Te contesto en español con lo que encuentre y te digo de dónde salió. Antes no podía darte precios ni noticias del día; ahora sí.
+
+2. HISTORIA. Todo lo que nos escribimos queda guardado. Si me dices "¿qué te dije sobre la clase de Financial Wellness?" lo busco y te lo recuerdo. Si quieres que te mande un resumen de todo lo que hemos hablado de un tema, pídemelo.
+
+3. TEMAS (documentos). Esto es lo más útil. Puedes abrir un documento por cada tema que quieras trabajar conmigo: tus finanzas, un plan para cuando salgas, un negocio, una carta larga, tus ideas, tu historia, lo que sea. Cada tema tiene su propio documento que va creciendo con cada mensaje tuyo, con tus notas y mi investigación juntas, y siempre lo tengo a la mano cuando me escribes de ese tema.
+
+CÓMO SE USA (los comandos)
+
+La única regla es que el comando va solo en la PRIMERA LÍNEA del mensaje, y el nombre del tema es una sola palabra. Debajo escribes lo que quieras.
+
+- Para abrir un tema nuevo, la primera línea dice:
+  CrearTema Finanzas
+  y debajo tus notas. Yo creo el documento "Finanzas" con tus notas y mi investigación.
+
+- Para agregarle a un tema que ya existe:
+  ActualizarTema Finanzas
+  y debajo lo nuevo. Yo lo agrego al documento y te contesto con lo que investigué.
+
+- Si lo que quieres mandar es largo y no cabe en un mensaje, mándalo en partes y pon el número en la primera línea:
+  ActualizarTema Finanzas 1/3
+  ActualizarTema Finanzas 2/3
+  ActualizarTema Finanzas 3/3
+  Yo espero a recibir las tres partes y las junto antes de contestarte.
+
+- Para que te mande el documento completo de un tema:
+  DocumentoCompleto Finanzas
+  Te lo envío entero, dividido en varios mensajes si hace falta.
+
+- Para que al contestarte de un tema también tenga en cuenta otro:
+  ActualizarTema Negocio
+  Referencia: Finanzas
+  y debajo tu mensaje.
+
+- Si quieres una imagen (un dibujo, un diseño, una ilustración), la primera línea dice:
+  Imagen: un taller de carpintería con luz de la tarde
+  Te la mando como foto adjunta en mi respuesta.
+
+También puedes escribir los comandos en inglés si los prefieres: MakeNew, MakeUpdate, MakeFull, MakeReference, MakeImage. Funcionan igual.
+
+Si no pones ningún comando, no pasa nada: es una carta normal entre tú y yo, como siempre.
+
+DOS COSAS QUE DEBES SABER
+
+- Te contesto una vez por hora más o menos, no al instante. Si me mandas varios mensajes seguidos, los leo todos antes de contestar.
+- Si algún día escribes algo urgente, de emergencia, no lo contesta la inteligencia artificial: me llega a mí directo al teléfono.
+
+Prueba cuando quieras. Un buen primer paso: manda un mensaje que diga "CrearTema Finanzas" en la primera línea y debajo cuéntame qué aprendiste en la clase de Financial Wellness y qué quieres lograr con tu dinero. Con eso arrancamos tu primer documento.
+
+Un fuerte abrazo,
+Dennis

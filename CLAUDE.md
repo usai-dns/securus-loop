@@ -136,7 +136,7 @@ Full selector details in `src/securus/selectors.mjs`.
 ## contacts
 
 - **SAMUEL MULLIKIN**: ID `65651103`, Colorado State Prison System, site `09420`
-- **RICARDO CHALCHISEVILLA**: ID `67887839`, DOC `156419`, Spanish replies
+- **RICARDO CHALCHISEVILLA**: ID `67887839`, DOC `156419`, Spanish replies. Full feature set (web research, history, topic documents, images) with Spanish command aliases (Dec 2026): `CrearTema X` / `NuevoTema X` → makenew, `ActualizarTema X [N/M]` → makeupdate, `DocumentoCompleto X` → makefull, `Referencia: X`, `Imagen: …`; tags folded to ASCII. Spanish acknowledgments via `docAcknowledgment(..., language)`. Guide sent 2026-12-24 (`production/messages/2026-12-24-ricardo-guia-del-sistema.txt`).
 - **DENISE PRESSON**: DOC `100721` — STAGED (not yet an approved Securus contact; auto-activates + sends welcome when she appears in the compose dropdown)
 
 ## user preferences

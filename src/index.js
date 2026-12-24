@@ -927,7 +927,7 @@ async function generateForInbound(env, msg, { batch = [], dryRun = false, images
   if (isFullDoc && effectiveTag) {
     const govDoc = await getDocument(env.DB, contactId, effectiveTag);
     if (govDoc?.content) {
-      const parts = splitForSend(replySubject, docAcknowledgment('makefull', effectiveTag) + govDoc.content);
+      const parts = splitForSend(replySubject, docAcknowledgment('makefull', effectiveTag, null, contact?.language) + govDoc.content);
       if (!dryRun) {
         await queueOutboundParts(env.DB, { inboundId, seriesId: null, parts, docTag: effectiveTag, contactId, securusId: contact?.securus_id });
         await closeRequestsForInbound(env, inboundId, 'done', `makefull: document v${govDoc.version} sent`);
@@ -983,7 +983,7 @@ async function generateForInbound(env, msg, { batch = [], dryRun = false, images
   const imageRequests = [...ownRequests.filter(openImage), ...carried.filter(openImage)];
   const imageRun = await runImageRequests(env, { contactId, defaultProject: effectiveTag, imageRequests, referenceDocs, dryRun, skip: !images });
 
-  let ack = docAcknowledgment(docParse.command, docParse.docTag) + archiveAckLine(effectiveTag, archivedAs);
+  let ack = docAcknowledgment(docParse.command, docParse.docTag, null, contact?.language) + archiveAckLine(effectiveTag, archivedAs);
   if (referenceDocs.length) {
     const names = referenceDocs.map(r => capitalize(r.name)).join(', ');
     ack += `(Used your ${names} document${referenceDocs.length > 1 ? 's' : ''} as reference.)\n\n`;
@@ -1073,7 +1073,7 @@ async function generateForSeries(env, series) {
   const imageRequests = [...ownRequests.filter(openImage), ...carried.filter(openImage)];
   const imageRun = await runImageRequests(env, { contactId, defaultProject: effectiveTag, imageRequests, referenceDocs });
 
-  let ack = docAcknowledgment(effectiveCmd, effectiveTag, { total: series.total_parts }) + archiveAckLine(effectiveTag, archivedAs);
+  let ack = docAcknowledgment(effectiveCmd, effectiveTag, { total: series.total_parts }, contact?.language) + archiveAckLine(effectiveTag, archivedAs);
   if (referenceDocs.length) {
     const names = referenceDocs.map(r => capitalize(r.name)).join(', ');
     ack += `(Used your ${names} document${referenceDocs.length > 1 ? 's' : ''} as reference.)\n\n`;

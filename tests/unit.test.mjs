@@ -497,6 +497,40 @@ console.log('\n--- Doc Command Parsing ---');
   assert(r.cleanBody.includes('Hey Dennis'), 'cleanBody is full body for non-command');
 }
 
+// Spanish aliases (Ricardo)
+{
+  let r = parseDocCommand('CrearTema Economía\nMis notas sobre ahorro...');
+  eq(r.command, 'makenew', 'CrearTema → makenew');
+  eq(r.docTag, 'economia', 'Spanish tag folded to ASCII (accent stripped)');
+  assert(!r.cleanBody.includes('CrearTema'), 'Spanish command line removed from body');
+  r = parseDocCommand('Nuevo tema Finanzas\nnotas');
+  eq(r.command, 'makenew', 'Nuevo tema (with space) → makenew');
+  eq(r.docTag, 'finanzas', 'Nuevo tema tag');
+  r = parseDocCommand('ActualizarTema finanzas 2/3\nparte dos');
+  eq(r.command, 'makeupdate', 'ActualizarTema → makeupdate');
+  eq(r.docTag, 'finanzas', 'ActualizarTema tag');
+  eq(r.batch.part, 2, 'Spanish batch part');
+  eq(r.batch.total, 3, 'Spanish batch total');
+  r = parseDocCommand('Actualizar documento niños\nmás notas');
+  eq(r.command, 'makeupdate', 'Actualizar documento → makeupdate');
+  eq(r.docTag, 'ninos', 'ñ folded to n');
+  r = parseDocCommand('Actualizar mi dirección por favor');
+  eq(r.command, null, 'bare "Actualizar" prose is not a command');
+  r = parseDocCommand('Documento completo finanzas\npor favor');
+  eq(r.command, 'makefull', 'Documento completo → makefull');
+  r = parseDocCommand('Actualmente estoy bien, gracias');
+  eq(r.command, null, 'prose starting with "Actual…" is not a command');
+  r = parseDocCommand('Hola Dennis\nActualizar finanzas');
+  eq(r.command, null, 'Spanish command only counts on the first line');
+  eq(docAcknowledgment('makeupdate', 'finanzas', null, 'es').startsWith('Actualicé tu documento de Finanzas'), true, 'Spanish acknowledgment');
+  eq(docAcknowledgment('makenew', 'finanzas', null, 'en').startsWith("I've started a new Finanzas document"), true, 'English acknowledgment unchanged');
+  const ref = parseReferenceDirectives('Referencia: finanzas\ncuerpo');
+  eq(ref.refs[0], 'finanzas', 'Referencia: → reference directive');
+  const img = parseImageCommand('Imagen: un atardecer sobre las montañas');
+  eq(img.isImage, true, 'Imagen: → image command');
+  assert(img.intent.includes('atardecer'), 'Imagen: intent kept');
+}
+
 {
   const r = parseDocCommand('');
   eq(r.command, null, 'empty body has no command');
