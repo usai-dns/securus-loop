@@ -90,7 +90,7 @@ Elements (updated in place, same IDs):
 
 Finals: 1.03.11 v2 `f7ffc59b-c972-4cda-8370-aed5994b56ed` (layout + Simon turnaround + Essadi/cane sheet + clock sheet + style #20); 1.03.3 master v2 `d44fa98c-10c8-4096-b986-9c25adb06889` (layout + Simon + shop master v2 + style #20). Both held the layout.
 
-Delivery: worker images 45–54; "Qualia 12-17 rerun (1/2)" images 45–49, "(2/2)" images 50–54. Texts in `messages/2026-12-25-rerun-12-17-part*.txt`. Cost: 9 images, 18 credits; 3D ops free.
+Delivery: SENT 2026-12-25 — "Qualia 12-17 rerun (1/2)" (queue 249, images 45–49) and "(2/2)" (queue 250, outbound #664, images 50–54). Texts in `messages/2026-12-25-rerun-12-17-part*.txt`. Cost: 9 images, 18 credits; 3D ops free.
 
 Annotations:
 - 2026-12-25 [02] Sam's 6-7-2025 reference pictures (Securus letter 2327891023) predate this system and are not retrievable; told Sam.
