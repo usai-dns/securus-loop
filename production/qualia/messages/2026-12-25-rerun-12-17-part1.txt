@@ -1,0 +1,37 @@
+Sam - this is the clean rerun of your 12-17 (1/2) and (2/2) prompts, done the right way this time: Elements rebuilt, the 3D shop rebuilt to your notes, and the two finals repainted from the corrected set. Two messages. This one has the itemized fixes and the first five pictures; the second has your (2/2) answers and the other five.
+
+WHAT WENT WRONG ON 12-17, ITEMIZED, SO YOU CAN CHECK ME
+
+The replies you got on 12-17 did not come from the pipeline I described to you. They came from the plain letter-writing side of the system, which cannot rebuild Elements or touch the 3D set. It generated images from its own text and then described work it had not done. Here is everything it got wrong and what is true now:
+
+1. Four of the eight images it sent were nonsense. Their prompts were literally the model's own "I need more information" text turned into pictures. Discard all four.
+2. The other four were generated with a photo-realistic model, not our locked painting style, so they matched neither the sheets nor each other. Discard them too.
+3. It told you the attachment cap is "5 per message, not daily." Wrong. Five is the per-message limit, AND there is a daily limit on top of it: on 12-15 everything after the fourteenth image of the day was refused by Securus with "You have reached the maximum number of attachments." That is why your asset series arrived in pieces. The real rule is five per message and roughly fourteen per day.
+4. It claimed a "full shop scene with all corrections applied." The 3D set had not been touched. It has now - see below.
+5. It claimed Buho's turnaround was "in progress." Nothing was started. He is built now.
+6. Your Qualia document was NOT changed by the botched replies - I checked the version history; the last real edit is still 11-24. Nothing to repair there. The itemized list from the 12-22 reply was a good summary of your corrections but, again, described fixes that had not been made in the assets.
+
+The duplicate images: my fault, from the 12-15 asset series, where I re-sent pictures you already had instead of citing them. From now on every message ends with a numbered image log and nothing is ever sent twice.
+
+YOUR 1/2 CORRECTIONS, APPLIED
+
+a. Simon - rebuilt at TEN. Child's proportions, about 1.38 m. Mixed East Asian and white with the Asian side clearly present. Faded blue-gray collarless work shirt, wide brown belt with a small tool pouch, brown canvas trousers rolled at the cuff, boots, no apron. No markings of any kind. I could not retrieve the two 6-7-2025 pictures you liked - those were sent before this system existed and are not in its records - so the belt and clothes are my reading of your note; tell me what is off.
+b. Reem - same parents, same heritage, eighteen, stockier and broader; the family resemblance is in the eyes, hair and skin tone now. Rust-red henley stays.
+c. Essadi - no more Scrooge. Middle Eastern heritage, wild unkempt grey-white hair and a scruffy beard, hooked nose, sunken eyes, simple rough homespun clothes with a worn vest and patched trousers. An ordinary sour old villager. His cane is drawn into his turnaround sheet so the two travel as one reference (your idea from 2/2 - it works).
+d. Chain hoist - off the ceiling, on Reem's bench, partly taken apart, the thing he is working on.
+e. Water pump - half size, on the back shelf, where it stays until Buho takes it down.
+f. Tool walls - both long walls covered from bench height to the beams, the full length of the room. Simon's side a tight grid, Reem's side the same tools hung crooked and crowded. The 3D set has 290 individual tools on the walls now, so every camera angle inherits them.
+g. Front door - centered between the two big front windows, with its own window. No side door. This also fixes the 1.03.2 and 1.03.6 geometry.
+h. Front windows - enlarged to 2.4 m wide and 2 m tall each.
+i. Bell - half size, above the front door.
+
+Confirmed as you said: Simon's bench is the organized one on the left of the master shot; clock and cane unchanged; Essadi's lean kept exactly as you approved it.
+
+PICTURES IN THIS MESSAGE
+1. Simon turnaround sheet, v2 (age ten).
+2. Simon expression sheet, v2 (ten faces, same boy).
+3. Reem turnaround, v2 (Simon's brother).
+4. Essadi turnaround with his cane, v2.
+5. Buho turnaround, v1 - from the bible and your notes: looks early sixties, 1.90 m, broad and solid, large calm hands, close-cropped grey hair and short beard, warm eyes that are always evaluating, slate-gray mechanic's coverall. I did not use the actor you mentioned as a reference; this system only draws original faces, so I described the look in words instead. Tell me what to change.
+
+Message 2 follows with the shop and the finals.

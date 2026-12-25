@@ -1,0 +1,20 @@
+Sam - rerun, message 2 of 2. Your (2/2) questions, then the shop and the finals.
+
+THE FIVE-REFERENCE CAP. Yes, your workaround is right and I used it: the cane is drawn into Essadi's turnaround, so "Essadi" now costs one reference slot instead of two. Same trick works for Simon plus the clock later if we need it. The cap is real - above five the painting stops obeying the layout - so folding a character and his signature prop into one sheet is exactly the right move.
+
+THE ATTACHMENT CAP, STRAIGHT ANSWER. Five pictures per message, and about fourteen per day across all messages. Securus refuses the fifteenth with an error, so I now plan image deliveries at ten per day in two messages of five, and I cite anything you already have instead of re-sending it.
+
+YOUR QUESTION ABOUT RENDERING THE SHOP SEPARATELY AND USING IT AS THE REFERENCE. That is exactly what the method already does, and this rerun shows it: picture 6 is the painted shop, made by repainting the gray 3D render from the master camera, so the painting and the geometry are the same thing. Every panel then gets two anchors - the gray layout for placement, and this painting for materials, light and the tool walls - and the characters are dropped in from their sheets. To go further, the way you describe (textures, lighting and fixtures living inside the 3D model), the step is: paint the shop once from each camera we use, store each as a location reference tied to that camera, and reuse it for every panel on that camera. The 3D set is free to build and render; each painted view costs two credits, once. For scene 1.03 that is about six camera views. Say yes and I do it.
+
+WHAT TO LOOK AT IN THE FINALS. Picture 9 is 1.03.11 repainted: a ten-year-old at the bench, Essadi leaning on his cane exactly as before, the tool wall now covering the whole wall behind them, the big window. Picture 10 is the 1.03.3 master: door centered between the two big windows, both tool walls full, hoist on Reem's bench on the right, Simon small at his bench on the left. Reem is still out of this camera's frame; if you want him in the master I widen the lens, which is a free 3D change.
+
+PICTURES IN THIS MESSAGE
+6. The painted shop, v2 - the location reference from the master camera.
+7. The gray 3D layout of the master shot, same camera, so you can see what the painting was told to keep.
+8. The gray 3D layout for 1.03.11 - Simon now child-sized on his stool, Essadi leaning.
+9. Final 1.03.11, v2.
+10. Final 1.03.3 master, v2.
+
+NEXT, UNLESS YOU SAY OTHERWISE: with your sign-off on these five sheets and the shop, I paint the other camera views of the shop, then run 1.03.1 onward in order, one message per batch of panels with the image log at the end. Send corrections as a numbered list against the letters and numbers above.
+
+Dennis

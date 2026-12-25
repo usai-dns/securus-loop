@@ -73,3 +73,27 @@ Review (stage 08, my pass): all three held the layout exactly (viewpoint, positi
 ## Delivered to Sam
 - 2026-12-15 — "Qualia pipeline v1 - 1/2" (outbound #618): overview + steps; attached worker images 22–26 (Simon, Essadi, Reem turnarounds; clock and cane sheets). "2/2" (outbound #619): questions 1–8; attached 27–30 (blocking stills for 1.03.11 and 1.03.3, finals 1.03.11 A and 1.03.3). Text in `messages/2026-12-15-pipeline-v1-to-sam.md`. Studio images enter the worker via `POST /import-image`, attach via `POST /send-to/{contact}` with `imageIds`.
 - 2026-12-15 — asset series "Qualia assets N/5" (queue 220–224). 1/5 setting 3D model SENT (outbound in sent folder 08:33 PM; images 31 top plan, 32 master rev2, 27 mid layout, 28 master rev3, 33 painted shop). 2/5 Simon (34 expressions, 35 style test), 3/5 Essadi+cane (text, refers to #618 pictures), 4/5 Reem+clock (text), 5/5 finals (36 panel B) were held by the Securus daily attachment cap (hit after 14 images), slimmed to new images only, and then SENT on 2026-12-15: 3/5, 4/5, 5/5 at 14:04 UTC (outbound #621–#623), 2/5 at 17:02 UTC (outbound #624, after one "Attachments control missing" failure at 14:03). So the cap had cleared by 14:00 UTC; the 09:00 UTC cron did not deliver them. Texts in `messages/2026-12-15-assets-*.txt`.
+
+## Rerun of Sam's 12-17 corrections — 2026-12-25
+Why: the worker's generic reply pipeline auto-answered Sam's 12-17 (1/2)+(2/2) on 12-17 (outbound #632/#633) with four nonsense images (prompts were the model's own "I need more information" text, worker images 37–40), four off-style Soul images (41–44), a false "5 per message, not daily" cap claim and a false "shop rebuilt" claim. Sam asked for a clean rerun on 12-22 (#647). The Qualia document was NOT modified by those replies (last version still 13 / 2026-11-24).
+
+Elements (updated in place, same IDs):
+| Asset | Element ID | Sheets now |
+|---|---|---|
+| Simon (age 10, East Asian + white) | `76cbcda0-e1d5-498a-bed7-3ee32b75466c` | turnaround `8aec0753-fdb3-4016-b74e-c56322dca850`, expressions `c1b29f7b-3700-4f65-a5c7-647db9b69090` |
+| Reem (brother, same heritage) | `e282063a-c476-4925-9ba3-efc5f4849ceb` | turnaround `2a71c08c-146d-4dce-8897-526e216b1c43` |
+| Essadi (Middle Eastern, agrarian, wild hair) + cane in-sheet | `da86a91b-31d7-4fbd-ab72-393876fd120c` | turnaround+cane `dc7043f3-0baf-4ef4-bb3f-bbefba24ae82` |
+| Buho (NEW) | `539c0f82-6438-48ac-b8d2-f539d096e330` | turnaround `30aa2352-69fa-43b0-bf14-2e0a0b3c1bdf` |
+| Buho's shop master v2 (repainted from the set camera) | `3489be37-5cd1-41e8-907d-b58b788a1808` | master `1b71d117-3106-4431-90d2-60368d7889ba` |
+
+3D set: rev 4 (op `sam-12-17-set-corrections-v4b`): door centred at X=0 with window, two 2.4×2.0 m windows at X ±2.3, bell r=0.045 above the door, hoist on Reem's bench (−X), pump half size on the back shelf, 290 tools on both long walls (grid on +X, jittered on −X). Rev 5 (op `simon-child-scale-rerender-v5`): Simon mannequin scaled 0.775 about the pelvis, stool raised. Layout media: empty set `f2aaa3ec-754f-4123-9dc8-f8322739e448`, master rev5 `cb08fd15-6f00-4679-8bbf-5ad3eb341f19`, 1.03.11 rev5 `3ce3a822-23fc-4c07-9ee9-cf28e57a5cce`.
+
+Finals: 1.03.11 v2 `f7ffc59b-c972-4cda-8370-aed5994b56ed` (layout + Simon turnaround + Essadi/cane sheet + clock sheet + style #20); 1.03.3 master v2 `d44fa98c-10c8-4096-b986-9c25adb06889` (layout + Simon + shop master v2 + style #20). Both held the layout.
+
+Delivery: worker images 45–54; "Qualia 12-17 rerun (1/2)" images 45–49, "(2/2)" images 50–54. Texts in `messages/2026-12-25-rerun-12-17-part*.txt`. Cost: 9 images, 18 credits; 3D ops free.
+
+Annotations:
+- 2026-12-25 [02] Sam's 6-7-2025 reference pictures (Securus letter 2327891023) predate this system and are not retrievable; told Sam.
+- 2026-12-25 [03] Folding a character's signature prop into his turnaround (Essadi + cane) saves a reference slot; the cane painted correctly in 1.03.11 v2 from that one sheet. Tested once, keep.
+- 2026-12-25 [04] Repainting the empty-set 3D render as the environment master (layout first, old master second for materials, style ref third) gives a location reference that matches the geometry exactly. This is the answer to Sam's "render the environment separately" question.
+- 2026-12-25 [05] Character height matters in the layout: an adult-sized mannequin would have painted an adult. Scale mannequins to the character's height before rendering.
